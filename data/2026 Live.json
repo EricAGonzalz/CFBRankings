@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-28T23:51:50.389940+00:00",
+  "updatedAt": "2026-11-28T23:56:22.136524+00:00",
   "liveGames": [
     {
       "id": 401856760,
@@ -12,40 +12,10 @@
       "homePoints": 63.0,
       "awayPoints": 0.0,
       "period": 4,
-      "clock": "01:09",
-      "completedDrives": 20,
+      "clock": "00:04",
+      "completedDrives": 21,
       "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 9
-    },
-    {
-      "id": 401856876,
-      "status": "in_progress",
-      "homeTeam": "BYU",
-      "awayTeam": "Cincinnati",
-      "homeConference": "Big 12",
-      "awayConference": "Big 12",
-      "homePoints": 42.0,
-      "awayPoints": 10.0,
-      "period": 4,
-      "clock": "02:00",
-      "completedDrives": 19,
-      "homeOffensiveDrives": 9,
       "awayOffensiveDrives": 10
-    },
-    {
-      "id": 401858312,
-      "status": "in_progress",
-      "homeTeam": "Wake Forest",
-      "awayTeam": "Duke",
-      "homeConference": "ACC",
-      "awayConference": "ACC",
-      "homePoints": 31.0,
-      "awayPoints": 7.0,
-      "period": 4,
-      "clock": "01:06",
-      "completedDrives": 23,
-      "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 12
     },
     {
       "id": 401858316,
@@ -57,7 +27,7 @@
       "homePoints": 35.0,
       "awayPoints": 34.0,
       "period": 4,
-      "clock": "01:54",
+      "clock": "01:45",
       "completedDrives": 18,
       "homeOffensiveDrives": 9,
       "awayOffensiveDrives": 9
@@ -70,27 +40,12 @@
       "homeConference": "Big Ten",
       "awayConference": "Big Ten",
       "homePoints": 26.0,
-      "awayPoints": 24.0,
+      "awayPoints": 27.0,
       "period": 4,
-      "clock": "00:57",
-      "completedDrives": 17,
-      "homeOffensiveDrives": 9,
-      "awayOffensiveDrives": 8
-    },
-    {
-      "id": 401858543,
-      "status": "in_progress",
-      "homeTeam": "UCLA",
-      "awayTeam": "USC",
-      "homeConference": "Big Ten",
-      "awayConference": "Big Ten",
-      "homePoints": 10.0,
-      "awayPoints": 45.0,
-      "period": 4,
-      "clock": "02:00",
+      "clock": "00:02",
       "completedDrives": 18,
-      "homeOffensiveDrives": 10,
-      "awayOffensiveDrives": 8
+      "homeOffensiveDrives": 9,
+      "awayOffensiveDrives": 9
     },
     {
       "id": 401862839,
@@ -102,10 +57,10 @@
       "homePoints": 34.0,
       "awayPoints": 24.0,
       "period": 4,
-      "clock": "01:43",
-      "completedDrives": 22,
+      "clock": "00:39",
+      "completedDrives": 23,
       "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 11
+      "awayOffensiveDrives": 12
     },
     {
       "id": 401864550,
@@ -117,25 +72,10 @@
       "homePoints": 31.0,
       "awayPoints": 24.0,
       "period": 4,
-      "clock": "02:00",
-      "completedDrives": 27,
+      "clock": "01:21",
+      "completedDrives": 28,
       "homeOffensiveDrives": 13,
-      "awayOffensiveDrives": 14
-    },
-    {
-      "id": 401871062,
-      "status": "in_progress",
-      "homeTeam": "Delaware",
-      "awayTeam": "Jacksonville State",
-      "homeConference": "Conference USA",
-      "awayConference": "Conference USA",
-      "homePoints": 14.0,
-      "awayPoints": 28.0,
-      "period": 4,
-      "clock": "02:00",
-      "completedDrives": 21,
-      "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 10
+      "awayOffensiveDrives": 15
     },
     {
       "id": 401862843,
@@ -147,7 +87,7 @@
       "homePoints": 23.0,
       "awayPoints": 8.0,
       "period": 4,
-      "clock": "08:24",
+      "clock": "05:27",
       "completedDrives": 21,
       "homeOffensiveDrives": 10,
       "awayOffensiveDrives": 11
@@ -159,12 +99,12 @@
       "awayTeam": "Oklahoma",
       "homeConference": "SEC",
       "awayConference": "SEC",
-      "homePoints": 20.0,
-      "awayPoints": 18.0,
+      "homePoints": 23.0,
+      "awayPoints": 24.0,
       "period": 4,
-      "clock": "14:57",
-      "completedDrives": 16,
-      "homeOffensiveDrives": 8,
+      "clock": "13:09",
+      "completedDrives": 17,
+      "homeOffensiveDrives": 9,
       "awayOffensiveDrives": 8
     },
     {
@@ -176,8 +116,8 @@
       "awayConference": "Big Ten",
       "homePoints": 14.0,
       "awayPoints": 11.0,
-      "period": 3,
-      "clock": "00:00",
+      "period": 4,
+      "clock": "13:49",
       "completedDrives": 13,
       "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 6
@@ -190,12 +130,12 @@
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
       "homePoints": 21.0,
-      "awayPoints": 7.0,
-      "period": 1,
-      "clock": "00:00",
-      "completedDrives": 4,
+      "awayPoints": 14.0,
+      "period": 2,
+      "clock": "14:19",
+      "completedDrives": 5,
       "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 1
+      "awayOffensiveDrives": 2
     },
     {
       "id": 401856877,
@@ -204,7 +144,7 @@
       "awayTeam": "Kansas",
       "homeConference": "Big 12",
       "awayConference": "Big 12",
-      "homePoints": 6.0,
+      "homePoints": 7.0,
       "awayPoints": 7.0,
       "period": 1,
       "clock": "05:20",
@@ -222,22 +162,17 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "13:08",
-      "completedDrives": 1,
-      "homeOffensiveDrives": 0,
+      "clock": "11:31",
+      "completedDrives": 2,
+      "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
-    "BYU",
     "Boise State",
-    "Cincinnati",
     "Colorado State",
-    "Delaware",
-    "Duke",
     "Georgia",
     "Georgia Tech",
-    "Jacksonville State",
     "Kansas",
     "Maryland",
     "Michigan State",
@@ -254,10 +189,7 @@
     "Stanford",
     "Tulane",
     "UAB",
-    "UCLA",
-    "USC",
     "UTEP",
-    "Wake Forest",
     "Washington State"
   ]
 }
