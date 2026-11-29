@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T00:46:12.672440+00:00",
+  "updatedAt": "2026-11-29T00:51:12.946675+00:00",
   "liveGames": [
     {
       "id": 401860926,
@@ -27,7 +27,7 @@
       "homePoints": 17.0,
       "awayPoints": 21.0,
       "period": 2,
-      "clock": "03:58",
+      "clock": "02:00",
       "completedDrives": 10,
       "homeOffensiveDrives": 5,
       "awayOffensiveDrives": 5
@@ -42,10 +42,10 @@
       "homePoints": 10.0,
       "awayPoints": 7.0,
       "period": 2,
-      "clock": "08:56",
-      "completedDrives": 8,
+      "clock": "08:40",
+      "completedDrives": 9,
       "homeOffensiveDrives": 4,
-      "awayOffensiveDrives": 4
+      "awayOffensiveDrives": 5
     },
     {
       "id": 401856765,
@@ -55,12 +55,12 @@
       "homeConference": "SEC",
       "awayConference": "SEC",
       "homePoints": 0.0,
-      "awayPoints": 0.0,
+      "awayPoints": 3.0,
       "period": 2,
-      "clock": "15:00",
-      "completedDrives": 6,
+      "clock": "12:23",
+      "completedDrives": 7,
       "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 3
+      "awayOffensiveDrives": 4
     },
     {
       "id": 401858538,
@@ -71,11 +71,26 @@
       "awayConference": "Big Ten",
       "homePoints": 0.0,
       "awayPoints": 0.0,
-      "period": 1,
-      "clock": "00:18",
+      "period": 2,
+      "clock": "15:00",
       "completedDrives": 4,
       "homeOffensiveDrives": 2,
       "awayOffensiveDrives": 2
+    },
+    {
+      "id": 401856757,
+      "status": "in_progress",
+      "homeTeam": "Alabama",
+      "awayTeam": "Auburn",
+      "homeConference": "SEC",
+      "awayConference": "SEC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "15:00",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
     },
     {
       "id": 401858315,
@@ -87,24 +102,43 @@
       "homePoints": 3.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "08:36",
-      "completedDrives": 2,
+      "clock": "07:59",
+      "completedDrives": 3,
       "homeOffensiveDrives": 1,
-      "awayOffensiveDrives": 1
+      "awayOffensiveDrives": 2
+    },
+    {
+      "id": 401858541,
+      "status": "in_progress",
+      "homeTeam": "Oregon",
+      "awayTeam": "Washington",
+      "homeConference": "Big Ten",
+      "awayConference": "Big Ten",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:25",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
     }
   ],
   "liveTeams": [
+    "Alabama",
+    "Auburn",
     "Boise State",
     "California",
     "Colorado State",
     "Indiana",
     "Kansas",
     "Oklahoma State",
+    "Oregon",
     "Pittsburgh",
     "Purdue",
     "San Diego State",
     "Tennessee",
     "Vanderbilt",
+    "Washington",
     "Washington State"
   ]
 }
