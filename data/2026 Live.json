@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T04:06:29.048166+00:00",
+  "updatedAt": "2026-11-29T04:11:16.663441+00:00",
   "liveGames": [
     {
       "id": 401856757,
@@ -12,7 +12,7 @@
       "homePoints": 23.0,
       "awayPoints": 30.0,
       "period": 4,
-      "clock": "03:12",
+      "clock": "02:00",
       "completedDrives": 22,
       "homeOffensiveDrives": 12,
       "awayOffensiveDrives": 10
@@ -27,7 +27,7 @@
       "homePoints": 27.0,
       "awayPoints": 27.0,
       "period": 4,
-      "clock": "01:09",
+      "clock": "00:09",
       "completedDrives": 21,
       "homeOffensiveDrives": 11,
       "awayOffensiveDrives": 10
@@ -57,7 +57,7 @@
       "homePoints": 17.0,
       "awayPoints": 14.0,
       "period": 3,
-      "clock": "07:02",
+      "clock": "02:56",
       "completedDrives": 12,
       "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 6
@@ -84,12 +84,12 @@
       "awayTeam": "Texas State",
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
-      "homePoints": 3.0,
+      "homePoints": 6.0,
       "awayPoints": 3.0,
       "period": 2,
-      "clock": "01:54",
-      "completedDrives": 11,
-      "homeOffensiveDrives": 5,
+      "clock": "01:28",
+      "completedDrives": 12,
+      "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 6
     },
     {
@@ -102,10 +102,25 @@
       "homePoints": 7.0,
       "awayPoints": 7.0,
       "period": 2,
-      "clock": "11:38",
-      "completedDrives": 5,
-      "homeOffensiveDrives": 2,
+      "clock": "08:12",
+      "completedDrives": 6,
+      "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 3
+    },
+    {
+      "id": 401864547,
+      "status": "in_progress",
+      "homeTeam": "Hawai'i",
+      "awayTeam": "Sacramento State",
+      "homeConference": "Mountain West",
+      "awayConference": "Mid-American",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:33",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
     }
   ],
   "liveTeams": [
@@ -115,10 +130,12 @@
     "Auburn",
     "Baylor",
     "Fresno State",
+    "Hawai'i",
     "Houston",
     "Nevada",
     "Oregon",
     "Oregon State",
+    "Sacramento State",
     "Texas State",
     "UNLV",
     "Utah State",
