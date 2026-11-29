@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T04:26:12.953978+00:00",
+  "updatedAt": "2026-11-29T04:31:55.447236+00:00",
   "liveGames": [
-    {
-      "id": 401858541,
-      "status": "in_progress",
-      "homeTeam": "Oregon",
-      "awayTeam": "Washington",
-      "homeConference": "Big Ten",
-      "awayConference": "Big Ten",
-      "homePoints": 27.0,
-      "awayPoints": 33.0,
-      "period": 6,
-      "clock": "00:00",
-      "completedDrives": 25,
-      "homeOffensiveDrives": 12,
-      "awayOffensiveDrives": 13
-    },
     {
       "id": 401856873,
       "status": "in_progress",
@@ -27,7 +12,7 @@
       "homePoints": 42.0,
       "awayPoints": 7.0,
       "period": 3,
-      "clock": "12:56",
+      "clock": "09:11",
       "completedDrives": 17,
       "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 9
@@ -42,10 +27,10 @@
       "homePoints": 27.0,
       "awayPoints": 14.0,
       "period": 4,
-      "clock": "14:15",
-      "completedDrives": 15,
+      "clock": "10:34",
+      "completedDrives": 16,
       "homeOffensiveDrives": 8,
-      "awayOffensiveDrives": 7
+      "awayOffensiveDrives": 8
     },
     {
       "id": 401856874,
@@ -57,7 +42,7 @@
       "homePoints": 14.0,
       "awayPoints": 13.0,
       "period": 3,
-      "clock": "15:00",
+      "clock": "10:40",
       "completedDrives": 12,
       "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 6
@@ -87,10 +72,10 @@
       "homePoints": 7.0,
       "awayPoints": 14.0,
       "period": 2,
-      "clock": "02:00",
-      "completedDrives": 7,
+      "clock": "01:28",
+      "completedDrives": 8,
       "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 4
+      "awayOffensiveDrives": 5
     },
     {
       "id": 401864547,
@@ -102,7 +87,7 @@
       "homePoints": 0.0,
       "awayPoints": 7.0,
       "period": 1,
-      "clock": "08:26",
+      "clock": "03:57",
       "completedDrives": 2,
       "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 1
@@ -116,12 +101,10 @@
     "Hawai'i",
     "Houston",
     "Nevada",
-    "Oregon",
     "Oregon State",
     "Sacramento State",
     "Texas State",
     "UNLV",
-    "Utah State",
-    "Washington"
+    "Utah State"
   ]
 }
