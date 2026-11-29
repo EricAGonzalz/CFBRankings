@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T02:41:20.465919+00:00",
+  "updatedAt": "2026-11-29T02:46:21.873112+00:00",
   "liveGames": [
     {
       "id": 401856877,
@@ -12,7 +12,7 @@
       "homePoints": 34.0,
       "awayPoints": 34.0,
       "period": 4,
-      "clock": "07:35",
+      "clock": "03:32",
       "completedDrives": 22,
       "homeOffensiveDrives": 11,
       "awayOffensiveDrives": 11
@@ -24,13 +24,13 @@
       "awayTeam": "San Diego State",
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
-      "homePoints": 17.0,
+      "homePoints": 20.0,
       "awayPoints": 14.0,
       "period": 4,
-      "clock": "03:49",
-      "completedDrives": 19,
+      "clock": "02:32",
+      "completedDrives": 20,
       "homeOffensiveDrives": 10,
-      "awayOffensiveDrives": 9
+      "awayOffensiveDrives": 10
     },
     {
       "id": 401856765,
@@ -40,12 +40,12 @@
       "homeConference": "SEC",
       "awayConference": "SEC",
       "homePoints": 3.0,
-      "awayPoints": 23.0,
-      "period": 3,
-      "clock": "00:00",
-      "completedDrives": 16,
+      "awayPoints": 26.0,
+      "period": 4,
+      "clock": "13:35",
+      "completedDrives": 17,
       "homeOffensiveDrives": 8,
-      "awayOffensiveDrives": 8
+      "awayOffensiveDrives": 9
     },
     {
       "id": 401858538,
@@ -54,12 +54,12 @@
       "awayTeam": "Purdue",
       "homeConference": "Big Ten",
       "awayConference": "Big Ten",
-      "homePoints": 27.0,
+      "homePoints": 34.0,
       "awayPoints": 0.0,
       "period": 4,
-      "clock": "14:54",
-      "completedDrives": 16,
-      "homeOffensiveDrives": 8,
+      "clock": "13:43",
+      "completedDrives": 17,
+      "homeOffensiveDrives": 9,
       "awayOffensiveDrives": 8
     },
     {
@@ -87,10 +87,10 @@
       "homePoints": 20.0,
       "awayPoints": 7.0,
       "period": 3,
-      "clock": "11:32",
-      "completedDrives": 12,
+      "clock": "09:36",
+      "completedDrives": 13,
       "homeOffensiveDrives": 6,
-      "awayOffensiveDrives": 6
+      "awayOffensiveDrives": 7
     },
     {
       "id": 401858541,
@@ -102,9 +102,9 @@
       "homePoints": 6.0,
       "awayPoints": 13.0,
       "period": 3,
-      "clock": "14:39",
-      "completedDrives": 10,
-      "homeOffensiveDrives": 5,
+      "clock": "12:38",
+      "completedDrives": 11,
+      "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 5
     },
     {
@@ -114,10 +114,10 @@
       "awayTeam": "Arizona State",
       "homeConference": "Big 12",
       "awayConference": "Big 12",
-      "homePoints": 13.0,
+      "homePoints": 14.0,
       "awayPoints": 7.0,
       "period": 1,
-      "clock": "06:40",
+      "clock": "04:03",
       "completedDrives": 5,
       "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 2
@@ -132,7 +132,7 @@
       "homePoints": 3.0,
       "awayPoints": 0.0,
       "period": 2,
-      "clock": "15:00",
+      "clock": "12:31",
       "completedDrives": 5,
       "homeOffensiveDrives": 2,
       "awayOffensiveDrives": 3
@@ -147,7 +147,22 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "12:31",
+      "clock": "09:06",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
+    },
+    {
+      "id": 401860928,
+      "status": "in_progress",
+      "homeTeam": "Utah State",
+      "awayTeam": "Texas State",
+      "homeConference": "Pac-12",
+      "awayConference": "Pac-12",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:39",
       "completedDrives": 1,
       "homeOffensiveDrives": 0,
       "awayOffensiveDrives": 1
@@ -170,7 +185,9 @@
     "Purdue",
     "San Diego State",
     "Tennessee",
+    "Texas State",
     "UNLV",
+    "Utah State",
     "Vanderbilt",
     "Washington",
     "Washington State"
