@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T04:21:20.011446+00:00",
+  "updatedAt": "2026-11-29T04:26:12.953978+00:00",
   "liveGames": [
     {
       "id": 401858541,
@@ -10,12 +10,12 @@
       "homeConference": "Big Ten",
       "awayConference": "Big Ten",
       "homePoints": 27.0,
-      "awayPoints": 27.0,
-      "period": 5,
+      "awayPoints": 33.0,
+      "period": 6,
       "clock": "00:00",
-      "completedDrives": 23,
+      "completedDrives": 25,
       "homeOffensiveDrives": 12,
-      "awayOffensiveDrives": 11
+      "awayOffensiveDrives": 13
     },
     {
       "id": 401856873,
@@ -26,8 +26,8 @@
       "awayConference": "Big 12",
       "homePoints": 42.0,
       "awayPoints": 7.0,
-      "period": 2,
-      "clock": "00:00",
+      "period": 3,
+      "clock": "12:56",
       "completedDrives": 17,
       "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 9
@@ -39,12 +39,12 @@
       "awayTeam": "Nevada",
       "homeConference": "Mountain West",
       "awayConference": "Mountain West",
-      "homePoints": 20.0,
+      "homePoints": 27.0,
       "awayPoints": 14.0,
       "period": 4,
-      "clock": "15:00",
-      "completedDrives": 14,
-      "homeOffensiveDrives": 7,
+      "clock": "14:15",
+      "completedDrives": 15,
+      "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 7
     },
     {
@@ -56,8 +56,8 @@
       "awayConference": "Big 12",
       "homePoints": 14.0,
       "awayPoints": 13.0,
-      "period": 2,
-      "clock": "00:00",
+      "period": 3,
+      "clock": "15:00",
       "completedDrives": 12,
       "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 6
@@ -69,10 +69,10 @@
       "awayTeam": "Texas State",
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
-      "homePoints": 6.0,
+      "homePoints": 13.0,
       "awayPoints": 10.0,
       "period": 2,
-      "clock": "00:01",
+      "clock": "00:00",
       "completedDrives": 14,
       "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 7
@@ -87,7 +87,7 @@
       "homePoints": 7.0,
       "awayPoints": 14.0,
       "period": 2,
-      "clock": "04:48",
+      "clock": "02:00",
       "completedDrives": 7,
       "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 4
@@ -100,9 +100,9 @@
       "homeConference": "Mountain West",
       "awayConference": "Mid-American",
       "homePoints": 0.0,
-      "awayPoints": 0.0,
+      "awayPoints": 7.0,
       "period": 1,
-      "clock": "08:38",
+      "clock": "08:26",
       "completedDrives": 2,
       "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 1
