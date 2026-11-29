@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T05:46:13.743001+00:00",
+  "updatedAt": "2026-11-29T05:51:10.587827+00:00",
   "liveGames": [
-    {
-      "id": 401856873,
-      "status": "in_progress",
-      "homeTeam": "Arizona",
-      "awayTeam": "Arizona State",
-      "homeConference": "Big 12",
-      "awayConference": "Big 12",
-      "homePoints": 42.0,
-      "awayPoints": 21.0,
-      "period": 4,
-      "clock": "01:53",
-      "completedDrives": 24,
-      "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 13
-    },
     {
       "id": 401856874,
       "status": "in_progress",
@@ -24,12 +9,12 @@
       "awayTeam": "Baylor",
       "homeConference": "Big 12",
       "awayConference": "Big 12",
-      "homePoints": 20.0,
-      "awayPoints": 25.0,
+      "homePoints": 26.0,
+      "awayPoints": 27.0,
       "period": 4,
-      "clock": "01:21",
-      "completedDrives": 21,
-      "homeOffensiveDrives": 11,
+      "clock": "00:53",
+      "completedDrives": 22,
+      "homeOffensiveDrives": 12,
       "awayOffensiveDrives": 10
     },
     {
@@ -42,7 +27,7 @@
       "homePoints": 37.0,
       "awayPoints": 17.0,
       "period": 4,
-      "clock": "11:54",
+      "clock": "11:04",
       "completedDrives": 22,
       "homeOffensiveDrives": 11,
       "awayOffensiveDrives": 11
@@ -54,10 +39,10 @@
       "awayTeam": "Oregon State",
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
-      "homePoints": 7.0,
+      "homePoints": 10.0,
       "awayPoints": 24.0,
       "period": 4,
-      "clock": "12:16",
+      "clock": "10:59",
       "completedDrives": 16,
       "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 8
@@ -79,8 +64,6 @@
     }
   ],
   "liveTeams": [
-    "Arizona",
-    "Arizona State",
     "Baylor",
     "Fresno State",
     "Hawai'i",
