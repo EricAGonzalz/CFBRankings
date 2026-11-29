@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T06:32:15.817827+00:00",
+  "updatedAt": "2026-11-29T06:36:16.851674+00:00",
   "liveGames": [
-    {
-      "id": 401860928,
-      "status": "in_progress",
-      "homeTeam": "Utah State",
-      "awayTeam": "Texas State",
-      "homeConference": "Pac-12",
-      "awayConference": "Pac-12",
-      "homePoints": 37.0,
-      "awayPoints": 31.0,
-      "period": 4,
-      "clock": "00:01",
-      "completedDrives": 27,
-      "homeOffensiveDrives": 13,
-      "awayOffensiveDrives": 14
-    },
     {
       "id": 401864547,
       "status": "in_progress",
@@ -27,7 +12,7 @@
       "homePoints": 10.0,
       "awayPoints": 10.0,
       "period": 4,
-      "clock": "14:15",
+      "clock": "13:15",
       "completedDrives": 11,
       "homeOffensiveDrives": 5,
       "awayOffensiveDrives": 6
@@ -35,8 +20,6 @@
   ],
   "liveTeams": [
     "Hawai'i",
-    "Sacramento State",
-    "Texas State",
-    "Utah State"
+    "Sacramento State"
   ]
 }
