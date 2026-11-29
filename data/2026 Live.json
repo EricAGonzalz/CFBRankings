@@ -1,37 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T03:31:56.409503+00:00",
+  "updatedAt": "2026-11-29T03:36:20.048803+00:00",
   "liveGames": [
-    {
-      "id": 401856877,
-      "status": "in_progress",
-      "homeTeam": "Oklahoma State",
-      "awayTeam": "Kansas",
-      "homeConference": "Big 12",
-      "awayConference": "Big 12",
-      "homePoints": 49.0,
-      "awayPoints": 47.0,
-      "period": 6,
-      "clock": "00:00",
-      "completedDrives": 29,
-      "homeOffensiveDrives": 14,
-      "awayOffensiveDrives": 15
-    },
-    {
-      "id": 401856765,
-      "status": "in_progress",
-      "homeTeam": "Vanderbilt",
-      "awayTeam": "Tennessee",
-      "homeConference": "SEC",
-      "awayConference": "SEC",
-      "homePoints": 12.0,
-      "awayPoints": 26.0,
-      "period": 4,
-      "clock": "01:05",
-      "completedDrives": 23,
-      "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 12
-    },
     {
       "id": 401856757,
       "status": "in_progress",
@@ -40,12 +10,12 @@
       "homeConference": "SEC",
       "awayConference": "SEC",
       "homePoints": 23.0,
-      "awayPoints": 21.0,
+      "awayPoints": 24.0,
       "period": 4,
-      "clock": "14:53",
-      "completedDrives": 18,
+      "clock": "13:02",
+      "completedDrives": 19,
       "homeOffensiveDrives": 10,
-      "awayOffensiveDrives": 8
+      "awayOffensiveDrives": 9
     },
     {
       "id": 401858315,
@@ -54,10 +24,10 @@
       "awayTeam": "Pittsburgh",
       "homeConference": "ACC",
       "awayConference": "ACC",
-      "homePoints": 20.0,
+      "homePoints": 27.0,
       "awayPoints": 17.0,
       "period": 4,
-      "clock": "08:26",
+      "clock": "06:32",
       "completedDrives": 19,
       "homeOffensiveDrives": 10,
       "awayOffensiveDrives": 9
@@ -72,10 +42,10 @@
       "homePoints": 13.0,
       "awayPoints": 27.0,
       "period": 4,
-      "clock": "13:25",
-      "completedDrives": 17,
+      "clock": "11:41",
+      "completedDrives": 18,
       "homeOffensiveDrives": 9,
-      "awayOffensiveDrives": 8
+      "awayOffensiveDrives": 9
     },
     {
       "id": 401856873,
@@ -84,12 +54,12 @@
       "awayTeam": "Arizona State",
       "homeConference": "Big 12",
       "awayConference": "Big 12",
-      "homePoints": 35.0,
+      "homePoints": 42.0,
       "awayPoints": 7.0,
       "period": 2,
-      "clock": "03:14",
-      "completedDrives": 12,
-      "homeOffensiveDrives": 5,
+      "clock": "02:54",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 7
     },
     {
@@ -117,7 +87,7 @@
       "homePoints": 14.0,
       "awayPoints": 13.0,
       "period": 2,
-      "clock": "07:56",
+      "clock": "05:32",
       "completedDrives": 7,
       "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 4
@@ -132,7 +102,7 @@
       "homePoints": 3.0,
       "awayPoints": 3.0,
       "period": 2,
-      "clock": "12:33",
+      "clock": "09:45",
       "completedDrives": 7,
       "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 4
@@ -145,12 +115,12 @@
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
       "homePoints": 0.0,
-      "awayPoints": 0.0,
+      "awayPoints": 7.0,
       "period": 1,
-      "clock": "07:10",
-      "completedDrives": 2,
+      "clock": "05:45",
+      "completedDrives": 3,
       "homeOffensiveDrives": 1,
-      "awayOffensiveDrives": 1
+      "awayOffensiveDrives": 2
     }
   ],
   "liveTeams": [
@@ -162,17 +132,13 @@
     "California",
     "Fresno State",
     "Houston",
-    "Kansas",
     "Nevada",
-    "Oklahoma State",
     "Oregon",
     "Oregon State",
     "Pittsburgh",
-    "Tennessee",
     "Texas State",
     "UNLV",
     "Utah State",
-    "Vanderbilt",
     "Washington"
   ]
 }
