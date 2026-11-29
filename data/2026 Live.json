@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T00:36:21.220832+00:00",
+  "updatedAt": "2026-11-29T00:41:10.909722+00:00",
   "liveGames": [
     {
       "id": 401856763,
@@ -12,9 +12,9 @@
       "homePoints": 31.0,
       "awayPoints": 34.0,
       "period": 4,
-      "clock": "01:23",
-      "completedDrives": 22,
-      "homeOffensiveDrives": 11,
+      "clock": "00:56",
+      "completedDrives": 23,
+      "homeOffensiveDrives": 12,
       "awayOffensiveDrives": 11
     },
     {
@@ -27,7 +27,7 @@
       "homePoints": 21.0,
       "awayPoints": 25.0,
       "period": 4,
-      "clock": "00:09",
+      "clock": "00:00",
       "completedDrives": 19,
       "homeOffensiveDrives": 10,
       "awayOffensiveDrives": 9
@@ -42,7 +42,7 @@
       "homePoints": 21.0,
       "awayPoints": 28.0,
       "period": 2,
-      "clock": "00:36",
+      "clock": "00:01",
       "completedDrives": 10,
       "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 4
@@ -57,10 +57,10 @@
       "homePoints": 14.0,
       "awayPoints": 21.0,
       "period": 2,
-      "clock": "07:39",
-      "completedDrives": 8,
+      "clock": "05:02",
+      "completedDrives": 9,
       "homeOffensiveDrives": 4,
-      "awayOffensiveDrives": 4
+      "awayOffensiveDrives": 5
     },
     {
       "id": 401860929,
@@ -69,12 +69,12 @@
       "awayTeam": "San Diego State",
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
-      "homePoints": 7.0,
+      "homePoints": 10.0,
       "awayPoints": 7.0,
       "period": 2,
-      "clock": "12:21",
-      "completedDrives": 7,
-      "homeOffensiveDrives": 3,
+      "clock": "10:26",
+      "completedDrives": 8,
+      "homeOffensiveDrives": 4,
       "awayOffensiveDrives": 4
     },
     {
@@ -87,9 +87,9 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "04:27",
-      "completedDrives": 5,
-      "homeOffensiveDrives": 2,
+      "clock": "01:12",
+      "completedDrives": 6,
+      "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 3
     },
     {
@@ -102,14 +102,30 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "04:00",
-      "completedDrives": 2,
+      "clock": "02:11",
+      "completedDrives": 3,
       "homeOffensiveDrives": 1,
+      "awayOffensiveDrives": 2
+    },
+    {
+      "id": 401858315,
+      "status": "in_progress",
+      "homeTeam": "California",
+      "awayTeam": "Pittsburgh",
+      "homeConference": "ACC",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:57",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
       "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
     "Boise State",
+    "California",
     "Colorado State",
     "Indiana",
     "Kansas",
@@ -117,6 +133,7 @@
     "Missouri",
     "Oklahoma",
     "Oklahoma State",
+    "Pittsburgh",
     "Purdue",
     "Rutgers",
     "San Diego State",
