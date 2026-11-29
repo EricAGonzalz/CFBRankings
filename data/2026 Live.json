@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T02:56:12.753797+00:00",
+  "updatedAt": "2026-11-29T03:03:50.094420+00:00",
   "liveGames": [
     {
       "id": 401856877,
@@ -12,25 +12,10 @@
       "homePoints": 34.0,
       "awayPoints": 34.0,
       "period": 4,
-      "clock": "01:53",
+      "clock": "00:09",
       "completedDrives": 24,
       "homeOffensiveDrives": 12,
       "awayOffensiveDrives": 12
-    },
-    {
-      "id": 401860929,
-      "status": "in_progress",
-      "homeTeam": "Washington State",
-      "awayTeam": "San Diego State",
-      "homeConference": "Pac-12",
-      "awayConference": "Pac-12",
-      "homePoints": 20.0,
-      "awayPoints": 14.0,
-      "period": 4,
-      "clock": "01:36",
-      "completedDrives": 21,
-      "homeOffensiveDrives": 11,
-      "awayOffensiveDrives": 10
     },
     {
       "id": 401856765,
@@ -39,13 +24,13 @@
       "awayTeam": "Tennessee",
       "homeConference": "SEC",
       "awayConference": "SEC",
-      "homePoints": 3.0,
+      "homePoints": 9.0,
       "awayPoints": 26.0,
       "period": 4,
-      "clock": "12:16",
-      "completedDrives": 18,
+      "clock": "09:14",
+      "completedDrives": 19,
       "homeOffensiveDrives": 9,
-      "awayOffensiveDrives": 9
+      "awayOffensiveDrives": 10
     },
     {
       "id": 401858538,
@@ -57,7 +42,7 @@
       "homePoints": 41.0,
       "awayPoints": 0.0,
       "period": 4,
-      "clock": "10:58",
+      "clock": "06:38",
       "completedDrives": 19,
       "homeOffensiveDrives": 10,
       "awayOffensiveDrives": 9
@@ -69,12 +54,12 @@
       "awayTeam": "Auburn",
       "homeConference": "SEC",
       "awayConference": "SEC",
-      "homePoints": 20.0,
+      "homePoints": 23.0,
       "awayPoints": 21.0,
       "period": 3,
-      "clock": "12:22",
-      "completedDrives": 12,
-      "homeOffensiveDrives": 6,
+      "clock": "09:43",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 6
     },
     {
@@ -87,9 +72,9 @@
       "homePoints": 20.0,
       "awayPoints": 7.0,
       "period": 3,
-      "clock": "06:05",
-      "completedDrives": 15,
-      "homeOffensiveDrives": 7,
+      "clock": "02:03",
+      "completedDrives": 16,
+      "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 8
     },
     {
@@ -100,11 +85,11 @@
       "homeConference": "Big Ten",
       "awayConference": "Big Ten",
       "homePoints": 13.0,
-      "awayPoints": 13.0,
+      "awayPoints": 20.0,
       "period": 3,
-      "clock": "06:08",
-      "completedDrives": 12,
-      "homeOffensiveDrives": 6,
+      "clock": "05:42",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 6
     },
     {
@@ -114,13 +99,13 @@
       "awayTeam": "Arizona State",
       "homeConference": "Big 12",
       "awayConference": "Big 12",
-      "homePoints": 14.0,
+      "homePoints": 21.0,
       "awayPoints": 7.0,
       "period": 2,
-      "clock": "15:00",
-      "completedDrives": 6,
-      "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 3
+      "clock": "12:11",
+      "completedDrives": 8,
+      "homeOffensiveDrives": 4,
+      "awayOffensiveDrives": 4
     },
     {
       "id": 401864548,
@@ -132,10 +117,10 @@
       "homePoints": 10.0,
       "awayPoints": 0.0,
       "period": 2,
-      "clock": "10:11",
-      "completedDrives": 6,
+      "clock": "05:54",
+      "completedDrives": 7,
       "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 3
+      "awayOffensiveDrives": 4
     },
     {
       "id": 401856874,
@@ -147,10 +132,10 @@
       "homePoints": 7.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "06:29",
-      "completedDrives": 2,
+      "clock": "05:18",
+      "completedDrives": 3,
       "homeOffensiveDrives": 1,
-      "awayOffensiveDrives": 1
+      "awayOffensiveDrives": 2
     },
     {
       "id": 401860928,
@@ -160,12 +145,12 @@
       "homeConference": "Pac-12",
       "awayConference": "Pac-12",
       "homePoints": 0.0,
-      "awayPoints": 0.0,
+      "awayPoints": 3.0,
       "period": 1,
-      "clock": "07:41",
-      "completedDrives": 2,
+      "clock": "06:34",
+      "completedDrives": 3,
       "homeOffensiveDrives": 1,
-      "awayOffensiveDrives": 1
+      "awayOffensiveDrives": 2
     }
   ],
   "liveTeams": [
@@ -183,13 +168,11 @@
     "Oregon",
     "Pittsburgh",
     "Purdue",
-    "San Diego State",
     "Tennessee",
     "Texas State",
     "UNLV",
     "Utah State",
     "Vanderbilt",
-    "Washington",
-    "Washington State"
+    "Washington"
   ]
 }
