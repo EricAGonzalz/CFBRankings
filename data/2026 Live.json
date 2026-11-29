@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T05:06:20.818104+00:00",
+  "updatedAt": "2026-11-29T05:11:14.877585+00:00",
   "liveGames": [
     {
       "id": 401856873,
@@ -12,25 +12,10 @@
       "homePoints": 42.0,
       "awayPoints": 14.0,
       "period": 4,
-      "clock": "12:49",
-      "completedDrives": 20,
-      "homeOffensiveDrives": 9,
+      "clock": "12:32",
+      "completedDrives": 21,
+      "homeOffensiveDrives": 10,
       "awayOffensiveDrives": 11
-    },
-    {
-      "id": 401864548,
-      "status": "in_progress",
-      "homeTeam": "UNLV",
-      "awayTeam": "Nevada",
-      "homeConference": "Mountain West",
-      "awayConference": "Mountain West",
-      "homePoints": 34.0,
-      "awayPoints": 14.0,
-      "period": 4,
-      "clock": "00:00",
-      "completedDrives": 18,
-      "homeOffensiveDrives": 9,
-      "awayOffensiveDrives": 9
     },
     {
       "id": 401856874,
@@ -42,10 +27,10 @@
       "homePoints": 20.0,
       "awayPoints": 16.0,
       "period": 4,
-      "clock": "13:05",
-      "completedDrives": 15,
+      "clock": "12:19",
+      "completedDrives": 16,
       "homeOffensiveDrives": 8,
-      "awayOffensiveDrives": 7
+      "awayOffensiveDrives": 8
     },
     {
       "id": 401860928,
@@ -57,7 +42,7 @@
       "homePoints": 20.0,
       "awayPoints": 17.0,
       "period": 3,
-      "clock": "08:02",
+      "clock": "05:12",
       "completedDrives": 16,
       "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 8
@@ -72,10 +57,10 @@
       "homePoints": 7.0,
       "awayPoints": 21.0,
       "period": 3,
-      "clock": "13:46",
-      "completedDrives": 11,
-      "homeOffensiveDrives": 5,
-      "awayOffensiveDrives": 6
+      "clock": "12:14",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 6,
+      "awayOffensiveDrives": 7
     },
     {
       "id": 401864547,
@@ -87,10 +72,10 @@
       "homePoints": 7.0,
       "awayPoints": 10.0,
       "period": 2,
-      "clock": "08:53",
-      "completedDrives": 5,
+      "clock": "06:03",
+      "completedDrives": 6,
       "homeOffensiveDrives": 3,
-      "awayOffensiveDrives": 2
+      "awayOffensiveDrives": 3
     }
   ],
   "liveTeams": [
@@ -100,11 +85,9 @@
     "Fresno State",
     "Hawai'i",
     "Houston",
-    "Nevada",
     "Oregon State",
     "Sacramento State",
     "Texas State",
-    "UNLV",
     "Utah State"
   ]
 }
