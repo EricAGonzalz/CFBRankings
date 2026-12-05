@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-05T17:11:30.203391+00:00",
+  "updatedAt": "2026-12-05T17:16:29.381634+00:00",
   "liveGames": [
     {
       "id": 401858318,
@@ -10,16 +10,33 @@
       "homeConference": "ACC",
       "awayConference": "ACC",
       "homePoints": 0.0,
+      "awayPoints": 6.0,
+      "period": 1,
+      "clock": "10:38",
+      "completedDrives": 2,
+      "homeOffensiveDrives": 1,
+      "awayOffensiveDrives": 1
+    },
+    {
+      "id": 401869536,
+      "status": "in_progress",
+      "homeTeam": "Buffalo",
+      "awayTeam": "Toledo",
+      "homeConference": "Mid-American",
+      "awayConference": "Mid-American",
+      "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "14:17",
-      "completedDrives": 0,
-      "homeOffensiveDrives": 0,
+      "clock": "13:11",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 0
     }
   ],
   "liveTeams": [
+    "Buffalo",
     "Miami",
+    "Toledo",
     "Wake Forest"
   ]
 }
