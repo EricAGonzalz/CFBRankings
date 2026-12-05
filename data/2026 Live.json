@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-05T03:35:41.388433+00:00",
+  "updatedAt": "2026-12-05T03:40:53.002400+00:00",
   "liveGames": [
-    {
-      "id": 401869546,
-      "status": "in_progress",
-      "homeTeam": "Georgia Southern",
-      "awayTeam": "Louisiana Tech",
-      "homeConference": "Sun Belt",
-      "awayConference": "Sun Belt",
-      "homePoints": 41.0,
-      "awayPoints": 17.0,
-      "period": 4,
-      "clock": "00:00",
-      "completedDrives": 22,
-      "homeOffensiveDrives": 10,
-      "awayOffensiveDrives": 12
-    },
     {
       "id": 401869533,
       "status": "in_progress",
@@ -27,7 +12,7 @@
       "homePoints": 14.0,
       "awayPoints": 26.0,
       "period": 3,
-      "clock": "10:02",
+      "clock": "08:01",
       "completedDrives": 15,
       "homeOffensiveDrives": 8,
       "awayOffensiveDrives": 7
@@ -42,7 +27,7 @@
       "homePoints": 21.0,
       "awayPoints": 3.0,
       "period": 4,
-      "clock": "14:35",
+      "clock": "12:09",
       "completedDrives": 15,
       "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 8
@@ -54,19 +39,17 @@
       "awayTeam": "North Dakota State",
       "homeConference": "Mountain West",
       "awayConference": "Mountain West",
-      "homePoints": 2.0,
+      "homePoints": 8.0,
       "awayPoints": 3.0,
       "period": 2,
-      "clock": "07:34",
-      "completedDrives": 12,
-      "homeOffensiveDrives": 6,
+      "clock": "05:49",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 6
     }
   ],
   "liveTeams": [
     "Boise State",
-    "Georgia Southern",
-    "Louisiana Tech",
     "New Mexico",
     "North Dakota State",
     "San Diego State",
