@@ -678,7 +678,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401858296,Miami,ACC,Duke,ACC,Home,2026-11-14T17:00:00.000Z,True,False,36,25,W,33,33,63.530
 2026,12,401858302,Miami,ACC,Virginia Tech,ACC,Home,2026-11-22T00:00:00.000Z,True,False,28,20,W,80,87,-29.590
 2026,13,401858311,Miami,ACC,Boston College,ACC,Home,2026-11-28T17:00:00.000Z,True,False,45,11,W,113,102,-51.510
-2026,14,401858318,Miami,ACC,Wake Forest,ACC,Home,2026-12-05T17:00:00.000Z,False,False,,,,3,5,162.596
+2026,14,401858318,Miami,ACC,Wake Forest,ACC,Home,2026-12-05T17:00:00.000Z,False,True,0,0,,3,5,162.596
 2026,1,401858207,Miami (OH),Mid-American,Pittsburgh,ACC,Away,2026-09-05T16:30:00.000Z,True,False,14,59,L,71,73,-7.360
 2026,3,401856797,Miami (OH),Mid-American,Cincinnati,Big 12,Away,2026-09-19T19:30:00.000Z,True,False,31,35,L,111,93,-37.681
 2026,4,401861970,Miami (OH),Mid-American,UConn,FBS Independents,Home,2026-09-26T19:30:00.000Z,True,False,24,21,W,46,64,2.677
@@ -1471,7 +1471,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401858301,Wake Forest,ACC,SMU,ACC,Away,2026-11-14T17:00:00.000Z,True,False,49,7,W,63,54,17.226
 2026,12,401858310,Wake Forest,ACC,Georgia Tech,ACC,Away,2026-11-21T17:00:00.000Z,True,False,50,29,W,128,112,-71.264
 2026,13,401858312,Wake Forest,ACC,Duke,ACC,Home,2026-11-28T20:30:00.000Z,True,False,31,7,W,33,33,63.530
-2026,14,401858318,Wake Forest,ACC,Miami,ACC,Away,2026-12-05T17:00:00.000Z,False,False,,,,4,4,165.162
+2026,14,401858318,Wake Forest,ACC,Miami,ACC,Away,2026-12-05T17:00:00.000Z,False,True,0,0,,4,4,165.162
 2026,1,401858437,Washington,Big Ten,Washington State,Pac-12,Home,2026-09-06T20:00:00.000Z,True,False,24,10,W,98,95,-41.020
 2026,2,401858446,Washington,Big Ten,Utah State,Pac-12,Home,2026-09-12T19:30:00.000Z,True,False,16,14,W,88,81,-25.018
 2026,4,401858470,Washington,Big Ten,Minnesota,Big Ten,Home,2026-09-27T03:00:00.000Z,True,False,24,27,L,105,83,-27.416

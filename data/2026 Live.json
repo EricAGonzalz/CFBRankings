@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-05T06:25:47.917551+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-05T17:11:30.203391+00:00",
+  "liveGames": [
+    {
+      "id": 401858318,
+      "status": "in_progress",
+      "homeTeam": "Miami",
+      "awayTeam": "Wake Forest",
+      "homeConference": "ACC",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "14:17",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Miami",
+    "Wake Forest"
+  ]
 }
