@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-05T04:20:49.622973+00:00",
+  "updatedAt": "2026-12-05T04:25:49.893880+00:00",
   "liveGames": [
     {
       "id": 401869533,
@@ -12,25 +12,10 @@
       "homePoints": 28.0,
       "awayPoints": 33.0,
       "period": 4,
-      "clock": "08:15",
-      "completedDrives": 22,
+      "clock": "07:25",
+      "completedDrives": 23,
       "homeOffensiveDrives": 12,
-      "awayOffensiveDrives": 10
-    },
-    {
-      "id": 401869542,
-      "status": "in_progress",
-      "homeTeam": "Boise State",
-      "awayTeam": "San Diego State",
-      "homeConference": "Pac-12",
-      "awayConference": "Pac-12",
-      "homePoints": 28.0,
-      "awayPoints": 17.0,
-      "period": 4,
-      "clock": "02:00",
-      "completedDrives": 19,
-      "homeOffensiveDrives": 9,
-      "awayOffensiveDrives": 10
+      "awayOffensiveDrives": 11
     },
     {
       "id": 401874049,
@@ -49,10 +34,8 @@
     }
   ],
   "liveTeams": [
-    "Boise State",
     "New Mexico",
     "North Dakota State",
-    "San Diego State",
     "Texas Tech",
     "Utah"
   ]
