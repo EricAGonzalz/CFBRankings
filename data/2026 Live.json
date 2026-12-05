@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-05T00:05:50.217427+00:00",
+  "updatedAt": "2026-12-05T00:10:58.099173+00:00",
   "liveGames": [
     {
       "id": 401869535,
@@ -12,14 +12,31 @@
       "homePoints": 3.0,
       "awayPoints": 3.0,
       "period": 2,
-      "clock": "05:48",
+      "clock": "04:15",
       "completedDrives": 7,
       "homeOffensiveDrives": 3,
       "awayOffensiveDrives": 4
+    },
+    {
+      "id": 401869546,
+      "status": "in_progress",
+      "homeTeam": "Georgia Southern",
+      "awayTeam": "Louisiana Tech",
+      "homeConference": "Sun Belt",
+      "awayConference": "Sun Belt",
+      "homePoints": 6.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:46",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 1,
+      "awayOffensiveDrives": 0
     }
   ],
   "liveTeams": [
+    "Georgia Southern",
     "Jacksonville State",
-    "Liberty"
+    "Liberty",
+    "Louisiana Tech"
   ]
 }
