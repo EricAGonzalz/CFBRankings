@@ -1,7 +1,22 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-06T01:16:20.536140+00:00",
+  "updatedAt": "2026-12-06T01:21:22.693135+00:00",
   "liveGames": [
+    {
+      "id": 401869532,
+      "status": "in_progress",
+      "homeTeam": "UTSA",
+      "awayTeam": "North Texas",
+      "homeConference": "American Athletic",
+      "awayConference": "American Athletic",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:37",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
+    },
     {
       "id": 401869534,
       "status": "in_progress",
@@ -12,14 +27,16 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "12:41",
-      "completedDrives": 1,
-      "homeOffensiveDrives": 0,
+      "clock": "10:37",
+      "completedDrives": 2,
+      "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
     "Indiana",
-    "UCLA"
+    "North Texas",
+    "UCLA",
+    "UTSA"
   ]
 }
