@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <title>CFB Efficiency</title>
 
   <style>
@@ -91,10 +88,10 @@
 
     .conference-menu{position:relative;display:inline-block}
     .conference-menu-button{border:0;background:transparent;color:var(--text);padding:0;min-width:140px;text-align:left;cursor:pointer;display:inline-flex;justify-content:space-between;align-items:center;gap:8px}
-    /* Match the solid native select arrow used by Filter and Week. */
-    /* Match the select dropdowns: a bold V-shaped chevron, not a solid triangle. */
-    /* Reuse the browser-native select arrow used by Filter and Week. */
-    .control .conference-menu-button .conference-native-arrow{appearance:auto;-webkit-appearance:menulist;display:block;flex:0 0 25px;width:25px;min-width:0;height:21px;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--text);pointer-events:none;outline:none}
+    /* Same SVG chevron as the Matchup dropdowns (a <select> can't sit inside a <button>). */
+    .conference-chevron{flex:0 0 12px;width:12px;height:8px;margin-right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/12px 8px;transition:transform .18s ease}
+    .conference-menu.open .conference-chevron{transform:rotate(180deg)}
+    @media(prefers-reduced-motion:reduce){.conference-chevron{transition:none}}
     .conference-menu-list{display:none;position:absolute;left:0;top:calc(100% + 10px);z-index:40;min-width:240px;max-height:360px;overflow-y:auto;padding:8px;background:var(--card);border:1px solid var(--chip-border);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
     .conference-menu.open .conference-menu-list{display:block}
     .conference-menu-actions{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:7px;margin-bottom:5px;border-bottom:1px solid #e8e8e8}
@@ -136,8 +133,7 @@
 
     /* Matchup Predictor — balanced control spacing and a centered comparison */
     .matchup-shell{padding:20px;border-radius:2px;box-shadow:none;overflow:visible}
-    .matchup-hero{background:transparent;color:var(--text);padding:0 0 18px;border-bottom:1px solid var(--grid);position:static;overflow:visible}
-    .matchup-hero::after{display:none}
+    .matchup-hero{padding:0 0 18px;border-bottom:1px solid var(--grid)}
     .matchup-kicker{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
     .matchup-title{margin:4px 0 0;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:0}
     .matchup-intro{margin:7px 0 0;max-width:760px;color:var(--muted);font-size:13px;line-height:1.5}
@@ -161,8 +157,7 @@
     #matchLocation:focus-visible,#matchTeam1:focus-visible,#matchTeam2:focus-visible{outline:2px solid var(--link);outline-offset:2px}
     #matchLocation:hover,#matchTeam1:hover,#matchTeam2:hover{border-color:#999}
     .matchup-grid{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:16px;align-items:center}
-    .matchup-team-card{position:relative;min-height:132px;padding:20px;border:1px solid var(--grid);border-radius:8px;background:#fafafa;box-shadow:none;display:flex;flex-direction:column;justify-content:center}
-    .matchup-team-card::before{display:none}
+    .matchup-team-card{min-height:132px;padding:20px;border:1px solid var(--grid);border-radius:8px;background:#fafafa;display:flex;flex-direction:column;justify-content:center}
     .matchup-team-number{font-size:10px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
     .matchup-team-card .control.column{width:100%;gap:6px}
     .matchup-team-card .control.column label{font-size:11px;color:var(--muted)}
@@ -204,9 +199,8 @@
     .quality-team-note strong{font-size:12px;display:block;margin-bottom:5px}.quality-team-note>div{white-space:normal;overflow-wrap:anywhere}.quality-output{min-width:0;max-width:100%;white-space:normal}.quality-output>.note{white-space:normal;max-width:100%;line-height:1.5}
     @media(max-width:720px){.quality-notes{grid-template-columns:1fr}}
     .matchup-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:18px}
-    .primary{border:1px solid #111;background:#111;color:#fff;border-radius:999px;padding:9px 17px;font-size:13px;font-weight:800;cursor:pointer}
-    .matchup-actions .primary{min-width:0;padding:9px 18px;letter-spacing:0;box-shadow:none;transition:background .15s ease}
-    .matchup-actions .primary:not(:disabled):hover{transform:none;box-shadow:none;background:#2a2a2a}
+    .primary{border:1px solid #111;background:#111;color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s ease}
+    .primary:not(:disabled):hover{background:#2a2a2a}
     .primary:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
     .result-card{margin-top:14px;padding:16px;overflow:visible;border-radius:2px;border:1px solid #cfcfcf;box-shadow:none}
     .result-banner{background:transparent;color:var(--text);text-align:left;padding:0 0 10px;border-bottom:1px solid var(--grid);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
@@ -273,20 +267,6 @@
     .team-print-actions button{flex:1;border:1px solid var(--grid);background:#fff;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer}
     .team-print-actions button:hover{background:var(--link-hover)}
     .team-publish-message{display:none;margin:7px 4px 2px;color:var(--bad);font-size:11px}.team-publish-message.visible{display:block}
-    .team-print-report{position:absolute;left:-10000px;top:0;width:1100px;background:#fff;color:#111;padding:38px 42px;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;z-index:-1}
-    .team-print-header{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:18px}
-    .team-print-header h1{margin:0;font-size:28px;line-height:1.15}.team-print-header p{margin:5px 0 0;color:#555;font-size:13px}
-    .team-print-report .card{margin:0 0 20px!important;border:1px solid #ccc!important;padding:18px!important;break-inside:avoid;background:#fff}
-    .team-print-report .section-title{font-size:17px;margin-bottom:12px}
-    .team-print-report .summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .team-print-report .trend-wrap{height:auto!important;min-height:0}
-    .team-print-report .trend-wrap img{display:block;width:100%;height:auto}
-    .team-print-report .table-wrap{overflow:visible!important;border:0!important}
-    .team-print-report table{font-size:10px}.team-print-report th,.team-print-report td{padding:5px 6px}
-    .team-print-report .note{font-size:10px}.team-print-report a{color:inherit;text-decoration:none}
-    .team-print-footer{margin-top:12px;padding-top:8px;border-top:1px solid #aaa;color:#666;font-size:9px}
-
-
 
     /* ---------- Paginated report exports ---------- */
     .report-render-root{position:absolute;left:-20000px;top:0;z-index:-1000;background:#e9e9e9}
@@ -312,7 +292,57 @@
     .report-chart{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
     .report-conference-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.report-summary-box{border:1px solid #d0d0d0;padding:9px 11px}.report-summary-box span{display:block;font-size:8px;text-transform:uppercase;color:#666;font-weight:700}.report-summary-box strong{display:block;margin-top:3px;font-size:16px}
     .report-schedule-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.report-schedule-summary>div{border:1px solid #d0d0d0;padding:9px 10px}.report-schedule-summary span{font-size:8px;text-transform:uppercase;color:#666;font-weight:700}.report-schedule-summary strong{display:block;margin-top:3px;font-size:15px}
-    .report-match-scoreboard{display:grid;grid-template-columns:1fr 1px 1fr;border:1px solid #d0d0d0;margin-bottom:14px;background:#fff}.report-match-divider{background:#d0d0d0}.report-match-team{padding:26px 18px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center}.report-match-team.winner{background:#f7f7f7}.report-match-team-name{font-size:18px;font-weight:800}.report-match-team-meta{margin-top:4px;color:#666;font-size:10px}.report-match-score{margin-top:12px;font-size:44px;font-weight:850;line-height:1}.report-match-winner{margin-top:8px;color:#666;font-size:8px;font-weight:800;letter-spacing:.45px;text-transform:uppercase}.report-match-verdict{border:1px solid #d0d0d0;padding:14px 16px;margin-bottom:14px}.report-match-verdict strong{display:block;font-size:15px}.report-match-verdict span{display:block;margin-top:4px;color:#666;font-size:10px}.report-probability-track{display:flex;height:8px;margin-top:12px;border-radius:999px;overflow:hidden;background:#ddd}.report-probability-track i{display:block;height:100%;font-style:normal}.report-match-chart-frame{border:1px solid #d0d0d0;padding:12px;background:#fff}.report-match-chart-frame img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain}.report-match-chart-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.report-match-team-chip{border:1px solid #d0d0d0;border-left:4px solid #111;padding:7px 9px;font-size:9px;font-weight:700;background:#fff}.report-match-breakdown{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #d0d0d0;margin-top:14px}.report-match-breakdown>div{padding:12px;border-right:1px solid #d0d0d0}.report-match-breakdown>div:last-child{border-right:0}.report-match-breakdown span{display:block;color:#666;font-size:8px;text-transform:uppercase;font-weight:700;letter-spacing:.25px}.report-match-breakdown strong{display:block;margin-top:5px;font-size:17px}.report-match-layout{display:grid;grid-template-columns:430px minmax(0,1fr);gap:18px;height:100%}.report-match-col{min-width:0;display:flex;flex-direction:column}.report-match-layout .report-match-scoreboard{margin-bottom:12px}.report-match-layout .report-match-team{padding:18px 14px;min-height:150px}.report-match-layout .report-match-team-name{font-size:17px}.report-match-layout .report-match-score{font-size:52px}.report-match-layout .report-match-verdict{margin-bottom:12px}.report-match-layout .report-match-breakdown{margin-top:12px}.report-match-chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}.report-match-chart-head .report-section-title{margin:0}.report-match-metric{font-size:10px;color:#666;text-align:right}.report-match-chart-col .report-match-chart-frame{height:500px;flex:0 0 500px;min-height:0;display:flex;align-items:center;justify-content:center}.report-match-chart-col .report-match-chart-frame img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}.report-card{border:1px solid #d0d0d0;background:#fff}.report-card-head{padding:10px 12px;border-bottom:1px solid #d0d0d0}.report-card-head .report-section-title{margin:0;font-size:13px}.report-card-body{padding:12px}.report-card.compact .report-card-body{padding:0}.report-card.flush .report-card-body{padding:0}.report-game-preview{display:flex;flex-direction:column;height:100%;min-height:0}.report-game-preview-top{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:stretch;flex:0 0 auto;margin-bottom:12px}.report-game-preview-top>.report-card{height:100%}.report-game-preview-top>.report-card>.report-card-body{height:100%}.report-game-preview .report-match-scoreboard{margin:0;height:100%}.report-game-preview .report-match-team{min-height:118px;padding:13px 12px}.report-game-preview .report-match-team-name{font-size:16px}.report-game-preview .report-match-score{font-size:42px;margin-top:8px}.report-game-preview-side{display:flex;flex-direction:column;gap:12px;height:100%}.report-game-preview-side .report-match-verdict{margin:0;padding:0;border:0}.report-game-preview-side .report-match-breakdown{margin:0;grid-template-columns:repeat(5,minmax(0,1fr));border:0}.report-game-preview-side .report-match-breakdown>div{padding:8px 6px}.report-game-preview-side .report-match-breakdown span{font-size:7px;line-height:1.1}.report-game-preview-side .report-match-breakdown strong{font-size:13px;line-height:1.15}.report-game-preview-chart{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.report-game-preview-chart .report-match-chart-head{margin-bottom:6px}.report-game-preview-chart .report-match-chart-meta{margin-bottom:6px}.report-game-preview-chart .report-match-chart-frame{flex:0 0 330px;height:330px;min-height:330px;display:flex;align-items:center;justify-content:center;padding:8px}.report-game-preview-chart .report-match-chart-frame img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}.report-game-preview-chart .report-note{margin:8px 2px 0;padding:0 2px 2px}.report-game-preview-chart .report-card-body{padding:8px 10px 12px}.report-game-preview-chart .report-card-head{padding:10px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.report-game-preview-chart .report-card-head .report-match-metric{margin-left:auto;flex:0 0 auto}.report-game-preview-chart .report-chart-title-group{display:flex;flex-direction:column;gap:7px;min-width:0}.report-game-preview-chart .report-chart-title-group .report-section-title{margin:0}.report-game-preview-chart .report-chart-title-group .report-match-chart-meta{margin:0;gap:8px}.report-game-preview-chart .report-chart-title-group .report-match-team-chip{padding:5px 8px;font-size:8px}.report-game-preview-chart .report-card-body{padding-top:8px}
+    .report-match-scoreboard{display:grid;grid-template-columns:1fr 1px 1fr;border:1px solid #d0d0d0;margin-bottom:14px;background:#fff}
+    .report-match-divider{background:#d0d0d0}
+    .report-match-team{padding:26px 18px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .report-match-team.winner{background:#f7f7f7}
+    .report-match-team-name{font-size:18px;font-weight:800}
+    .report-match-team-meta{margin-top:4px;color:#666;font-size:10px}
+    .report-match-score{margin-top:12px;font-size:44px;font-weight:850;line-height:1}
+    .report-match-winner{margin-top:8px;color:#666;font-size:8px;font-weight:800;letter-spacing:.45px;text-transform:uppercase}
+    .report-match-verdict{border:1px solid #d0d0d0;padding:14px 16px;margin-bottom:14px}
+    .report-match-verdict strong{display:block;font-size:15px}
+    .report-match-verdict span{display:block;margin-top:4px;color:#666;font-size:10px}
+    .report-probability-track{display:flex;height:8px;margin-top:12px;border-radius:999px;overflow:hidden;background:#ddd}
+    .report-probability-track i{display:block;height:100%;font-style:normal}
+    .report-match-chart-frame{border:1px solid #d0d0d0;padding:12px;background:#fff}
+    .report-match-chart-frame img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain}
+    .report-match-chart-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .report-match-team-chip{border:1px solid #d0d0d0;border-left:4px solid #111;padding:7px 9px;font-size:9px;font-weight:700;background:#fff}
+    .report-match-breakdown{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #d0d0d0;margin-top:14px}
+    .report-match-breakdown>div{padding:12px;border-right:1px solid #d0d0d0}
+    .report-match-breakdown>div:last-child{border-right:0}
+    .report-match-breakdown span{display:block;color:#666;font-size:8px;text-transform:uppercase;font-weight:700;letter-spacing:.25px}
+    .report-match-breakdown strong{display:block;margin-top:5px;font-size:17px}
+    .report-match-metric{font-size:10px;color:#666;text-align:right}
+    .report-card{border:1px solid #d0d0d0;background:#fff}
+    .report-card-head{padding:10px 12px;border-bottom:1px solid #d0d0d0}
+    .report-card-head .report-section-title{margin:0;font-size:13px}
+    .report-card-body{padding:12px}
+    .report-card.compact .report-card-body,.report-card.flush .report-card-body{padding:0}
+    .report-game-preview{display:flex;flex-direction:column;height:100%;min-height:0}
+    .report-game-preview-top{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:stretch;flex:0 0 auto;margin-bottom:12px}
+    .report-game-preview-top>.report-card,.report-game-preview-top>.report-card>.report-card-body{height:100%}
+    .report-game-preview .report-match-scoreboard{margin:0;height:100%}
+    .report-game-preview .report-match-team{min-height:118px;padding:13px 12px}
+    .report-game-preview .report-match-team-name{font-size:16px}
+    .report-game-preview .report-match-score{font-size:42px;margin-top:8px}
+    .report-game-preview-side{display:flex;flex-direction:column;gap:12px;height:100%}
+    .report-game-preview-side .report-match-verdict{margin:0;padding:0;border:0}
+    .report-game-preview-side .report-match-breakdown{margin:0;grid-template-columns:repeat(5,minmax(0,1fr));border:0}
+    .report-game-preview-side .report-match-breakdown>div{padding:8px 6px}
+    .report-game-preview-side .report-match-breakdown span{font-size:7px;line-height:1.1}
+    .report-game-preview-side .report-match-breakdown strong{font-size:13px;line-height:1.15}
+    .report-game-preview-chart{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    .report-game-preview-chart .report-match-chart-frame{flex:0 0 330px;height:330px;min-height:330px;display:flex;align-items:center;justify-content:center;padding:8px}
+    .report-game-preview-chart .report-match-chart-frame img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+    .report-game-preview-chart .report-note{margin:8px 2px 0;padding:0 2px 2px}
+    .report-game-preview-chart .report-card-head{padding:10px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .report-game-preview-chart .report-card-head .report-match-metric{margin-left:auto;flex:0 0 auto}
+    .report-game-preview-chart .report-chart-title-group{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .report-game-preview-chart .report-chart-title-group .report-section-title{margin:0}
+    .report-game-preview-chart .report-chart-title-group .report-match-chart-meta{margin:0;gap:8px}
+    .report-game-preview-chart .report-chart-title-group .report-match-team-chip{padding:5px 8px;font-size:8px}
     /* ---------- Legacy page-specific publishing ---------- */
     .legacy-rank-print-header,.legacy-rank-print-footer{display:none}
     .legacy-png-stage{position:fixed;left:-20000px;top:0;width:1320px;pointer-events:none;z-index:-1}
@@ -341,10 +371,6 @@
       body.rankings-printing .live-dot{display:inline-block!important;width:8px!important;height:8px!important;background:#d71920!important;animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       body.rankings-printing .legacy-rank-print-footer{display:block!important;margin-top:8px;padding-top:6px;border-top:1px solid #888;font-size:7.5pt;color:#444}
 
-      body.matchup-printing{margin:0;background:#fff}
-      body.matchup-printing .topbar,body.matchup-printing .season-links,body.matchup-printing .view-toolbar,body.matchup-printing .matchup-shell,body.matchup-printing .error{display:none!important}
-      body.matchup-printing .view{display:none!important}body.matchup-printing #view-matchup{display:block!important}
-      body.matchup-printing #matchResult,body.matchup-printing #matchComparison,body.matchup-printing #matchDetails{display:block!important;border:0!important;box-shadow:none!important}
     }
 
     @media(max-width:1000px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chart-wrap{height:620px}}
@@ -361,10 +387,6 @@
 
     @media print{
       body{margin:0;background:#fff}.topbar,.view-toolbar,.note,.page-menu,.season-links{display:none!important}.view{display:none!important}.view.active{display:block!important}.card,.table-wrap{border:0!important;padding:0!important}.app-content{margin:0}.chart-wrap{height:650px}
-      body.team-printing .page{display:none!important}
-      body.team-printing .team-print-report{display:block!important;position:static!important;left:auto!important;top:auto!important;width:auto!important;padding:.35in .4in!important;z-index:auto!important}
-      body.team-printing .team-print-report .card{border:1px solid #bbb!important;padding:14px!important;margin-bottom:14px!important}
-      body.team-printing .team-print-report .table-wrap{padding:0!important}
     }
   </style>
 </head>
@@ -373,7 +395,7 @@
     <header class="topbar">
       <div class="brandrow">
         <div>
-          <a id="brandHomeLink" class="brand-home" href="?year=2026" aria-label="Open rankings"><h1 id="pageTitle">CFB Rankings</h1></a>
+          <a id="brandHomeLink" class="brand-home" href="./" aria-label="Open rankings"><h1 id="pageTitle">CFB Rankings</h1></a>
           <p class="subtitle" id="pageSubtitle">Only FBS vs FBS games are used in calculations.</p>
           <p class="statusline" id="statusLine"></p>
         </div>
@@ -397,11 +419,11 @@
         <div class="view-toolbar">
           <div class="controls">
             <div class="control"><label for="rankTeamSearch">Team</label><input id="rankTeamSearch" placeholder="Search teams..." /></div>
-            <div class="control"><label>Conf</label><div class="conference-menu" id="rankConfMenu"><button class="conference-menu-button" id="rankConfButton" type="button"><span id="rankConfText">All conferences</span><select class="conference-native-arrow" tabindex="-1" aria-hidden="true"><option value=""></option></select></button><div class="conference-menu-list"><div class="conference-menu-actions"><button id="rankConfAll" type="button">Select all</button><button id="rankConfClear" type="button">Clear</button></div><div id="rankConfOptions"></div></div></div></div>
+            <div class="control"><label>Conf</label><div class="conference-menu" id="rankConfMenu"><button class="conference-menu-button" id="rankConfButton" type="button" aria-haspopup="true" aria-expanded="false"><span id="rankConfText">All conferences</span><span class="conference-chevron" aria-hidden="true"></span></button><div class="conference-menu-list"><div class="conference-menu-actions"><button id="rankConfAll" type="button">Select all</button><button id="rankConfClear" type="button">Clear</button></div><div id="rankConfOptions"></div></div></div></div>
             <div class="control"><label for="rankTopN">Filter</label><select id="rankTopN"><option value="0">All</option><option value="25">Top 25</option><option value="50">Top 50</option><option value="100">Top 100</option></select></div>
             <div class="control"><label for="rankWeek">Week</label><select id="rankWeek"><option value="current">Current</option></select></div>
           </div>
-          <div class="publish-menu" id="rankPublishMenu"><button class="print-button" id="rankPublishButton">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list"><button id="rankPublishPdf">Publish to PDF</button><button id="rankPublishPng">Publish PNGs as ZIP</button></div></div>
+          <div class="publish-menu" id="rankPublishMenu"><button class="print-button" id="rankPublishButton" type="button" aria-haspopup="true" aria-expanded="false">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list"><button id="rankPublishPdf">Publish to PDF</button><button id="rankPublishPng">Publish PNGs as ZIP</button></div></div>
         </div>
         <section class="legacy-rank-print-header" aria-hidden="true"><h1>College Football Efficiency Rankings</h1><p class="report-season" id="legacyRankPrintSeason"></p><p class="report-meta" id="legacyRankPrintMeta"></p></section>
         <div class="table-wrap" id="rankingsCapture"><table id="rankingsTable"><thead></thead><tbody></tbody></table><div id="rankLoading" class="loading">Loading…</div><div id="rankNote" class="note"></div></div>
@@ -466,11 +488,11 @@
         <div class="card chart-card">
           <div class="view-toolbar">
             <div class="controls">
-              <div class="control"><label>Conf</label><div class="conference-menu" id="confMenu"><button class="conference-menu-button" id="confMenuButton" type="button"><span id="confMenuText">All conferences</span><select class="conference-native-arrow" tabindex="-1" aria-hidden="true"><option value=""></option></select></button><div class="conference-menu-list"><div class="conference-menu-actions"><button id="confPower4">Power 4</button><button id="confGroup6">Group of 6</button><button id="confAll">Select all</button><button id="confClear">Clear</button></div><div id="confOptions"></div></div></div></div>
+              <div class="control"><label>Conf</label><div class="conference-menu" id="confMenu"><button class="conference-menu-button" id="confMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><span id="confMenuText">All conferences</span><span class="conference-chevron" aria-hidden="true"></span></button><div class="conference-menu-list"><div class="conference-menu-actions"><button id="confPower4">Power 4</button><button id="confGroup6">Group of 6</button><button id="confAll">Select all</button><button id="confClear">Clear</button></div><div id="confOptions"></div></div></div></div>
               <div class="control"><label for="confMetric">Rating</label><select id="confMetric"><option value="ModelRtg">Model Rating</option><option value="AdjRtg">Adjusted Rating</option><option value="NetRtg" selected>Net Rating</option><option value="Ortg">Offensive Rating</option><option value="DRtg">Defensive Rating</option><option value="SOS">Strength of Schedule</option></select></div>
               <div class="control"><label for="confLabels">Labels</label><select id="confLabels"><option value="top3">Top 3 / conference</option><option value="top5">Top 5 / conference</option><option value="all" selected>All teams</option><option value="none">None</option></select></div>
             </div>
-            <div class="publish-menu" id="confPublishMenu"><button class="print-button" id="confPublishButton">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list"><button id="confPublishPdf">Export graph to PDF</button><button id="confPublishPng">Export graph to PNG</button></div></div>
+            <div class="publish-menu" id="confPublishMenu"><button class="print-button" id="confPublishButton" type="button" aria-haspopup="true" aria-expanded="false">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list"><button id="confPublishPdf">Export graph to PDF</button><button id="confPublishPng">Export graph to PNG</button></div></div>
           </div>
           <div class="conference-summary"><div><span>Teams shown</span><strong id="confTeamsShown">—</strong></div><div><span>Conferences shown</span><strong id="confConfsShown">—</strong></div><div><span>Selected metric</span><strong id="confMetricSummary">—</strong></div></div>
           <div class="chart-wrap"><canvas id="conferenceChart"></canvas></div>
@@ -509,8 +531,6 @@
     </main>
   </div>
 
-  <div id="teamPrintReport" class="team-print-report" aria-hidden="true"></div>
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -519,8 +539,11 @@
     const RAW_BASE = "https://raw.githubusercontent.com/EricAGonzalz/CFBRankings/main/data/";
     const DATA_DIR = "data";
     const FIRST_SEASON = 2009;
-    const DEFAULT_YEAR = "2026";
-    const CURRENT_SEASON = Math.max(new Date().getFullYear(), Number(DEFAULT_YEAR));
+    // Newest season whose data is known to exist. A season runs from late August
+    // into January, so January-July still belongs to last year's season.
+    const LATEST_KNOWN_SEASON = 2026;
+    const CURRENT_SEASON = (()=>{const d=new Date();return Math.max(LATEST_KNOWN_SEASON,d.getMonth()>=7?d.getFullYear():d.getFullYear()-1)})();
+    const DEFAULT_YEAR = String(CURRENT_SEASON);
     const OFFENSE_WEIGHT = 1;
     const DEFENSE_WEIGHT = 1;
     // Model Rating blends raw performance with opponent-adjusted performance.
@@ -538,36 +561,40 @@
     const OT_ADJ_RTG_SCALE = 12;
     const RANKINGS_UPDATE_CHECK_MS = 60000;
     const LIVE_UPDATE_CHECK_MS = 20000;
+    // A missing archive week for the current season is retried after this long,
+    // instead of being re-requested on every refresh.
+    const MISSING_WEEK_RETRY_MS = 10*60*1000;
 
     const APP = {
       view:"rankings",
       year:DEFAULT_YEAR,
       team:null,
+      rows:[],
+      rowIndex:new Map(),
+      teamListKey:"",
+      leagueCache:null,
       masterCache:new Map(),
-      rankingWeekCache:new Map(),
-      rankingsWeek:"current",
-      scheduleCache:new Map(),
-      matchExclusions:new Set(),
       liveCache:new Map(),
+      scheduleCache:new Map(),
+      historyCache:new Map(),
+      rankingWeekCache:new Map(),
+      rankingWeekMisses:new Map(),
+      rankingsWeek:"current",
+      weekPickerYear:null,
+      weekPickerPromise:null,
+      matchExclusions:new Set(),
       champions:{},
       colors:{conferences:{},teams:{}},
-      rows:[],
-      header:[],
-      headerMap:new Map(),
       conferenceChart:null,
       teamTrendChart:null,
       teamTrendHidden:new Set(),
       scheduleComparisonCharts:new Map(),
       matchComparisonChart:null,
-      rankingsFingerprints:new Map(),
-      rankingsUpdatePendingYears:new Set(),
-      rankingsCheckInProgress:false,
-      rankingsRefreshInProgress:false,
-      rankingsUpdateTimer:null,
-      liveFingerprints:new Map(),
-      liveCheckInProgress:false,
-      liveRefreshInProgress:false,
-      liveUpdateTimer:null
+      rankRenderToken:0,
+      fingerprints:{master:new Map(),live:new Map()},
+      checkInProgress:{master:false,live:false},
+      refreshInProgress:false,
+      updateTimers:[]
     };
 
 
@@ -587,7 +614,7 @@
       matchLocation:$("matchLocation"),matchTeam1:$("matchTeam1"),matchTeam2:$("matchTeam2"),matchPredict:$("matchPredict"),matchPublishMenu:$("matchPublishMenu"),matchPublishButton:$("matchPublishButton"),matchPublishPdf:$("matchPublishPdf"),matchPublishPng:$("matchPublishPng"),matchError:$("matchError"),matchResult:$("matchResult"),matchComparison:$("matchComparison"),matchDetails:$("matchDetails"),matchRow1:$("matchRow1"),matchRow2:$("matchRow2"),matchName1:$("matchName1"),matchName2:$("matchName2"),matchMeta1:$("matchMeta1"),matchMeta2:$("matchMeta2"),matchScore1:$("matchScore1"),matchScore2:$("matchScore2"),matchHeadline:$("matchHeadline"),matchSubheadline:$("matchSubheadline"),matchDrives:$("matchDrives"),matchEff1:$("matchEff1"),matchEff2:$("matchEff2"),matchWinProb:$("matchWinProb"),matchConfidence:$("matchConfidence"),
       confMenu:$("confMenu"),confMenuButton:$("confMenuButton"),confMenuText:$("confMenuText"),confOptions:$("confOptions"),confPower4:$("confPower4"),confGroup6:$("confGroup6"),confAll:$("confAll"),confClear:$("confClear"),confMetric:$("confMetric"),confLabels:$("confLabels"),confTeamsShown:$("confTeamsShown"),confConfsShown:$("confConfsShown"),confMetricSummary:$("confMetricSummary"),conferenceChart:$("conferenceChart"),confPublishMenu:$("confPublishMenu"),confPublishButton:$("confPublishButton"),confPublishPdf:$("confPublishPdf"),confPublishPng:$("confPublishPng"),
       teamError:$("teamError"),teamPrompt:$("teamPrompt"),teamPicker:$("teamPicker"),teamContent:$("teamContent"),teamRecord:$("teamRecord"),teamRank:$("teamRank"),teamAdjRank:$("teamAdjRank"),teamAdjRtg:$("teamAdjRtg"),teamORtg:$("teamORtg"),teamDRtg:$("teamDRtg"),teamSOS:$("teamSOS"),teamPyW:$("teamPyW"),teamTrendWrap:$("teamTrendWrap"),teamTrendChart:$("teamTrendChart"),teamTrendEmpty:$("teamTrendEmpty"),teamCurrentRecord:$("teamCurrentRecord"),teamRemaining:$("teamRemaining"),teamProjected:$("teamProjected"),teamScheduleBody:$("teamScheduleBody"),
-      teamPublishMenu:$("teamPublishMenu"),teamPublishButton:$("teamPublishButton"),teamPrintSummary:$("teamPrintSummary"),teamPrintTrend:$("teamPrintTrend"),teamPrintSchedule:$("teamPrintSchedule"),teamPrintAll:$("teamPrintAll"),teamPrintNone:$("teamPrintNone"),teamPublishPdf:$("teamPublishPdf"),teamPublishPng:$("teamPublishPng"),teamPublishMessage:$("teamPublishMessage"),teamPrintReport:$("teamPrintReport"),teamSummarySection:$("teamSummarySection"),teamTrendSection:$("teamTrendSection"),teamScheduleSection:$("teamScheduleSection")
+      teamPublishMenu:$("teamPublishMenu"),teamPublishButton:$("teamPublishButton"),teamPrintSummary:$("teamPrintSummary"),teamPrintTrend:$("teamPrintTrend"),teamPrintSchedule:$("teamPrintSchedule"),teamPrintAll:$("teamPrintAll"),teamPrintNone:$("teamPrintNone"),teamPublishPdf:$("teamPublishPdf"),teamPublishPng:$("teamPublishPng"),teamPublishMessage:$("teamPublishMessage"),teamSummarySection:$("teamSummarySection"),teamTrendSection:$("teamTrendSection"),teamScheduleSection:$("teamScheduleSection")
     };
 
     function parseCSV(text){
@@ -610,113 +637,71 @@
     function fmt(v,d=3){const x=n(v);return Number.isFinite(x)?x.toFixed(d):"—"}
     function pct(v){const x=n(v);return Number.isFinite(x)?`${(x*100).toFixed(1)}%`:"—"}
     function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-    function csvUrl(year){return `${RAW_BASE}${year}%20Master.csv?t=${Date.now()}`}
-    function dataUrl(filename){return `${RAW_BASE}${filename.replaceAll(" ","%20")}?t=${Date.now()}`}
+    function dataUrl(filename){return `${RAW_BASE}${filename.split('/').map(encodeURIComponent).join('/')}?t=${Date.now()}`}
+    function csvUrl(year){return dataUrl(`${year} Master.csv`)}
+    function liveUrl(year){return dataUrl(`${year} Live.json`)}
+    function isCurrentSeason(year=APP.year){return String(year)===String(CURRENT_SEASON)}
+    function emptyLive(){return {updatedAt:null,liveGames:[],liveTeams:[]}}
 
-    function rankingsFingerprint(text){
+    async function fetchText(url,label){
+      const r=await fetch(url,{cache:"no-store"});
+      if(!r.ok)throw new Error(`Could not load ${label} (HTTP ${r.status}).`);
+      return r.text();
+    }
+    function textFingerprint(text){
       let hash=2166136261;
       for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,16777619)}
       return `${text.length}:${hash>>>0}`;
     }
-    async function fetchRankingsFingerprint(year){
-      const r=await fetch(csvUrl(year),{cache:"no-store"});
-      if(!r.ok)throw new Error(`Could not check ${year} rankings for updates (HTTP ${r.status}).`);
-      return rankingsFingerprint(await r.text());
-    }
-    async function fetchLiveFingerprint(year){
-      const r=await fetch(`${RAW_BASE}${year}%20Live.json?t=${Date.now()}`,{cache:"no-store"});
-      if(!r.ok)throw new Error(`Could not check ${year} live data for updates (HTTP ${r.status}).`);
-      return rankingsFingerprint(await r.text());
-    }
-    async function refreshRankingsData(year=APP.year){
-      year=String(year);
-      if(APP.rankingsRefreshInProgress||year!==String(APP.year))return;
-      APP.rankingsRefreshInProgress=true;
-      try{
-        APP.masterCache.delete(year);
-        APP.liveCache.delete(year);
-        await loadCurrentYear();
-        APP.rankingsUpdatePendingYears.delete(year);
-        await renderCurrentView();
-      }catch(err){
-        console.warn("Could not refresh rankings data:",err);
-      }finally{
-        APP.rankingsRefreshInProgress=false;
-      }
-    }
-    async function refreshLiveData(year=APP.year){
-      year=String(year);
-      if(APP.liveRefreshInProgress||APP.rankingsRefreshInProgress||year!==String(APP.year))return;
-      APP.liveRefreshInProgress=true;
-      try{
-        // A live-data change can also change the current efficiency ratings used
-        // by the matchup model. Refresh both sources together so projected
-        // scores, win probabilities, and projected W/L totals use the newest
-        // available ratings on the same 20-second live update cycle.
-        APP.liveCache.delete(year);
-        APP.masterCache.delete(year);
-        await loadCurrentYear();
-        await renderCurrentView();
-      }catch(err){
-        console.warn("Could not refresh live data:",err);
-      }finally{
-        APP.liveRefreshInProgress=false;
-      }
-    }
-    async function checkForRankingUpdate(){
-      if(document.hidden||APP.rankingsCheckInProgress)return;
-      APP.rankingsCheckInProgress=true;
-      const year=String(APP.year);
-      try{
-        const fingerprint=await fetchRankingsFingerprint(year);
-        const previous=APP.rankingsFingerprints.get(year);
-        if(!previous){
-          APP.rankingsFingerprints.set(year,fingerprint);
-          return;
-        }
-        if(previous===fingerprint)return;
-        APP.rankingsFingerprints.set(year,fingerprint);
-        await refreshRankingsData(year);
-      }catch(err){
-        console.warn("Rankings update check failed:",err);
-      }finally{
-        APP.rankingsCheckInProgress=false;
-      }
-    }
-    async function checkForLiveUpdate(){
-      if(document.hidden||APP.liveCheckInProgress||APP.rankingsRefreshInProgress)return;
-      APP.liveCheckInProgress=true;
-      const year=String(APP.year);
-      try{
-        const fingerprint=await fetchLiveFingerprint(year);
-        const previous=APP.liveFingerprints.get(year);
-        if(!previous){
-          APP.liveFingerprints.set(year,fingerprint);
-          return;
-        }
-        if(previous===fingerprint)return;
-        APP.liveFingerprints.set(year,fingerprint);
-        await refreshLiveData(year);
-      }catch(err){
-        console.warn("Live data update check failed:",err);
-      }finally{
-        APP.liveCheckInProgress=false;
-      }
-    }
-    function startRankingsUpdateWatcher(){
-      if(APP.rankingsUpdateTimer)clearInterval(APP.rankingsUpdateTimer);
-      if(APP.liveUpdateTimer)clearInterval(APP.liveUpdateTimer);
-      checkForRankingUpdate();
-      checkForLiveUpdate();
-      APP.rankingsUpdateTimer=setInterval(checkForRankingUpdate,RANKINGS_UPDATE_CHECK_MS);
-      APP.liveUpdateTimer=setInterval(checkForLiveUpdate,LIVE_UPDATE_CHECK_MS);
+
+    // Concurrent requests for the same file share one download.
+    const pendingLoads=new Map();
+    function loadOnce(key,loader){
+      if(!pendingLoads.has(key))pendingLoads.set(key,loader().finally(()=>pendingLoads.delete(key)));
+      return pendingLoads.get(key);
     }
 
-    async function fetchMaster(year){
-      year=String(year);if(APP.masterCache.has(year))return APP.masterCache.get(year);
-      const r=await fetch(csvUrl(year),{cache:"no-store"});if(!r.ok)throw new Error(`Could not load ${year} Master.csv (HTTP ${r.status}).`);
-      const parsed=parseCSV(await r.text());APP.masterCache.set(year,parsed);return parsed;
+    // Master.csv and Live.json are cached together with a fingerprint of the
+    // exact text that was parsed, so the update watcher can tell whether a file
+    // changed without downloading it a second time.
+    function storeMaster(year,text){
+      const parsed=parseCSV(text);
+      APP.masterCache.set(year,parsed);
+      APP.fingerprints.master.set(year,textFingerprint(text));
+      return parsed;
     }
+    function storeLive(year,text){
+      let data=null;
+      try{data=JSON.parse(text)}catch{}
+      if(!data||typeof data!=="object")data=emptyLive();
+      APP.liveCache.set(year,data);
+      APP.fingerprints.live.set(year,textFingerprint(text));
+      return data;
+    }
+    async function fetchMaster(year){
+      year=String(year);
+      if(APP.masterCache.has(year))return APP.masterCache.get(year);
+      return loadOnce(`master:${year}`,async()=>storeMaster(year,await fetchText(csvUrl(year),`${year} Master.csv`)));
+    }
+    async function fetchLive(year){
+      year=String(year);
+      if(APP.liveCache.has(year))return APP.liveCache.get(year);
+      return loadOnce(`live:${year}`,async()=>{
+        try{return storeLive(year,await fetchText(liveUrl(year),`${year} Live.json`))}
+        catch{const data=emptyLive();APP.liveCache.set(year,data);return data}
+      });
+    }
+    async function fetchOptionalCSV(filename){
+      try{return parseCSV(await fetchText(dataUrl(filename),filename)).objects}catch{return []}
+    }
+    function cachedOptionalCSV(cache,year,suffix){
+      year=String(year);
+      if(cache.has(year))return Promise.resolve(cache.get(year));
+      return loadOnce(`${suffix}:${year}`,async()=>{const rows=await fetchOptionalCSV(`${year} ${suffix}`);cache.set(year,rows);return rows});
+    }
+    function fetchSchedule(year){return cachedOptionalCSV(APP.scheduleCache,year,'Schedule.csv')}
+    function fetchHistory(year){return cachedOptionalCSV(APP.historyCache,year,'History.csv')}
+
     async function fetchRankingWeek(year,week){
       year=String(year);
       if(String(week)==="current")return fetchMaster(year);
@@ -724,89 +709,111 @@
       if(!Number.isInteger(weekNum)||weekNum<1||weekNum>14)throw new Error(`Invalid rankings week: ${week}.`);
       const key=`${year}:${weekNum}`;
       if(APP.rankingWeekCache.has(key))return APP.rankingWeekCache.get(key);
-      const filename=`history/${year}/Week ${String(weekNum).padStart(2,'0')}.csv`;
-      const r=await fetch(dataUrl(filename),{cache:"no-store"});
-      if(!r.ok)throw new Error(`Week ${weekNum} rankings are not available for ${year}.`);
-      const parsed=parseCSV(await r.text());
-      if(!parsed.objects.length)throw new Error(`Week ${weekNum} rankings are not available for ${year}.`);
-      APP.rankingWeekCache.set(key,parsed);
-      return parsed;
-    }
-    async function populateRankWeekPicker(){
-      const selected=String(APP.rankingsWeek||"current");
-      const year=String(APP.year);
-      els.rankWeek.disabled=true;
-      els.rankWeek.innerHTML='<option value="current">Current</option>';
-
-      // Only expose archived weeks that actually exist for the selected season.
-      // fetchRankingWeek caches any snapshots it successfully loads, so changing
-      // weeks afterward does not require a second network request.
-      const available=await Promise.all(
-        Array.from({length:14},(_,i)=>i+1).map(async week=>{
-          try{
-            await fetchRankingWeek(year,week);
-            return week;
-          }catch{
-            return null;
-          }
-        })
-      );
-
-      available.filter(Number.isInteger).forEach(week=>{
-        const option=document.createElement('option');
-        option.value=String(week);
-        option.textContent=`Week ${week}`;
-        els.rankWeek.appendChild(option);
+      const unavailable=()=>new Error(`Week ${weekNum} rankings are not available for ${year}.`);
+      // Past seasons never gain new archive weeks; the current season can, so a
+      // missing week there is retried occasionally rather than on every refresh.
+      const missedAt=APP.rankingWeekMisses.get(key);
+      if(missedAt!==undefined&&(!isCurrentSeason(year)||Date.now()-missedAt<MISSING_WEEK_RETRY_MS))throw unavailable();
+      return loadOnce(`week:${key}`,async()=>{
+        try{
+          const parsed=parseCSV(await fetchText(dataUrl(`history/${year}/Week ${String(weekNum).padStart(2,'0')}.csv`),`Week ${weekNum}`));
+          if(!parsed.objects.length)throw unavailable();
+          APP.rankingWeekCache.set(key,parsed);
+          APP.rankingWeekMisses.delete(key);
+          return parsed;
+        }catch{
+          APP.rankingWeekMisses.set(key,Date.now());
+          throw unavailable();
+        }
       });
-
-      els.rankWeek.value=[...els.rankWeek.options].some(o=>o.value===selected)?selected:"current";
-      APP.rankingsWeek=els.rankWeek.value;
-      els.rankWeek.disabled=false;
-    }
-    async function selectedRankingData(){
-      return fetchRankingWeek(APP.year,APP.rankingsWeek);
     }
 
-    async function fetchOptionalCSV(filename){try{const r=await fetch(dataUrl(filename),{cache:"no-store"});if(!r.ok)return [];return parseCSV(await r.text()).objects}catch{return []}}
-    async function fetchSchedule(year){
-      year=String(year);
-      if(APP.scheduleCache.has(year))return APP.scheduleCache.get(year);
-      const rows=await fetchOptionalCSV(`${year} Schedule.csv`);
-      APP.scheduleCache.set(year,rows);
-      return rows;
+    // Lists only the archived weeks that exist for the selected season. Runs in
+    // the background so it never delays the first render.
+    function populateRankWeekPicker(){
+      const year=String(APP.year);
+      if(APP.weekPickerPromise&&APP.weekPickerYear===year)return APP.weekPickerPromise;
+      if(APP.weekPickerYear!==year){els.rankWeek.replaceChildren(new Option('Current','current'));els.rankWeek.value='current'}
+      APP.weekPickerYear=year;
+      const run=(async()=>{
+        const weeks=Array.from({length:14},(_,i)=>i+1);
+        const available=(await Promise.all(weeks.map(w=>fetchRankingWeek(year,w).then(()=>w,()=>null)))).filter(Number.isInteger);
+        if(String(APP.year)!==year)return;
+        const listed=[...els.rankWeek.options].slice(1).map(o=>Number(o.value)).join(',');
+        if(listed!==available.join(','))els.rankWeek.replaceChildren(new Option('Current','current'),...available.map(w=>new Option(`Week ${w}`,String(w))));
+        const wanted=String(APP.rankingsWeek||'current');
+        els.rankWeek.value=[...els.rankWeek.options].some(o=>o.value===wanted)?wanted:'current';
+        if(els.rankWeek.value!==wanted){APP.rankingsWeek=els.rankWeek.value;if(APP.view==='rankings')renderRankings()}
+      })().finally(()=>{if(APP.weekPickerPromise===run)APP.weekPickerPromise=null});
+      APP.weekPickerPromise=run;
+      return run;
     }
-    async function fetchLive(year){
-      year=String(year);if(APP.liveCache.has(year))return APP.liveCache.get(year);
-      try{const r=await fetch(`${RAW_BASE}${year}%20Live.json?t=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw 0;const data=await r.json();APP.liveCache.set(year,data);return data}catch{return {updatedAt:null,liveGames:[],liveTeams:[]}}
+
+    async function fetchFirstJson(filename){
+      for(const url of [`${DATA_DIR}/${filename}?t=${Date.now()}`,dataUrl(filename)]){
+        try{const r=await fetch(url,{cache:"no-store"});if(r.ok)return await r.json()}catch{}
+      }
+      return null;
     }
     async function fetchChampions(){
-      const urls=[`${DATA_DIR}/champions.json?t=${Date.now()}`,`${RAW_BASE}champions.json?t=${Date.now()}`];
-      for(const url of urls){
-        try{
-          const r=await fetch(url,{cache:"no-store"});
-          if(!r.ok)continue;
-          const data=await r.json();
-          APP.champions=data&&typeof data==="object"?data:{};
-          return;
-        }catch{}
-      }
-      APP.champions={};
+      const data=await fetchFirstJson('champions.json');
+      APP.champions=data&&typeof data==="object"?data:{};
     }
     async function fetchColors(){
-      const urls=[`${DATA_DIR}/colors.json?t=${Date.now()}`,`${RAW_BASE}colors.json?t=${Date.now()}`];
-      for(const url of urls){
-        try{
-          const r=await fetch(url,{cache:"no-store"});
-          if(!r.ok)continue;
-          const data=await r.json();
-          APP.colors={
-            conferences:data?.conferences&&typeof data.conferences==="object"?data.conferences:{},
-            teams:data?.teams&&typeof data.teams==="object"?data.teams:{}
-          };
-          return;
-        }catch{}
+      const data=await fetchFirstJson('colors.json');
+      const obj=v=>v&&typeof v==="object"?v:{};
+      APP.colors={conferences:obj(data?.conferences),teams:obj(data?.teams)};
+    }
+
+    // ---------- Live updates ----------
+    // Only the current season changes, so archived seasons are never polled.
+    async function checkForUpdate(kind){
+      if(document.hidden||!isCurrentSeason()||APP.checkInProgress[kind]||APP.refreshInProgress)return;
+      APP.checkInProgress[kind]=true;
+      const year=String(APP.year);
+      try{
+        const text=await fetchText(kind==='master'?csvUrl(year):liveUrl(year),`${year} ${kind} data`);
+        if(String(APP.year)!==year||APP.fingerprints[kind].get(year)===textFingerprint(text))return;
+        if(kind==='master')storeMaster(year,text);else storeLive(year,text);
+        // New live data usually means new ratings, so Master.csv is reloaded with
+        // it and projections use the newest ratings on the same cycle.
+        await refreshSeasonData(year,{master:kind==='live'});
+      }catch(err){
+        console.warn(`${kind} update check failed:`,err);
+      }finally{
+        APP.checkInProgress[kind]=false;
       }
-      APP.colors={conferences:{},teams:{}};
+    }
+    async function refreshSeasonData(year,{master=false}={}){
+      if(APP.refreshInProgress||String(APP.year)!==year)return;
+      APP.refreshInProgress=true;
+      try{
+        const [masterText,schedule,history]=await Promise.all([
+          master?fetchText(csvUrl(year),`${year} Master.csv`):null,
+          fetchOptionalCSV(`${year} Schedule.csv`),
+          APP.historyCache.has(year)?fetchOptionalCSV(`${year} History.csv`):null
+        ]);
+        if(String(APP.year)!==year)return;
+        // New data replaces the cache only after it arrives, so nothing on the
+        // page ever reads an empty cache mid-refresh.
+        if(masterText!==null)storeMaster(year,masterText);
+        if(schedule.length)APP.scheduleCache.set(year,schedule);
+        if(history?.length)APP.historyCache.set(year,history);
+        applySeasonData();
+        await renderCurrentView({refresh:true});
+      }catch(err){
+        console.warn("Could not refresh season data:",err);
+      }finally{
+        APP.refreshInProgress=false;
+      }
+    }
+    function startUpdateWatcher(){
+      APP.updateTimers.forEach(clearInterval);
+      APP.updateTimers=[
+        setInterval(()=>checkForUpdate('master'),RANKINGS_UPDATE_CHECK_MS),
+        setInterval(()=>checkForUpdate('live'),LIVE_UPDATE_CHECK_MS)
+      ];
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkForUpdate('live');checkForUpdate('master')}});
     }
 
     function closeMenus(){
@@ -845,152 +852,152 @@
       setView("team",{team});
     }
 
+    function viewInfo(view){
+      return {
+        rankings:[`CFB Rankings ${APP.year}`,"Only FBS vs FBS games are used in calculations."],
+        matchup:["CFB Matchup Predictor","Projects scores from opponent-adjusted offense, opponent-adjusted defense, and expected drives."],
+        conferences:["Conference Comparison","Compare current efficiency ratings across conferences."],
+        team:[APP.team?`${APP.team} — ${APP.year}`:"Team Profile","Current team efficiency, weekly trends, and schedule projections."]
+      }[view];
+    }
     function setView(view,{push=true,team=null}={}){
       if(!["rankings","matchup","conferences","team"].includes(view))view="rankings";
       APP.view=view;if(team!==null)APP.team=team;
       document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
       document.querySelectorAll('.page-menu-list [data-route]').forEach(b=>b.classList.toggle('active',b.dataset.route===view));
-      const info={rankings:[`CFB Rankings ${APP.year}`,"Only FBS vs FBS games are used in calculations."],matchup:["CFB Matchup Predictor","Projects scores from opponent-adjusted offense, opponent-adjusted defense, and expected drives."],conferences:["Conference Comparison","Compare current efficiency ratings across conferences."],team:[APP.team?`${APP.team} — ${APP.year}`:"Team Profile","Current team efficiency, weekly trends, and schedule projections."]}[view];
-      els.pageTitle.textContent=info[0];els.pageSubtitle.textContent=info[1];updateBrandHomeLink();closeMenus();if(push)syncUrl(false);
-      if(view==="rankings"&&APP.rankingsUpdatePendingYears.has(String(APP.year)))refreshRankingsData(APP.year);
-      else renderCurrentView();
-      requestAnimationFrame(syncRankStickyHeader);
+      const [title,subtitle]=viewInfo(view);
+      els.pageTitle.textContent=title;els.pageSubtitle.textContent=subtitle;
+      updateBrandHomeLink();closeMenus();if(push)syncUrl(false);
+      renderCurrentView();
+      markRankStickyDirty();
     }
 
-    async function setYear(year){APP.year=String(year);updateBrandHomeLink();APP.rankingsWeek="current";if(APP.rankingsUpdatePendingYears.has(APP.year)){APP.masterCache.delete(APP.year);APP.scheduleCache.delete(APP.year);APP.liveCache.delete(APP.year);APP.rankingsUpdatePendingYears.delete(APP.year)}buildSeasonLinks();syncUrl(false);await loadCurrentYear();renderCurrentView();checkForRankingUpdate();checkForLiveUpdate()}
+    async function setYear(year){
+      year=String(year);
+      if(year!==APP.year){APP.rankingsWeek="current";APP.matchExclusions.clear()}
+      APP.year=year;
+      buildSeasonLinks();updateBrandHomeLink();syncUrl(false);
+      await loadCurrentYear();
+      setView(APP.view,{push:false});
+      checkForUpdate('live');
+    }
 
     function formatUpdatedAt(isoString){
       if(!isoString)return null;
       const dt=new Date(isoString);
       if(Number.isNaN(dt.getTime()))return null;
-      return new Intl.DateTimeFormat("en-US",{
-        timeZone:"America/New_York",
-        month:"short",
-        day:"numeric",
-        year:"numeric",
-        hour:"numeric",
-        minute:"2-digit",
-        timeZoneName:"short"
-      }).format(dt);
+      return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(dt);
+    }
+    function updateStatusLine(live){
+      const updated=formatUpdatedAt(live?.updatedAt);
+      if(!updated){els.statusLine.textContent=`${APP.rows.length} teams loaded.`;return}
+      const liveCount=Array.isArray(live.liveGames)?live.liveGames.length:0;
+      const liveText=liveCount>0?`${liveCount} live FBS game${liveCount===1?"":"s"} included`:"No live FBS games currently in progress";
+      els.statusLine.textContent=`Last updated: ${updated} • ${liveText}`;
+    }
+
+    function teamKey(name){return String(name??'').trim().toLowerCase()}
+    function rowFor(name){return APP.rowIndex.get(teamKey(name))||null}
+    function isFbsTeam(name){return APP.rowIndex.has(teamKey(name))}
+    // Older files label offensive rating "ORtg" and newer ones "Ortg". Every row
+    // gets an "Ortg" value once here so the rest of the page reads one column.
+    function normalizeRow(r){
+      const row={...r};
+      if(!String(row.Ortg??'').trim()&&String(row.ORtg??'').trim())row.Ortg=row.ORtg;
+      return row;
     }
 
     async function loadCurrentYear(){
-      els.statusLine.textContent=`Loading ${APP.year} data…`;
+      const year=String(APP.year);
+      els.statusLine.textContent=`Loading ${year} data…`;
       try{
-        const [parsed,schedule]=await Promise.all([fetchMaster(APP.year),fetchSchedule(APP.year)]);
-        APP.header=parsed.header;
-        APP.rows=parsed.objects.map(r=>({...r}));
-        // AdjRtg, AdjO, AdjD, and SOS come directly from autostat.py.
-        // Do not recompute or overwrite them in the browser.
-        APP.headerMap=new Map(parsed.header.map((h,i)=>[h,i]));
-
-        const live=await fetchLive(APP.year);
-        const updated=formatUpdatedAt(live.updatedAt);
-        const liveCount=Array.isArray(live.liveGames)?live.liveGames.length:0;
-
-        if(updated){
-          const liveText=liveCount>0
-            ? `${liveCount} live FBS game${liveCount===1?"":"s"} included`
-            : "No live FBS games currently in progress";
-          els.statusLine.textContent=`Last updated: ${updated} • ${liveText}`;
-        }else{
-          els.statusLine.textContent=`${APP.rows.length} teams loaded.`;
-        }
-
-        populateSharedTeamPickers();
-        await populateRankWeekPicker();
-        buildRankConferenceOptions();
-        buildConferenceOptions();
+        await Promise.all([fetchMaster(year),fetchSchedule(year),fetchLive(year)]);
+        if(String(APP.year)===year)applySeasonData();
       }catch(err){
         console.error(err);
-        els.statusLine.textContent=err.message;
+        if(String(APP.year)===year)els.statusLine.textContent=err.message;
       }
+    }
+    // Rebuilds everything derived from the cached season files. AdjRtg, AdjO,
+    // AdjD and SOS come straight from autostat.py and are never recomputed here.
+    function applySeasonData(){
+      const year=String(APP.year),parsed=APP.masterCache.get(year);
+      if(!parsed)return;
+      APP.rows=parsed.objects.map(normalizeRow);
+      APP.rowIndex=new Map(APP.rows.map(r=>[teamKey(r.Team),r]));
+      APP.leagueCache=null;
+      updateStatusLine(APP.liveCache.get(year));
+      populateSharedTeamPickers();
+      buildRankConferenceOptions();
+      buildConferenceOptions();
+      populateRankWeekPicker();
     }
 
     function populateSharedTeamPickers(){
       const teams=APP.rows.map(r=>r.Team).filter(Boolean).sort((a,b)=>a.localeCompare(b));
-      [els.matchTeam1,els.matchTeam2,els.teamPicker].forEach(sel=>{const prev=sel.value;sel.innerHTML='<option value="">Select a team...</option>';teams.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});if(teams.includes(prev))sel.value=prev});
+      const key=teams.join('|');
+      if(key!==APP.teamListKey){
+        APP.teamListKey=key;
+        for(const sel of [els.matchTeam1,els.matchTeam2,els.teamPicker]){
+          const prev=sel.value;
+          sel.replaceChildren(new Option('Select a team...',''),...teams.map(t=>new Option(t,t)));
+          if(teams.includes(prev))sel.value=prev;
+        }
+      }
       if(APP.team&&teams.includes(APP.team))els.teamPicker.value=APP.team;
       updateMatchButton();refreshMatchExclusionLists();
     }
 
     // ---------- Rankings ----------
+    const RANK_COLUMNS=["Rk","Team","Conference","W","L","NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","PF","PA","ODrives","DDrives","SOS"];
+    const RANK_THREE_DECIMAL=new Set(["NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","SOS"]);
+    const RANK_LEFT=new Set(["Team","Conference"]);
+
     function selectedCheckboxValues(root){return [...root.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value)}
     function updateMultiText(root,textEl){const all=root.querySelectorAll('input[type="checkbox"]').length,sel=selectedCheckboxValues(root);textEl.textContent=!sel.length||sel.length===all?"All conferences":sel.length===1?sel[0]:`${sel.length} conferences`}
-    function buildCheckboxOptions(root,textEl,onChange){const previous=[...root.querySelectorAll('input[type="checkbox"]')];const selected=new Set(previous.filter(x=>x.checked).map(x=>x.value));const had=previous.length>0;const hadAll=had&&selected.size===previous.length;root.innerHTML="";[...new Set(APP.rows.map(r=>r.Conference).filter(Boolean))].sort().forEach(conf=>{const label=document.createElement('label');label.className='conference-option';const cb=document.createElement('input');cb.type='checkbox';cb.value=conf;cb.checked=!had||hadAll||selected.has(conf);cb.onchange=()=>{updateMultiText(root,textEl);onChange()};label.append(cb,document.createTextNode(conf));root.appendChild(label)});updateMultiText(root,textEl)}
-    function buildRankConferenceOptions(){buildCheckboxOptions(els.rankConfOptions,els.rankConfText,renderRankings)}
-    function rankColumns(){const pref=["Rk","Team","Conference","W","L","NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","PF","PA","ODrives","DDrives","SOS"];return pref.filter(c=>APP.header.includes(c))}
-    function teamSearchTerms(value){return String(value||'').split(/[,;|\n]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)}
-    function teamMatchesSearch(team,terms){
-      if(!terms.length)return true;
-      const name=String(team||'').trim().toLowerCase();
-      const knownNames=new Set(APP.rows.map(r=>String(r.Team||'').trim().toLowerCase()).filter(Boolean));
-      return terms.some(term=>knownNames.has(term)?name===term:name.includes(term));
+    function buildCheckboxOptions(root,textEl,onChange){
+      const confs=[...new Set(APP.rows.map(r=>r.Conference).filter(Boolean))].sort();
+      const previous=[...root.querySelectorAll('input[type="checkbox"]')];
+      // Refreshes rebuild the data every cycle; leave the menu alone when the
+      // conference list hasn't changed so an open menu and its choices are kept.
+      if(previous.length&&previous.map(x=>x.value).join('|')===confs.join('|'))return;
+      const selected=new Set(previous.filter(x=>x.checked).map(x=>x.value));
+      const keepAll=!previous.length||selected.size===previous.length;
+      root.replaceChildren(...confs.map(conf=>{
+        const label=document.createElement('label');label.className='conference-option';
+        const cb=document.createElement('input');cb.type='checkbox';cb.value=conf;cb.checked=keepAll||selected.has(conf);
+        cb.addEventListener('change',()=>{updateMultiText(root,textEl);onChange()});
+        label.append(cb,document.createTextNode(conf));
+        return label;
+      }));
+      updateMultiText(root,textEl);
     }
-    const STAT_RANK_DIRECTIONS={
-      "NetRtg":"desc",
-      "AdjRtg":"desc",
-      "Luck":"desc",
-      "Luck Z":"desc",
-      "ORtg":"desc",
-      "Ortg":"desc",
-      "DRtg":"asc",
-      "PF":"desc",
-      "PA":"asc",
-      "SOS":"desc"
-    };
+    function buildRankConferenceOptions(){buildCheckboxOptions(els.rankConfOptions,els.rankConfText,renderRankings)}
+    function teamSearchTerms(value){return String(value||'').split(/[,;|\n]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)}
 
+    const STAT_RANK_DIRECTIONS={"NetRtg":"desc","AdjRtg":"desc","Luck":"desc","Luck Z":"desc","ORtg":"desc","Ortg":"desc","DRtg":"asc","PF":"desc","PA":"asc","SOS":"desc"};
     function buildStatRankMaps(rows){
       const maps=new Map();
-
       for(const [column,direction] of Object.entries(STAT_RANK_DIRECTIONS)){
         const values=rows
-          .map(r=>({
-            team:String(r.Team||""),
-            value:n(r[column])
-          }))
+          .map(r=>({team:String(r.Team||""),value:n(r[column])}))
           .filter(item=>item.team&&Number.isFinite(item.value))
-          .sort((a,b)=>{
-            const cmp=direction==="asc"
-              ?a.value-b.value
-              :b.value-a.value;
-            return cmp||a.team.localeCompare(b.team);
-          });
-
+          .sort((a,b)=>(direction==="asc"?a.value-b.value:b.value-a.value)||a.team.localeCompare(b.team));
+        // Tied values share a rank (1, 2, 2, 4).
         const ranks=new Map();
-        let previousValue=null;
-        let previousRank=0;
-
+        let previousValue=null,previousRank=0;
         values.forEach((item,index)=>{
-          const same=
-            previousValue!==null&&
-            Math.abs(item.value-previousValue)<1e-12;
-
-          const rank=same
-            ?previousRank
-            :index+1;
-
+          const rank=previousValue!==null&&Math.abs(item.value-previousValue)<1e-12?previousRank:index+1;
           ranks.set(item.team.toLowerCase(),rank);
-          previousValue=item.value;
-          previousRank=rank;
+          previousValue=item.value;previousRank=rank;
         });
-
         maps.set(column,ranks);
       }
-
       return maps;
     }
-
     function appendStatRank(td,row,column,rankMaps){
-      const map=rankMaps.get(column);
-      if(!map)return;
-
-      const rank=map.get(
-        String(row.Team||"").toLowerCase()
-      );
-
+      const rank=rankMaps.get(column)?.get(String(row.Team||"").toLowerCase());
       if(!Number.isFinite(rank))return;
-
       const sub=document.createElement("sub");
       sub.className="stat-rank-sub";
       sub.textContent=String(rank);
@@ -1000,224 +1007,256 @@
 
     async function renderRankings(){
       if(!APP.rows.length)return;
-      els.rankLoading.classList.remove('hidden');
-      els.rankLoading.textContent=APP.rankingsWeek==="current"?'Loading current rankings…':`Loading Week ${APP.rankingsWeek} rankings…`;
+      // A newer render (typing, week change, refresh) supersedes an older one.
+      const token=++APP.rankRenderToken,year=String(APP.year),week=String(APP.rankingsWeek);
+      const cached=week==='current'?APP.masterCache.has(year):APP.rankingWeekCache.has(`${year}:${week}`);
+      if(!cached){
+        els.rankLoading.textContent=week==='current'?'Loading current rankings…':`Loading Week ${week} rankings…`;
+        els.rankLoading.classList.remove('hidden');
+      }
       try{
-        const rankingData=await selectedRankingData();
-        const rankingRows=rankingData.objects.map(r=>({...r}));
-        const rankingHeader=rankingData.header;
-        if(!rankingRows.length)throw new Error(APP.rankingsWeek==="current"?'Current rankings are unavailable.':`Week ${APP.rankingsWeek} rankings are not available for ${APP.year}.`);
+        const rankingData=await fetchRankingWeek(year,week);
+        const live=week==='current'?await fetchLive(year):emptyLive();
+        if(token!==APP.rankRenderToken)return;
+        const rankingRows=rankingData.objects;
+        if(!rankingRows.length)throw new Error(week==='current'?'Current rankings are unavailable.':`Week ${week} rankings are not available for ${year}.`);
 
-        const live=APP.rankingsWeek==="current"?await fetchLive(APP.year):{liveTeams:[]};
-        const liveSet=new Set((live.liveTeams||[]).map(t=>String(t).toLowerCase()));
-        const pref=["Rk","Team","Conference","W","L","NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","PF","PA","ODrives","DDrives","SOS"];
-        const cols=pref.filter(c=>rankingHeader.includes(c));
-        const selected=selectedCheckboxValues(els.rankConfOptions),all=els.rankConfOptions.querySelectorAll('input').length;
+        const cols=RANK_COLUMNS.filter(c=>rankingData.header.includes(c));
+        const liveSet=new Set((live.liveTeams||[]).map(teamKey));
+        const selected=new Set(selectedCheckboxValues(els.rankConfOptions));
+        const allConfs=els.rankConfOptions.querySelectorAll('input').length;
         const searchTerms=teamSearchTerms(els.rankTeamSearch.value);
-        const top=Number(els.rankTopN.value||0);
-        const knownNames=new Set(rankingRows.map(r=>String(r.Team||'').trim().toLowerCase()).filter(Boolean));
-        const matchesWeekSearch=(team)=>{
+        // A term that is an exact team name matches only that team ("Miami"
+        // shouldn't also match "Miami (OH)"); anything else is a substring match.
+        const knownNames=new Set(rankingRows.map(r=>teamKey(r.Team)).filter(Boolean));
+        const matchesSearch=team=>{
           if(!searchTerms.length)return true;
-          const name=String(team||'').trim().toLowerCase();
+          const name=teamKey(team);
           return searchTerms.some(term=>knownNames.has(term)?name===term:name.includes(term));
         };
-        let rows=rankingRows.filter(r=>{
-          if(!matchesWeekSearch(r.Team))return false;
-          if(selected.length===0&&all>0)return false;
-          if(selected.length&&selected.length<all&&!selected.includes(r.Conference))return false;
+        const top=Number(els.rankTopN.value||0);
+        const rows=rankingRows.filter(r=>{
+          if(!matchesSearch(r.Team))return false;
+          if(allConfs>0&&selected.size<allConfs&&!selected.has(r.Conference))return false;
           if(top>0&&(n(r.Rk)??999)>top)return false;
           return true;
         });
-
-        // Archived weekly CSV files are not guaranteed to be physically stored
-        // in ranking order. Always render rankings by Rk ascending by default.
-        rows.sort((a,b)=>{
-          const ar=n(a.Rk)??Number.POSITIVE_INFINITY;
-          const br=n(b.Rk)??Number.POSITIVE_INFINITY;
-          return (ar-br)||String(a.Team||'').localeCompare(String(b.Team||''));
-        });
+        // Archived weekly files aren't guaranteed to be stored in rank order.
+        rows.sort((a,b)=>((n(a.Rk)??Infinity)-(n(b.Rk)??Infinity))||String(a.Team||'').localeCompare(String(b.Team||'')));
 
         const thead=els.rankingsTable.tHead,tbody=els.rankingsTable.tBodies[0];
-        thead.innerHTML='<tr>'+cols.map(c=>`<th class="${["Team","Conference"].includes(c)?'left':''}" data-col="${escapeHtml(c)}">${escapeHtml(c)}</th>`).join('')+'</tr>';
-        tbody.innerHTML="";
-        const threeDecimalCols=new Set(["NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","SOS"]);
+        thead.innerHTML='<tr>'+cols.map(c=>`<th class="sortable${RANK_LEFT.has(c)?' left':''}" data-col="${escapeHtml(c)}">${escapeHtml(c)}</th>`).join('')+'</tr>';
         const statRankMaps=buildStatRankMaps(rankingRows);
-        const champ=APP.rankingsWeek==="current"?APP.champions[APP.year]:null;
-        rows.forEach(r=>{
+        const champ=week==='current'?APP.champions[year]:null,champKey=champ?teamKey(champ):null;
+        const frag=document.createDocumentFragment();
+        for(const r of rows){
           const tr=document.createElement('tr');
-          if(champ&&String(r.Team).toLowerCase()===String(champ).toLowerCase())tr.classList.add('champion');
-          cols.forEach(c=>{
+          if(champKey&&teamKey(r.Team)===champKey)tr.classList.add('champion');
+          for(const c of cols){
             const td=document.createElement('td');
-            if(["Team","Conference"].includes(c))td.classList.add('left');
-            if(c==="Team"){
-              const a=document.createElement('a');a.href=teamUrl(r.Team);a.className='team-link';a.textContent=r.Team;
-              a.style.color=teamPrimaryColor(r.Team);
-              a.onclick=e=>openTeamLink(e,r.Team);
+            if(RANK_LEFT.has(c))td.classList.add('left');
+            if(c==='Team'){
+              const a=document.createElement('a');
+              a.href=teamUrl(r.Team);a.className='team-link';a.textContent=r.Team;a.style.color=teamPrimaryColor(r.Team);
+              a.addEventListener('click',e=>openTeamLink(e,r.Team));
               td.appendChild(a);
-              if(liveSet.has(String(r.Team).toLowerCase())){const dot=document.createElement('span');dot.className='live-dot';td.appendChild(dot)}
+              if(liveSet.has(teamKey(r.Team))){const dot=document.createElement('span');dot.className='live-dot';td.appendChild(dot)}
             }else{
-              const rawValue=r[c];td.dataset.sortValue=rawValue??"";
-              if(threeDecimalCols.has(c))td.appendChild(document.createTextNode(fmt(rawValue)));
-              else td.appendChild(document.createTextNode(rawValue??""));
-              if(c!=="NetRtg")appendStatRank(td,r,c,statRankMaps);
+              const raw=r[c]??'';
+              td.dataset.sortValue=raw;
+              td.appendChild(document.createTextNode(RANK_THREE_DECIMAL.has(c)?fmt(raw):raw));
+              if(c!=='NetRtg')appendStatRank(td,r,c,statRankMaps);
             }
             tr.appendChild(td);
-          });
-          tbody.appendChild(tr);
-        });
+          }
+          frag.appendChild(tr);
+        }
+        tbody.replaceChildren(frag);
 
-        if(APP.rankingsWeek==="current"){
-          els.rankNote.textContent=champ?`${champ} is highlighted as the national champion.`:"";
+        if(week==='current'){
+          els.rankNote.textContent=champ?`${champ} is highlighted as the national champion.`:'';
           els.rankNote.style.display=champ?'block':'none';
         }else{
-          els.rankNote.textContent=`Showing archived ${APP.year} rankings from Week ${APP.rankingsWeek}.`;
+          els.rankNote.textContent=`Showing archived ${year} rankings from Week ${week}.`;
           els.rankNote.style.display='block';
         }
-        thead.querySelectorAll('th').forEach(th=>{th.classList.add('sortable');th.onclick=()=>sortRankingTable(cols.indexOf(th.dataset.col))});
-        requestAnimationFrame(syncRankStickyHeader);
+        applyRankSort();
+        markRankStickyDirty();
       }catch(err){
+        if(token!==APP.rankRenderToken)return;
         console.error(err);
-        els.rankingsTable.tHead.innerHTML='';
-        els.rankingsTable.tBodies[0].innerHTML='';
+        els.rankingsTable.tHead.replaceChildren();
+        els.rankingsTable.tBodies[0].replaceChildren();
         els.rankNote.textContent=err.message;
         els.rankNote.style.display='block';
+        markRankStickyDirty();
       }finally{
-        els.rankLoading.classList.add('hidden');
+        if(token===APP.rankRenderToken)els.rankLoading.classList.add('hidden');
       }
     }
-    let rankSort={index:0,dir:1};function sortRankingTable(index){rankSort.dir=rankSort.index===index?-rankSort.dir:1;rankSort.index=index;const tbody=els.rankingsTable.tBodies[0];const rows=[...tbody.rows];rows.sort((a,b)=>{const ac=a.cells[index],bc=b.cells[index];const av=(ac.dataset.sortValue??ac.innerText).trim(),bv=(bc.dataset.sortValue??bc.innerText).trim(),an=Number(av),bn=Number(bv);const cmp=Number.isFinite(an)&&Number.isFinite(bn)?an-bn:av.localeCompare(bv,undefined,{numeric:true});return cmp*rankSort.dir});rows.forEach(r=>tbody.appendChild(r))}
-    let rankStickyHeader=null;
+
+    // The sort is stored by column name and re-applied after every render, so a
+    // live refresh or a filter change keeps the viewer's chosen order.
+    let rankSort={col:null,dir:1};
+    function sortRankingTable(col){
+      const active=rankSort.col||'Rk',dir=rankSort.col?rankSort.dir:1;
+      rankSort=active===col?{col,dir:-dir}:{col,dir:1};
+      applyRankSort();
+    }
+    function applyRankSort(){
+      if(!rankSort.col)return;
+      const table=els.rankingsTable,headRow=table.tHead.rows[0];
+      const index=headRow?[...headRow.cells].findIndex(th=>th.dataset.col===rankSort.col):-1;
+      if(index<0)return;
+      const value=tr=>{const c=tr.cells[index];return String(c.dataset.sortValue??c.textContent).trim()};
+      const rows=[...table.tBodies[0].rows].map(tr=>({tr,v:value(tr)}));
+      rows.sort((a,b)=>{
+        const an=Number(a.v),bn=Number(b.v);
+        const cmp=a.v!==''&&b.v!==''&&Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.v.localeCompare(b.v,undefined,{numeric:true});
+        return cmp*rankSort.dir;
+      });
+      table.tBodies[0].append(...rows.map(x=>x.tr));
+      [...headRow.cells].forEach((th,i)=>{if(i===index)th.setAttribute('aria-sort',rankSort.dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
+      markRankStickyDirty();
+    }
+
+    // The sticky header is a fixed clone of the real header, so the table never
+    // changes layout while scrolling. The clone and its column widths are only
+    // rebuilt after a render, sort or resize; scrolling just repositions it.
+    let rankStickyHeader=null,rankStickyDirty=true,rankStickyFrame=0,rankStickyInset={left:0,right:0};
     function ensureRankStickyHeader(){
       if(rankStickyHeader)return rankStickyHeader;
-      const shell=document.createElement('div');shell.className='rank-sticky-header';shell.setAttribute('aria-hidden','true');
-      const table=document.createElement('table');table.innerHTML='<thead></thead>';shell.appendChild(table);document.body.appendChild(shell);
-      shell.addEventListener('click',e=>{const th=e.target.closest('th[data-col]');if(!th)return;const original=els.rankingsTable.tHead?.querySelector(`th[data-col="${CSS.escape(th.dataset.col)}"]`);original?.click()});
-      rankStickyHeader=shell;return shell;
+      const shell=document.createElement('div');
+      shell.className='rank-sticky-header';shell.setAttribute('aria-hidden','true');
+      shell.innerHTML='<table><thead></thead></table>';
+      shell.addEventListener('click',e=>{const th=e.target.closest('th[data-col]');if(th)sortRankingTable(th.dataset.col)});
+      document.body.appendChild(shell);
+      return rankStickyHeader=shell;
+    }
+    function markRankStickyDirty(){rankStickyDirty=true;scheduleRankSticky()}
+    function scheduleRankSticky(){
+      if(!rankStickyFrame)rankStickyFrame=requestAnimationFrame(()=>{rankStickyFrame=0;syncRankStickyHeader()});
     }
     function syncRankStickyHeader(){
-      const shell=ensureRankStickyHeader();
-      if(APP.view!=='rankings'||!els.rankingsTable.tHead?.rows.length){shell.style.display='none';return}
-      const wrap=$('rankingsCapture'),table=els.rankingsTable;
-      const wrapRect=wrap.getBoundingClientRect(),tableRect=table.getBoundingClientRect(),headRect=table.tHead.getBoundingClientRect();
-      const headHeight=headRect.height;
-      const active=tableRect.top<0&&tableRect.bottom>headHeight;
-      if(!active){shell.style.display='none';return}
-      const cs=getComputedStyle(wrap),padL=parseFloat(cs.paddingLeft)||0,padR=parseFloat(cs.paddingRight)||0,borderL=parseFloat(cs.borderLeftWidth)||0;
-      const left=wrapRect.left+borderL+padL;
-      const width=Math.max(0,wrap.clientWidth-padL-padR);
-      shell.style.left=`${left}px`;shell.style.width=`${width}px`;shell.style.height=`${headHeight}px`;shell.style.display='block';
-      const cloneHead=shell.querySelector('thead');cloneHead.innerHTML=table.tHead.innerHTML;
-      const originals=[...table.tHead.rows[0].cells],clones=[...cloneHead.rows[0].cells];
-      let total=0;
-      originals.forEach((th,i)=>{const w=th.getBoundingClientRect().width;total+=w;const c=clones[i];if(c){c.style.width=`${w}px`;c.style.minWidth=`${w}px`;c.style.maxWidth=`${w}px`}});
-      const cloneTable=shell.querySelector('table');cloneTable.style.width=`${total}px`;cloneTable.style.transform=`translateX(${-wrap.scrollLeft}px)`;
+      const shell=ensureRankStickyHeader(),table=els.rankingsTable,head=table.tHead;
+      if(APP.view!=='rankings'||!head?.rows.length){shell.style.display='none';return}
+      const tableRect=table.getBoundingClientRect(),headHeight=head.getBoundingClientRect().height;
+      if(!(tableRect.top<0&&tableRect.bottom>headHeight)){shell.style.display='none';return}
+      const wrap=$('rankingsCapture'),cloneTable=shell.firstElementChild;
+      shell.style.display='block';
+      if(rankStickyDirty){
+        rankStickyDirty=false;
+        const cloneHead=cloneTable.tHead;
+        cloneHead.innerHTML=head.innerHTML;
+        let total=0;
+        [...head.rows[0].cells].forEach((th,i)=>{
+          const w=th.getBoundingClientRect().width,c=cloneHead.rows[0].cells[i];
+          total+=w;
+          if(c)c.style.width=c.style.minWidth=c.style.maxWidth=`${w}px`;
+        });
+        cloneTable.style.width=`${total}px`;
+        shell.style.height=`${headHeight}px`;
+        const cs=getComputedStyle(wrap);
+        rankStickyInset={left:(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.paddingLeft)||0),padL:parseFloat(cs.paddingLeft)||0,padR:parseFloat(cs.paddingRight)||0};
+      }
+      shell.style.left=`${wrap.getBoundingClientRect().left+rankStickyInset.left}px`;
+      shell.style.width=`${Math.max(0,wrap.clientWidth-rankStickyInset.padL-rankStickyInset.padR)}px`;
+      cloneTable.style.transform=`translateX(${-wrap.scrollLeft}px)`;
     }
-    window.addEventListener('scroll',syncRankStickyHeader,{passive:true});
-    window.addEventListener('resize',syncRankStickyHeader);
-    $('rankingsCapture').addEventListener('scroll',syncRankStickyHeader,{passive:true});
+    window.addEventListener('scroll',scheduleRankSticky,{passive:true});
+    window.addEventListener('resize',markRankStickyDirty);
+    $('rankingsCapture').addEventListener('scroll',scheduleRankSticky,{passive:true});
 
-    // ---------- Backtested adjusted-rating model ----------
+    // ---------- Schedule status ----------
     function isCompletedScheduleGame(s){
       const status=String(s?.status||'').trim().toLowerCase();
       return !!s?.completed || status==='completed' || status==='final';
     }
-    // Adjusted ratings are calculated once in autostat.py and loaded from Master.csv.
 
     // ---------- Matchup model ----------
+    // Ratings (AdjRtg, AdjO, AdjD, SOS) are calculated once in autostat.py and read from Master.csv.
     function modelRating(row){
       if(!row)return null;
       const net=n(row.NetRtg),adj=n(row.AdjRtg);
-      if(Number.isFinite(net)&&Number.isFinite(adj)){
-        return MODEL_NET_WEIGHT*net + MODEL_ADJ_WEIGHT*adj;
-      }
+      if(Number.isFinite(net)&&Number.isFinite(adj))return MODEL_NET_WEIGHT*net + MODEL_ADJ_WEIGHT*adj;
       if(Number.isFinite(adj))return adj;
       if(Number.isFinite(net))return net;
       return null;
     }
-    function teamObject(row){if(!row)return null;const wins=n(row.W),losses=n(row.L),off=n(row.AdjO)??n(row.AdjORtg)??n(row.ORtg)??n(row.Ortg),def=n(row.AdjD)??n(row.AdjDRtg)??n(row.DRtg),od=n(row.ODrives),dd=n(row.DDrives);if(![wins,losses,off,def,od,dd].every(Number.isFinite))return null;const games=wins+losses,sample=Math.max(games,1);return {name:row.Team,conference:row.Conference||"",wins,losses,games,offense:off,defense:def,tempo:((od/sample)+(dd/sample))/2}}
-    function league(){const teams=APP.rows.map(teamObject).filter(Boolean);const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;return teams.length?{offense:avg(teams.map(t=>t.offense)),defense:avg(teams.map(t=>t.defense)),tempo:avg(teams.map(t=>t.tempo))}:null}
+    function metricValue(row,metric){
+      if(!row)return null;
+      return metric==='ModelRtg'?modelRating(row):n(row[metric]);
+    }
+    function teamObject(row){
+      if(!row)return null;
+      const wins=n(row.W),losses=n(row.L),off=n(row.AdjO)??n(row.AdjORtg)??n(row.ORtg)??n(row.Ortg),def=n(row.AdjD)??n(row.AdjDRtg)??n(row.DRtg),od=n(row.ODrives),dd=n(row.DDrives);
+      if(![wins,losses,off,def,od,dd].every(Number.isFinite))return null;
+      const games=wins+losses,sample=Math.max(games,1);
+      return {name:row.Team,conference:row.Conference||"",wins,losses,games,offense:off,defense:def,tempo:((od/sample)+(dd/sample))/2};
+    }
+    // League averages only change when Master.csv changes, so they are computed
+    // once per data load instead of on every projection.
+    function league(){
+      if(APP.leagueCache)return APP.leagueCache;
+      const teams=APP.rows.map(teamObject).filter(Boolean);
+      if(!teams.length)return null;
+      const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+      return APP.leagueCache={offense:avg(teams.map(t=>t.offense)),defense:avg(teams.map(t=>t.defense)),tempo:avg(teams.map(t=>t.tempo))};
+    }
     function expectedRating(off,def,l){
       // Both inputs are opponent-adjusted when AdjO/AdjD are available.
       // A strong offense facing a weak defense compounds upward; a strong
       // defense facing a strong offense pulls the expected scoring rate down.
       const midpoint=(l.offense+l.defense)/2;
-      return Math.max(0,
-        midpoint
-        + OFFENSE_WEIGHT*(off.offense-l.offense)
-        + DEFENSE_WEIGHT*(def.defense-l.defense)
-      );
+      return Math.max(0,midpoint + OFFENSE_WEIGHT*(off.offense-l.offense) + DEFENSE_WEIGHT*(def.defense-l.defense));
     }
     function expectedDrives(a,b,l){return l.tempo+TEMPO_WEIGHT*((a.tempo-l.tempo)+(b.tempo-l.tempo))}
     function confidence(a,b){return 100*(1-Math.exp(-Math.min(a.games,b.games)/CONFIDENCE_K))}
     function winProb(s1,s2,conf){const base=1/(1+Math.exp(-((s1-s2)/WIN_PROB_MARGIN_SCALE))),w=Math.max(0,Math.min(1,conf/100));return (0.5+(base-0.5)*w)*100}
+    function homeFieldEdge(location){return location==='team1'?HOME_FIELD_POINTS:location==='team2'?-HOME_FIELD_POINTS:0}
     function overtimeWinProb(model1,model2,location,conf){
       if(!Number.isFinite(model1)||!Number.isFinite(model2))return 50;
-      let edge=model1-model2;
-      if(location==='team1')edge+=HOME_FIELD_POINTS;
-      if(location==='team2')edge-=HOME_FIELD_POINTS;
+      const edge=model1-model2+homeFieldEdge(location);
       const base=1/(1+Math.exp(-(edge/OT_ADJ_RTG_SCALE)));
       const w=Math.max(0,Math.min(1,conf/100));
       return (0.5+(base-0.5)*w)*100;
     }
-    function predictTeams(name1,name2,location){
-      const r1=APP.rows.find(r=>r.Team===name1),r2=APP.rows.find(r=>r.Team===name2);
-      const a=teamObject(r1),b=teamObject(r2),l=league();
+    // Shared by the standard prediction and the game-exclusion what-if.
+    // AdjO vs AdjD sets the scoring environment (total points); Model Rating
+    // (equal parts NetRtg and AdjRtg) sets the margin. No hard margin cap.
+    function projectMatchup(r1,r2,a,b,location){
+      const l=league();
       if(!a||!b||!l)return null;
-
-      const drives=expectedDrives(a,b,l);
-      const ra=expectedRating(a,b,l);
-      const rb=expectedRating(b,a,l);
-
-      // AdjO vs AdjD determines the expected scoring environment. This allows
-      // elite-offense/weak-defense games to become high scoring and strong
-      // defense matchups to remain low scoring.
-      const base1=drives*ra/100;
-      const base2=drives*rb/100;
-      const total=Math.max(0,base1+base2);
-
-      // Model Rating is the equal-weight average of NetRtg and AdjRtg.
-      // It determines the projected scoring margin, so both what a team has
-      // actually done and the quality of the opponents it faced affect the
-      // winner and margin. There is intentionally no hard margin cap.
-      const model1=modelRating(r1);
-      const model2=modelRating(r2);
+      const drives=expectedDrives(a,b,l),ra=expectedRating(a,b,l),rb=expectedRating(b,a,l);
+      const base1=drives*ra/100,base2=drives*rb/100,total=Math.max(0,base1+base2);
+      const model1=modelRating(r1),model2=modelRating(r2),home=homeFieldEdge(location);
       let s1,s2;
-
       if(Number.isFinite(model1)&&Number.isFinite(model2)){
-        let margin=drives*(model1-model2)/100;
-        if(location==='team1')margin+=HOME_FIELD_POINTS;
-        if(location==='team2')margin-=HOME_FIELD_POINTS;
-        s1=(total+margin)/2;
-        s2=(total-margin)/2;
+        const margin=drives*(model1-model2)/100+home;
+        s1=(total+margin)/2;s2=(total-margin)/2;
       }else{
-        s1=base1;
-        s2=base2;
-        if(location==='team1')s1+=HOME_FIELD_POINTS;
-        if(location==='team2')s2+=HOME_FIELD_POINTS;
+        s1=base1+Math.max(0,home);s2=base2+Math.max(0,-home);
       }
-
-      s1=Math.max(0,s1);
-      s2=Math.max(0,s2);
-
+      s1=Math.max(0,s1);s2=Math.max(0,s2);
       const conf=confidence(a,b);
-      const p1=winProb(s1,s2,conf);
-      const otP1=overtimeWinProb(model1,model2,location,conf);
-
       return {
-        a,b,drives,ra,rb,s1,s2,conf,p1,otP1,
-        model1,model2,
-        net1:n(r1.NetRtg),net2:n(r2.NetRtg),
-        adj1:n(r1.AdjRtg),adj2:n(r2.AdjRtg)
+        a,b,drives,ra,rb,s1,s2,conf,
+        p1:winProb(s1,s2,conf),otP1:overtimeWinProb(model1,model2,location,conf),
+        model1,model2,net1:n(r1.NetRtg),net2:n(r2.NetRtg),adj1:n(r1.AdjRtg),adj2:n(r2.AdjRtg)
       };
     }
+    function predictTeams(name1,name2,location){
+      const r1=rowFor(name1),r2=rowFor(name2);
+      return r1&&r2?projectMatchup(r1,r2,teamObject(r1),teamObject(r2),location):null;
+    }
+
     // Outlier sensitivity: remove games from team PPG. Because Schedule.csv has no
     // individual offensive/defensive drive counts or per-game SOS inputs, retain
     // original adjusted-rating offsets and tempo. Not an exact autostat.py rerun.
-    function matchGameKey(s){return `${String(s.team).toLowerCase()}|${s.gameId||`${s.week}|${s.opp}|${s.startDate}`}`}
+    function matchGameKey(s){return `${teamKey(s.team)}|${s.gameId||`${s.week}|${s.opp}|${s.startDate}`}`}
     function completedMatchGames(name){
-      const fbs=new Set(APP.rows.map(r=>String(r.Team).toLowerCase()));
-      return (APP.scheduleCache.get(String(APP.year))||[]).map(scheduleFields)
-        .filter(s=>String(s.team).toLowerCase()===String(name).toLowerCase()&&fbs.has(String(s.opp).toLowerCase())&&isCompletedScheduleGame(s)&&Number.isFinite(s.teamPoints)&&Number.isFinite(s.oppPoints));
+      return teamSchedule(APP.scheduleCache.get(String(APP.year)),name)
+        .filter(s=>isFbsTeam(s.opp)&&isCompletedScheduleGame(s)&&Number.isFinite(s.teamPoints)&&Number.isFinite(s.oppPoints));
     }
     function matchWhatIfTeam(row){
       const base=teamObject(row);if(!base)return null;
@@ -1246,31 +1285,15 @@
       return {team:teamObject(newRow),row:newRow,removed:removed.length};
     }
     function predictMatchExcludingGames(){
-      const name1=els.matchTeam1.value,name2=els.matchTeam2.value,location=els.matchLocation.value;
-      const original=predictTeams(name1,name2,location);if(!original)return null;
-      const r1=APP.rows.find(r=>r.Team===name1),r2=APP.rows.find(r=>r.Team===name2);
+      const location=els.matchLocation.value,r1=rowFor(els.matchTeam1.value),r2=rowFor(els.matchTeam2.value);
+      if(!r1||!r2)return null;
+      const original=projectMatchup(r1,r2,teamObject(r1),teamObject(r2),location);
+      if(!original)return null;
       const c1=matchWhatIfTeam(r1),c2=matchWhatIfTeam(r2);
-      if(c1.error||c2.error)return {original,error:c1.error||c2.error};
-      if(!c1.removed&&!c2.removed)return {original,modified:original,removed:0};
-      const l=league(),a=c1.team,b=c2.team;
-      // Use the original league baseline so exclusions are local to selected teams.
-      const drives=expectedDrives(a,b,l),ra=expectedRating(a,b,l),rb=expectedRating(b,a,l);
-      const total=Math.max(0,drives*(ra+rb)/100);
-      const model1=modelRating(c1.row),model2=modelRating(c2.row);
-      let s1,s2;
-      if(Number.isFinite(model1)&&Number.isFinite(model2)){
-        let margin=drives*(model1-model2)/100;
-        if(location==='team1')margin+=HOME_FIELD_POINTS;
-        if(location==='team2')margin-=HOME_FIELD_POINTS;
-        s1=(total+margin)/2;s2=(total-margin)/2;
-      }else{
-        s1=drives*ra/100;s2=drives*rb/100;
-        if(location==='team1')s1+=HOME_FIELD_POINTS;
-        if(location==='team2')s2+=HOME_FIELD_POINTS;
-      }
-      s1=Math.max(0,s1);s2=Math.max(0,s2);
-      const conf=confidence(a,b);
-      const modified={a,b,drives,ra,rb,s1,s2,conf,p1:winProb(s1,s2,conf),otP1:overtimeWinProb(model1,model2,location,conf),model1,model2,net1:n(c1.row.NetRtg),net2:n(c2.row.NetRtg),adj1:n(c1.row.AdjRtg),adj2:n(c2.row.AdjRtg)};
+      if(c1?.error||c2?.error)return {original,error:c1?.error||c2?.error};
+      if(!c1||!c2||(!c1.removed&&!c2.removed))return {original,modified:original,removed:0};
+      // The league baseline is left as-is so exclusions stay local to these two teams.
+      const modified=projectMatchup(c1.row,c2.row,c1.team,c2.team,location)||original;
       return {original,modified,removed:c1.removed+c2.removed};
     }
     function fillMatchGameList(name,titleId,listId){
@@ -1311,23 +1334,14 @@
     // Experimental game-performance calibration. Current-season opponent ratings are used
     // as a proxy, NOT true archived pregame expectations. Unvalidated; opt-in only.
     function resultResiduals(teamName){
-      const games=completedMatchGames(teamName);
-      if(!games.length)return [];
-      const own=APP.rows.find(r=>r.Team===teamName),ownRating=modelRating(own);
-      if(!Number.isFinite(ownRating))return [];
-      return games.filter(g=>!APP.matchExclusions.has(matchGameKey(g))).map(g=>{
-        const opponent=APP.rows.find(r=>String(r.Team).toLowerCase()===String(g.opp).toLowerCase());
-        const oppRating=modelRating(opponent);if(!Number.isFinite(oppRating))return null;
-        const ownTeam=teamObject(own),oppTeam=teamObject(opponent),l=league();
-        if(!ownTeam||!oppTeam||!l)return null;
-        const d=expectedDrives(ownTeam,oppTeam,l);
-        const home=String(g.site||'').toLowerCase();
-        // Site encodings can vary; don't assume unknown means home.
-        const h=/^(home|h)$/.test(home)?HOME_FIELD_POINTS:/^(away|a)$/.test(home)?-HOME_FIELD_POINTS:0;
-        const expected=d*(ownRating-oppRating)/100+h;
+      const own=rowFor(teamName),ownRating=modelRating(own),ownTeam=teamObject(own),l=league();
+      if(!Number.isFinite(ownRating)||!ownTeam||!l)return [];
+      return completedMatchGames(teamName).filter(g=>!APP.matchExclusions.has(matchGameKey(g))).map(g=>{
+        const opponent=rowFor(g.opp),oppRating=modelRating(opponent),oppTeam=teamObject(opponent);
+        if(!Number.isFinite(oppRating)||!oppTeam)return null;
+        const expected=expectedDrives(ownTeam,oppTeam,l)*(ownRating-oppRating)/100+homeFieldEdge(siteToLocation(g.site));
         const actual=g.teamPoints-g.oppPoints;
-        const week=Number(g.week)||0;
-        return {residual:Math.max(-28,Math.min(28,actual-expected)),week};
+        return {residual:Math.max(-28,Math.min(28,actual-expected)),week:Number(g.week)||0};
       }).filter(Boolean);
     }
     function recentGameCorrection(teamName){
@@ -1337,6 +1351,7 @@
       for(const item of g){const w=Math.pow(.92,Math.max(0,latest-item.week));weight+=w;total+=w*item.residual}
       return {offset:total/(5+weight),count:g.length};
     }
+    const DEFAULT_FORM_NOTE='Keeps Net and Adjusted Efficiency unchanged. Experimental mode adjusts the projected margin using recent game results.';
     function applyGameFormPrediction(p){
       if($('matchPredictionMode')?.value!=='form')return {prediction:p,note:''};
       const a=recentGameCorrection(p.a.name),b=recentGameCorrection(p.b.name);
@@ -1347,7 +1362,47 @@
       const s1=Math.max(0,(total+adjustedMargin)/2),s2=Math.max(0,(total-adjustedMargin)/2);
       return {prediction:{...p,s1,s2,p1:winProb(s1,s2,p.conf)},note:`Experimental correction: ${marginChange>=0?'+':''}${marginChange.toFixed(2)} points to ${p.a.name}'s margin (${a.count} and ${b.count} completed games). Not historically calibrated.`};
     }
-    function renderMatchup(){const whatIf=predictMatchExcludingGames();if(!whatIf)return;updateMatchExclusionComparison(whatIf);const selected=whatIf.modified||whatIf.original;if(!selected)return;const form=applyGameFormPrediction(selected);const p=form.prediction;const formNote=$('matchFormNote');if(formNote)formNote.textContent=form.note||'Keeps Net and Adjusted Efficiency unchanged. Experimental mode adjusts the projected margin using recent game results.';els.matchError.classList.remove('visible');els.matchResult.classList.remove('hidden');els.matchDetails.classList.remove('hidden');const d1=Math.round(p.s1),d2=Math.round(p.s2),isRegTie=d1===d2,displayP1=isRegTie?p.otP1:p.p1,otFinal=projectedOvertimeFinal(d1,d2,p.otP1);els.matchName1.textContent=p.a.name;els.matchName2.textContent=p.b.name;els.matchMeta1.textContent=`${p.a.conference} • ${p.a.wins}-${p.a.losses}`;els.matchMeta2.textContent=`${p.b.conference} • ${p.b.wins}-${p.b.losses}`;els.matchScore1.textContent=isRegTie?otFinal.score1:d1;els.matchScore2.textContent=isRegTie?otFinal.score2:d2;const team1Wins=isRegTie?otFinal.team1Wins:d1>d2,team2Wins=isRegTie?!otFinal.team1Wins:d2>d1;els.matchRow1.classList.toggle('winner',team1Wins);els.matchRow2.classList.toggle('winner',team2Wins);els.matchHeadline.textContent=isRegTie?`${team1Wins?p.a.name:p.b.name} projected to win in OT`:`${d1>d2?p.a.name:p.b.name} projected to win`;els.matchSubheadline.textContent=isRegTie?`Regulation projection ${d1}-${d2} • projected final ${otFinal.score1}-${otFinal.score2} (OT) • OT: ${p.a.name} ${p.otP1.toFixed(1)}% • ${p.b.name} ${(100-p.otP1).toFixed(1)}%`:`${p.a.name} ${p.p1.toFixed(1)}% • ${p.b.name} ${(100-p.p1).toFixed(1)}%`;els.matchDrives.textContent=p.drives.toFixed(2);els.matchEff1.textContent=(p.ra/100).toFixed(3);els.matchEff2.textContent=(p.rb/100).toFixed(3);els.matchWinProb.textContent=`${displayP1.toFixed(1)}%${isRegTie?' OT':''}`;els.matchConfidence.textContent=`${p.conf.toFixed(1)}%`;const bar1=document.getElementById("matchProbBar1"),bar2=document.getElementById("matchProbBar2");if(bar1&&bar2){bar1.style.width=`${displayP1}%`;bar2.style.width=`${100-displayP1}%`}renderMatchupComparison(p.a.name,p.b.name);if(els.matchPublishButton)els.matchPublishButton.disabled=false}
+    function renderMatchup(){
+      const whatIf=predictMatchExcludingGames();
+      if(!whatIf)return;
+      updateMatchExclusionComparison(whatIf);
+      const form=applyGameFormPrediction(whatIf.modified||whatIf.original);
+      const p=form.prediction;
+      $('matchFormNote').textContent=form.note||DEFAULT_FORM_NOTE;
+      els.matchError.classList.remove('visible');
+      els.matchResult.classList.remove('hidden');
+      els.matchDetails.classList.remove('hidden');
+
+      // A rounded regulation tie goes to overtime, decided by the OT probability.
+      const d1=Math.round(p.s1),d2=Math.round(p.s2),isRegTie=d1===d2;
+      const final=projectedOvertimeFinal(d1,d2,p.otP1);
+      const displayP1=isRegTie?p.otP1:p.p1;
+      const team1Wins=final.team1Wins,team2Wins=isRegTie?!final.team1Wins:d2>d1;
+      const winnerName=team1Wins?p.a.name:p.b.name;
+
+      els.matchName1.textContent=p.a.name;
+      els.matchName2.textContent=p.b.name;
+      els.matchMeta1.textContent=`${p.a.conference} • ${p.a.wins}-${p.a.losses}`;
+      els.matchMeta2.textContent=`${p.b.conference} • ${p.b.wins}-${p.b.losses}`;
+      els.matchScore1.textContent=final.score1;
+      els.matchScore2.textContent=final.score2;
+      els.matchRow1.classList.toggle('winner',team1Wins);
+      els.matchRow2.classList.toggle('winner',team2Wins);
+      els.matchHeadline.textContent=`${winnerName} projected to win${isRegTie?' in OT':''}`;
+      els.matchSubheadline.textContent=isRegTie
+        ?`Regulation projection ${d1}-${d2} • projected final ${final.score1}-${final.score2} (OT) • OT: ${p.a.name} ${p.otP1.toFixed(1)}% • ${p.b.name} ${(100-p.otP1).toFixed(1)}%`
+        :`${p.a.name} ${p.p1.toFixed(1)}% • ${p.b.name} ${(100-p.p1).toFixed(1)}%`;
+      els.matchResult.dataset.p1=String(displayP1);
+      els.matchDrives.textContent=p.drives.toFixed(2);
+      els.matchEff1.textContent=(p.ra/100).toFixed(3);
+      els.matchEff2.textContent=(p.rb/100).toFixed(3);
+      els.matchWinProb.textContent=`${displayP1.toFixed(1)}%${isRegTie?' OT':''}`;
+      els.matchConfidence.textContent=`${p.conf.toFixed(1)}%`;
+      $('matchProbBar1').style.width=`${displayP1}%`;
+      $('matchProbBar2').style.width=`${100-displayP1}%`;
+      renderMatchupComparison(p.a.name,p.b.name);
+      els.matchPublishButton.disabled=false;
+    }
 
     // ---------- Conference chart ----------
     const CONF_COLORS=["#0057b8","#d62728","#2ca02c","#9467bd","#ff7f0e","#17becf","#8c564b","#e377c2","#7f7f7f","#bcbd22","#1f77b4","#c51b8a","#238b45","#6a51a3"];
@@ -1365,7 +1420,7 @@
     function teamBrand(team){
       const direct=APP.colors?.teams?.[team];
       if(direct)return {primary:normalizeHexColor(direct.primary),secondary:normalizeHexColor(direct.secondary,"#FFFFFF")};
-      const row=APP.rows.find(r=>String(r.Team).toLowerCase()===String(team||"").toLowerCase());
+      const row=rowFor(team);
       return {primary:conferenceColor(row?.Conference||"Independent"),secondary:"#FFFFFF"};
     }
     function teamPrimaryColor(team){return teamBrand(team).primary}
@@ -1422,13 +1477,15 @@
     const readableLabels={
       id:'readableLabels',
       afterDatasetsDraw(chart){
-        const mode=els.confLabels?.value||'all';
+        const isMainConferenceChart=chart.canvas?.id==='conferenceChart';
+        // Only the Conference Comparison page has a Labels control; the matchup
+        // and schedule comparison charts always label every team.
+        const mode=isMainConferenceChart?(els.confLabels?.value||'all'):'all';
         if(mode==='none')return;
 
         const limit=mode==='top3'?3:mode==='top5'?5:Infinity;
         const ctx=chart.ctx;
         const area=chart.chartArea;
-        const isMainConferenceChart=chart.canvas?.id==='conferenceChart';
         const items=[];
 
         chart.data.datasets.forEach((ds,di)=>{
@@ -1638,62 +1695,6 @@
         ctx.restore();
       }
     };
-    const separateOverlappingPoints={
-      id:'separateOverlappingPoints',
-      beforeDatasetsDraw(chart,args,opts){
-        if(opts?.enabled===false)return;
-        const refs=[];
-        chart.data.datasets.forEach((ds,di)=>{
-          const meta=chart.getDatasetMeta(di);
-          if(meta.hidden)return;
-          meta.data.forEach((el,pi)=>{
-            const raw=ds.data?.[pi];
-            if(!raw||!Number.isFinite(raw.x)||!Number.isFinite(raw.y))return;
-            const baseX=chart.scales.x.getPixelForValue(raw.x);
-            const baseY=chart.scales.y.getPixelForValue(raw.y);
-            refs.push({el,baseX,baseY,di,pi});
-          });
-        });
-
-        // Cluster markers that would otherwise occupy the same clickable area.
-        // This changes only their rendered pixel location; raw rank/rating values stay exact.
-        const used=new Set();
-        for(let i=0;i<refs.length;i++){
-          if(used.has(i))continue;
-          const cluster=[i];
-          used.add(i);
-          for(let j=i+1;j<refs.length;j++){
-            if(used.has(j))continue;
-            const dx=refs[j].baseX-refs[i].baseX;
-            const dy=refs[j].baseY-refs[i].baseY;
-            if(Math.hypot(dx,dy)<7){cluster.push(j);used.add(j)}
-          }
-          if(cluster.length===1){
-            const r=refs[cluster[0]];
-            r.el.x=r.baseX;r.el.y=r.baseY;
-            continue;
-          }
-          const radius=Math.min(10,4.5+cluster.length*1.25);
-          cluster.forEach((idx,k)=>{
-            const r=refs[idx];
-            const angle=(-Math.PI/2)+(Math.PI*2*k/cluster.length);
-            r.el.x=r.baseX+Math.cos(angle)*radius;
-            r.el.y=r.baseY+Math.sin(angle)*radius;
-          });
-        }
-
-        // Focus markers animate independently of the conference geometry.
-        // Their final coordinates still come from the overlap resolver above;
-        // this only adds a temporary visual lift while they grow into focus.
-        refs.forEach(r=>{
-          const ds=chart.data.datasets[r.di];
-          if(!ds?._focusIndexes?.includes(r.pi))return;
-          const progress=Number.isFinite(r.el.$focusProgress)?r.el.$focusProgress:1;
-          r.el.y+=(1-progress)*12;
-        });
-      }
-    };
-    Chart.register(readableLabels,separateOverlappingPoints);
 
     // Conference-analysis tooltip mode: treat points whose small screen-space
     // hit circles overlap as one hover cluster. This does not move the points.
@@ -1734,83 +1735,143 @@
       }
       return cluster.map(({element,datasetIndex,index})=>({element,datasetIndex,index}));
     };
-    function renderConferenceChart(){if(!APP.rows.length)return;const metric=els.confMetric.value,selected=selectedCheckboxValues(els.confOptions),count=els.confOptions.querySelectorAll('input').length,set=new Set(selected);let teams=APP.rows.map(r=>({team:r.Team,conference:r.Conference||'Independent',Rk:n(r.Rk),ModelRtg:modelRating(r),AdjRtg:n(r.AdjRtg),NetRtg:n(r.NetRtg),Ortg:n(r.Ortg)??n(r.ORtg),DRtg:n(r.DRtg),SOS:n(r.SOS)})).filter(t=>t.team&&Number.isFinite(t[metric]));if(selected.length===0&&count>0)teams=[];else if(selected.length<count)teams=teams.filter(t=>set.has(t.conference));const groups=new Map();teams.forEach(t=>{if(!groups.has(t.conference))groups.set(t.conference,[]);groups.get(t.conference).push(t)});const datasets=[];let ci=0,maxRank=1;for(const [conf,arr] of groups){arr.sort((a,b)=>(metric==='DRtg'?a[metric]-b[metric]:b[metric]-a[metric])||((a.Rk??999)-(b.Rk??999)));arr.forEach((t,i)=>t.conferenceRank=i+1);maxRank=Math.max(maxRank,arr.length);const color=conferenceColor(conf,ci++);datasets.push({label:conf,data:arr.map(t=>({x:t.conferenceRank,y:t[metric],...t})),borderColor:color,backgroundColor:color,pointBackgroundColor:arr.map(t=>teamPrimaryColor(t.team)),pointBorderColor:arr.map(t=>teamDotOutline(t.team,teamPrimaryColor(t.team))),pointBorderWidth:1.5,pointRadius:5,pointHoverRadius:7,borderWidth:2,tension:.15,showLine:true})}APP.conferenceChart?.destroy();APP.conferenceChart=new Chart(els.conferenceChart,{type:'scatter',data:{datasets},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000,easing:'easeOutQuart'},interaction:{mode:'proximityCluster',intersect:false,radius:12},onClick(e,active){if(!active.length)return;const h=active[0],p=APP.conferenceChart.data.datasets[h.datasetIndex].data[h.index];APP.team=p.team;setView('team',{team:p.team})},plugins:{separateOverlappingPoints:{enabled:false},title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:20,weight:'700'}},legend:{position:'top',labels:{
-  usePointStyle:true,
-  boxWidth:10,
-  font:{size:11},
-  generateLabels(chart){
-    return chart.data.datasets.map((ds,i)=>({
-      text:ds.label,
-      fillStyle:ds.borderColor,
-      strokeStyle:ds.borderColor,
-      lineWidth:1,
-      hidden:!chart.isDatasetVisible(i),
-      datasetIndex:i,
-      pointStyle:'circle'
-    }));
-  }
-}},tooltip:{mode:'proximityCluster',intersect:false,radius:12,callbacks:{title:items=>items.map(i=>i.raw?.team).filter(Boolean).join(' + '),label:c=>{const r=c.raw;if(!r)return'';return `${r.team} — ${r.conference} • Conf rank ${r.conferenceRank} • ${METRIC_LABELS[metric]} ${Number(r[metric]).toFixed(3)}`}}}},scales:{x:{min:1,max:Math.max(2,maxRank),ticks:{stepSize:1},title:{display:true,text:'Rank Within Conference'}},y:{reverse:metric==='DRtg',title:{display:true,text:METRIC_LABELS[metric]}}}}});els.confTeamsShown.textContent=teams.length;els.confConfsShown.textContent=groups.size;els.confMetricSummary.textContent=METRIC_LABELS[metric]}
+    function renderConferenceChart({refresh=false}={}){
+      if(!APP.rows.length)return;
+      const metric=els.confMetric.value;
+      const selected=new Set(selectedCheckboxValues(els.confOptions));
+      const allConfs=els.confOptions.querySelectorAll('input').length;
+      let teams=APP.rows.map(scheduleComparisonTeamData).filter(t=>t.team&&Number.isFinite(t[metric]));
+      if(allConfs>0&&selected.size<allConfs)teams=teams.filter(t=>selected.has(t.conference));
+
+      const groups=new Map();
+      teams.forEach(t=>{if(!groups.has(t.conference))groups.set(t.conference,[]);groups.get(t.conference).push(t)});
+      const datasets=[];
+      let ci=0,maxRank=1;
+      for(const [conf,arr] of groups){
+        arr.sort((a,b)=>(metric==='DRtg'?a[metric]-b[metric]:b[metric]-a[metric])||((a.Rk??999)-(b.Rk??999)));
+        arr.forEach((t,i)=>t.conferenceRank=i+1);
+        maxRank=Math.max(maxRank,arr.length);
+        const color=conferenceColor(conf,ci++);
+        const pointColors=arr.map(t=>teamPrimaryColor(t.team));
+        datasets.push({
+          label:conf,data:arr.map(t=>({x:t.conferenceRank,y:t[metric],...t})),
+          borderColor:color,backgroundColor:color,
+          pointBackgroundColor:pointColors,pointBorderColor:arr.map((t,i)=>teamDotOutline(t.team,pointColors[i])),
+          pointBorderWidth:1.5,pointRadius:5,pointHoverRadius:7,borderWidth:2,tension:.15,showLine:true
+        });
+      }
+
+      APP.conferenceChart?.destroy();
+      APP.conferenceChart=new Chart(els.conferenceChart,{
+        type:'scatter',
+        data:{datasets},
+        plugins:[readableLabels],
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          // Animate on a viewer's change, not on every background data refresh.
+          animation:refresh?false:{duration:1000,easing:'easeOutQuart'},
+          interaction:{mode:'proximityCluster',intersect:false,radius:12},
+          onClick(e,active,chart){
+            if(!active.length)return;
+            const h=active[0],p=chart.data.datasets[h.datasetIndex].data[h.index];
+            if(p?.team){APP.team=p.team;setView('team',{team:p.team})}
+          },
+          plugins:{
+            title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:20,weight:'700'}},
+            legend:{position:'top',labels:{
+              usePointStyle:true,boxWidth:10,font:{size:11},
+              generateLabels(chart){
+                return chart.data.datasets.map((ds,i)=>({text:ds.label,fillStyle:ds.borderColor,strokeStyle:ds.borderColor,lineWidth:1,hidden:!chart.isDatasetVisible(i),datasetIndex:i,pointStyle:'circle'}));
+              }
+            }},
+            tooltip:{mode:'proximityCluster',intersect:false,radius:12,callbacks:{
+              title:items=>items.map(i=>i.raw?.team).filter(Boolean).join(' + '),
+              label:c=>{const r=c.raw;if(!r)return'';return `${r.team} — ${r.conference} • Conf rank ${r.conferenceRank} • ${METRIC_LABELS[metric]} ${Number(r[metric]).toFixed(3)}`}
+            }}
+          },
+          scales:{
+            x:{min:1,max:Math.max(2,maxRank),ticks:{stepSize:1},title:{display:true,text:'Rank Within Conference'}},
+            y:{reverse:metric==='DRtg',title:{display:true,text:METRIC_LABELS[metric]}}
+          }
+        }
+      });
+      els.confTeamsShown.textContent=teams.length;
+      els.confConfsShown.textContent=groups.size;
+      els.confMetricSummary.textContent=METRIC_LABELS[metric];
+    }
 
     // ---------- Team ----------
-    async function renderTeam(){
+    async function renderTeam({refresh=false}={}){
       if(!APP.team){els.teamContent.classList.add('hidden');els.teamPicker.value='';return}
-      const row=APP.rows.find(r=>String(r.Team).toLowerCase()===String(APP.team).toLowerCase());if(!row){els.teamError.textContent=`${APP.team} was not found in ${APP.year}.`;els.teamError.classList.add('visible');return}els.teamError.classList.remove('visible');els.teamContent.classList.remove('hidden');els.teamPicker.value=row.Team;els.pageTitle.textContent=`${row.Team} — ${APP.year}`;els.pageSubtitle.textContent=`${row.Conference||'FBS'} • Current FBS-vs-FBS efficiency profile`;els.teamRank.textContent=row.Rk||'—';els.teamAdjRank.textContent=row.AdjRk||'—';els.teamAdjRtg.textContent=fmt(row.AdjRtg);els.teamORtg.textContent=fmt(row.Ortg||row.ORtg);els.teamDRtg.textContent=fmt(row.DRtg);els.teamSOS.textContent=fmt(row.SOS);{const pyw=n(row['PyW %']);els.teamPyW.textContent=Number.isFinite(pyw)?(pyw*12).toFixed(1):'—';}
-      const [history,schedule,live]=await Promise.all([fetchOptionalCSV(`${APP.year} History.csv`),fetchSchedule(APP.year),fetchLive(APP.year)]);
-      const trendHistory=await mergeTeamWeeklyHistory(history,APP.year,row.Team,schedule,live);
+      const row=rowFor(APP.team);
+      if(!row){
+        els.teamContent.classList.add('hidden');
+        els.teamError.textContent=`${APP.team} was not found in ${APP.year}.`;
+        els.teamError.classList.add('visible');
+        return;
+      }
+      els.teamError.classList.remove('visible');
+      els.teamContent.classList.remove('hidden');
+      els.teamPicker.value=row.Team;
+      els.pageTitle.textContent=`${row.Team} — ${APP.year}`;
+      els.pageSubtitle.textContent=`${row.Conference||'FBS'} • Current FBS-vs-FBS efficiency profile`;
+      els.teamRank.textContent=row.Rk||'—';
+      els.teamAdjRank.textContent=row.AdjRk||'—';
+      els.teamAdjRtg.textContent=fmt(row.AdjRtg);
+      els.teamORtg.textContent=fmt(row.Ortg);
+      els.teamDRtg.textContent=fmt(row.DRtg);
+      els.teamSOS.textContent=fmt(row.SOS);
+
+      const year=APP.year,stillShowing=()=>APP.view==='team'&&APP.year===year&&teamKey(APP.team)===teamKey(row.Team);
+      const [history,schedule,live]=await Promise.all([fetchHistory(year),fetchSchedule(year),fetchLive(year)]);
+      if(!stillShowing())return;
+      const trendHistory=await mergeTeamWeeklyHistory(history,year,row.Team,schedule,live);
+      if(!stillShowing())return;
+
       const actualRecord=completedFbsRecord(schedule,row.Team);
       const displayRecord=actualRecord.games?`${actualRecord.wins}-${actualRecord.losses}`:`${row.W||0}-${row.L||0}`;
       els.teamRecord.textContent=displayRecord;
       els.teamCurrentRecord.textContent=displayRecord;
-      renderTeamTrend(trendHistory,row,schedule,live);
+      // Pythagorean wins: expected win % times the FBS games actually played.
+      const pyw=n(row['PyW %']);
+      const gamesPlayed=actualRecord.games||((n(row.W)??0)+(n(row.L)??0));
+      els.teamPyW.textContent=Number.isFinite(pyw)&&gamesPlayed?(pyw*gamesPlayed).toFixed(1):'—';
+      renderTeamTrend(trendHistory,row,schedule,live,{refresh});
       renderTeamSchedule(schedule,row,live,actualRecord);
     }
+    function postseasonStartFor(year){const y=Number(year);return Number.isFinite(y)?Date.parse(`${y}-12-01T00:00:00Z`):NaN}
     async function mergeTeamWeeklyHistory(history,year,team,schedule=[],live=null){
       const merged=Array.isArray(history)?[...history]:[];
-      const teamName=String(team||'').toLowerCase();
-      const seasonYear=Number(year);
-      const postseasonStart=Number.isFinite(seasonYear)?Date.parse(`${seasonYear}-12-01T00:00:00Z`):NaN;
+      const key=teamKey(team),postseasonStart=postseasonStartFor(year);
       let throughWeek=null;
-      schedule.map(scheduleFields).filter(s=>String(s.team||'').toLowerCase()===teamName).forEach(s=>{
+      for(const s of teamSchedule(schedule,team)){
         const week=n(s.week);
-        if(!Number.isInteger(week)||week<1||week>14)return;
+        if(!Number.isInteger(week)||week<1||week>14)continue;
         const start=scheduleTimeValue(s);
-        if(Number.isFinite(postseasonStart)&&Number.isFinite(start)&&start>=postseasonStart)return;
-        const hasLiveOverlay=!!findLiveScheduleGame(s,live);
-        const started=(Number.isFinite(start)&&start<=Date.now())||s.completed||s.live||hasLiveOverlay;
+        if(Number.isFinite(postseasonStart)&&Number.isFinite(start)&&start>=postseasonStart)continue;
+        const started=(Number.isFinite(start)&&start<=Date.now())||s.completed||s.live||!!findLiveScheduleGame(s,live);
         if(started)throughWeek=throughWeek===null?week:Math.max(throughWeek,week);
-      });
+      }
       if(!Number.isInteger(throughWeek)||throughWeek<1)return merged;
 
       const haveWeeks=new Set();
-      merged.forEach(r=>{
-        if(String(r.Season||year)!==String(year))return;
-        if(String(r.Team||'').toLowerCase()!==teamName)return;
+      for(const r of merged){
+        if(String(r.Season||year)!==String(year)||teamKey(r.Team)!==key)continue;
         const week=n(r.Week);
         if(Number.isInteger(week)&&week>=1&&week<=14)haveWeeks.add(week);
-      });
-
+      }
       const missing=[];
       for(let week=1;week<=throughWeek;week++)if(!haveWeeks.has(week))missing.push(week);
       if(!missing.length)return merged;
 
-      const weeklyFiles=await Promise.all(missing.map(week=>fetchOptionalCSV(`history/${year}/Week ${String(week).padStart(2,'0')}.csv`)));
-      weeklyFiles.forEach((fileRows,index)=>{
-        const week=missing[index];
-        const row=fileRows.find(r=>String(r.Season||year)===String(year)&&String(r.Team||'').toLowerCase()===teamName);
-        if(row)merged.push({...row,Week:row.Week||String(week)});
+      // The weekly archive files are the same ones the Rankings week picker
+      // loads, so they share its cache.
+      const weekly=await Promise.all(missing.map(week=>fetchRankingWeek(year,week).catch(()=>null)));
+      weekly.forEach((data,index)=>{
+        const row=data?.objects.find(r=>String(r.Season||year)===String(year)&&teamKey(r.Team)===key);
+        if(row)merged.push({...row,Week:row.Week||String(missing[index])});
       });
       return merged;
-    }
-    function latestPlayedWeek(schedule,team,live){
-      const teamName=String(team||'').toLowerCase();
-      let latest=null;
-      schedule.map(scheduleFields).filter(s=>String(s.team||'').toLowerCase()===teamName).forEach(s=>{
-        const week=n(s.week);
-        if(!Number.isFinite(week))return;
-        const hasLiveOverlay=!!findLiveScheduleGame(s,live);
-        if(s.completed||s.live||hasLiveOverlay)latest=latest===null?week:Math.max(latest,week);
-      });
-      return latest;
     }
     function currentTrendRow(masterRow,week){
       return {
@@ -1836,15 +1897,14 @@
       row['Luck Z']=masterRow['Luck Z'];
       return row;
     }
-    function renderTeamTrend(history,masterRow,schedule=[],live=null){
+    function renderTeamTrend(history,masterRow,schedule=[],live=null,{refresh=false}={}){
       const team=masterRow.Team;
       // Preserve History.csv file order. Postseason feeds can reset Week back to 1,
       // so sorting only by Week would mix a bowl/CFP snapshot into regular Week 1.
       const rows=history.filter(r=>String(r.Season||APP.year)===String(APP.year)&&String(r.Team||'').toLowerCase()===String(team).toLowerCase());
       const teamName=String(team||'').toLowerCase();
-      const allTeamGames=sortScheduleChronologically(schedule.map(scheduleFields).filter(s=>String(s.team||'').toLowerCase()===teamName));
-      const seasonYear=Number(APP.year);
-      const postseasonStart=Number.isFinite(seasonYear)?Date.parse(`${seasonYear}-12-01T00:00:00Z`):NaN;
+      const allTeamGames=sortScheduleChronologically(teamSchedule(schedule,team));
+      const postseasonStart=postseasonStartFor(APP.year);
       const isPostseasonGame=g=>{
         const t=scheduleTimeValue(g);
         return Number.isFinite(postseasonStart)&&Number.isFinite(t)&&t>=postseasonStart;
@@ -1863,7 +1923,7 @@
         if(weekHasStarted)currentScheduleWeek=currentScheduleWeek===null?week:Math.max(currentScheduleWeek,week);
       });
 
-      if(!rows.length){els.teamTrendWrap.classList.add('hidden');els.teamTrendEmpty.classList.remove('hidden');APP.teamTrendChart?.destroy();return}
+      if(!rows.length){els.teamTrendWrap.classList.add('hidden');els.teamTrendEmpty.classList.remove('hidden');APP.teamTrendChart?.destroy();APP.teamTrendChart=null;return}
       els.teamTrendWrap.classList.remove('hidden');els.teamTrendEmpty.classList.add('hidden');
 
       const metrics=[['AdjRtg','Adjusted Rating','#0057b8'],['NetRtg','Net Rating','#d62728'],['Ortg','Offensive Rating','#2ca02c'],['DRtg','Defensive Rating','#9467bd'],['Rk','Overall Rank','#ff7f0e'],['SOS','Strength of Schedule','#8c564b'],['Win %','Win %','#111'],['PyW %','Pythagorean Win %','#e377c2']];
@@ -1980,7 +2040,7 @@
       const scales={x:{title:{display:true,text:'Week'}}};
       available.forEach(([k],i)=>{scales[`y${i}`]={display:false,reverse:k==='Rk'||k==='DRtg',min:["Win %","PyW %"].includes(k)?0:undefined,max:["Win %","PyW %"].includes(k)?1:undefined,grid:{drawOnChartArea:i===0}}});
       APP.teamTrendChart?.destroy();
-      APP.teamTrendChart=new Chart(els.teamTrendChart,{type:'line',data:{labels:graphWeekSlots.map(w=>`Week ${w}`),datasets:available.map(([k,label,color],i)=>({_metricKey:k,label,data:graphPlottedRows.map(r=>r?trendMetricValue(r,k):null),borderColor:color,backgroundColor:color,yAxisID:`y${i}`,borderWidth:2,pointRadius:graphPlottedRows.map(r=>r?(r._current?4:3):0),pointStyle:graphPlottedRows.map(r=>r?(r._current?'rectRot':'circle'):'circle'),tension:.15,spanGaps:true,hidden:APP.teamTrendHidden.has(k)}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:10},onClick(e,legendItem,legend){const chart=legend.chart,idx=legendItem.datasetIndex;if(!Number.isInteger(idx))return;const dataset=chart.data.datasets[idx],key=String(dataset?._metricKey||'');if(!key)return;if(chart.isDatasetVisible(idx)){chart.hide(idx);APP.teamTrendHidden.add(key)}else{chart.show(idx);APP.teamTrendHidden.delete(key)}saveTeamTrendVisibility()}},tooltip:{callbacks:{afterTitle(items){const idx=items?.[0]?.dataIndex;return graphPlottedRows[idx]?._current?'Current ratings (not yet archived)':''}}}},scales}});
+      APP.teamTrendChart=new Chart(els.teamTrendChart,{type:'line',data:{labels:graphWeekSlots.map(w=>`Week ${w}`),datasets:available.map(([k,label,color],i)=>({_metricKey:k,label,data:graphPlottedRows.map(r=>r?trendMetricValue(r,k):null),borderColor:color,backgroundColor:color,yAxisID:`y${i}`,borderWidth:2,pointRadius:graphPlottedRows.map(r=>r?(r._current?4:3):0),pointStyle:graphPlottedRows.map(r=>r?(r._current?'rectRot':'circle'):'circle'),tension:.15,spanGaps:true,hidden:APP.teamTrendHidden.has(k)}))},options:{responsive:true,maintainAspectRatio:false,...(refresh?{animation:false}:{}),interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:10},onClick(e,legendItem,legend){const chart=legend.chart,idx=legendItem.datasetIndex;if(!Number.isInteger(idx))return;const dataset=chart.data.datasets[idx],key=String(dataset?._metricKey||'');if(!key)return;if(chart.isDatasetVisible(idx)){chart.hide(idx);APP.teamTrendHidden.add(key)}else{chart.show(idx);APP.teamTrendHidden.delete(key)}saveTeamTrendVisibility()}},tooltip:{callbacks:{afterTitle(items){const idx=items?.[0]?.dataIndex;return graphPlottedRows[idx]?._current?'Current ratings (not yet archived)':''}}}},scales}});
     }
     function boolish(v){const x=String(v??'').trim().toLowerCase();return v===true||x==='true'||x==='1'||x==='yes'||x==='y'}
     function scheduleFields(r){
@@ -2003,6 +2063,32 @@
         return String(a.opp||'').localeCompare(String(b.opp||''));
       });
     }
+    // Schedule files spell the site several ways ("Home", "H", "vs", "Away",
+    // "@", "Neutral"). One helper keeps every projection consistent.
+    function siteToLocation(site){
+      const s=String(site||'').trim().toLowerCase();
+      if(!s||s.includes('neutral'))return 'neutral';
+      if(s==='h'||s.startsWith('vs')||/\bhome\b/.test(s))return 'team1';
+      if(s==='a'||s==='at'||s.startsWith('@')||s.startsWith('at ')||/\baway\b/.test(s))return 'team2';
+      return 'neutral';
+    }
+    // Each schedule file is parsed once into per-team lists, instead of
+    // re-mapping the whole file for every team, chart and projection.
+    const scheduleIndexCache=new WeakMap();
+    function teamSchedule(schedule,team){
+      if(!Array.isArray(schedule))return [];
+      let index=scheduleIndexCache.get(schedule);
+      if(!index){
+        index=new Map();
+        for(const raw of schedule){
+          const s=scheduleFields(raw),k=teamKey(s.team);
+          if(!index.has(k))index.set(k,[]);
+          index.get(k).push(s);
+        }
+        scheduleIndexCache.set(schedule,index);
+      }
+      return index.get(teamKey(team))||[];
+    }
     function findLiveScheduleGame(s,live){
       const games=Array.isArray(live?.liveGames)?live.liveGames:[];
       if(s.gameId){const byId=games.find(g=>String(g.id??g.gameId??'')===String(s.gameId));if(byId)return byId}
@@ -2017,27 +2103,6 @@
     }
     function scheduleComparisonTeamData(r){
       return {team:r.Team,conference:r.Conference||'Independent',Rk:n(r.Rk),ModelRtg:modelRating(r),AdjRtg:n(r.AdjRtg),NetRtg:n(r.NetRtg),Ortg:n(r.Ortg)??n(r.ORtg),DRtg:n(r.DRtg),SOS:n(r.SOS)}
-    }
-    function animateFocusedComparison(chart,focusRefs){
-      if(!chart||!focusRefs?.length)return;
-      focusRefs.forEach(({datasetIndex,pointIndex})=>{
-        const ds=chart.data.datasets[datasetIndex];
-        if(!ds)return;
-        const ensureArray=(value,fallback)=>Array.isArray(value)?value.slice():Array(ds.data.length).fill(value??fallback);
-        const radii=ensureArray(ds.pointRadius,3);
-        const hoverRadii=ensureArray(ds.pointHoverRadius,5);
-        const widths=ensureArray(ds.pointBorderWidth,1);
-        const hoverWidths=ensureArray(ds.pointHoverBorderWidth,1);
-        radii[pointIndex]=3;
-        hoverRadii[pointIndex]=5;
-        widths[pointIndex]=1.5;
-        hoverWidths[pointIndex]=1.5;
-        ds.pointRadius=radii;
-        ds.pointHoverRadius=hoverRadii;
-        ds.pointBorderWidth=widths;
-        ds.pointHoverBorderWidth=hoverWidths;
-      });
-      chart.update('none');
     }
 
     function comparisonChartPositions(chart){
@@ -2076,6 +2141,7 @@
       const tween=(ms,step,done)=>{
         const started=performance.now();
         const frame=now=>{
+          if(!chart.ctx)return; // the chart was replaced mid-animation
           const raw=Math.min(1,(now-started)/ms);
           step(raw);
           if(raw<1)requestAnimationFrame(frame);
@@ -2119,7 +2185,6 @@
       const groups=new Map();teams.forEach(t=>{if(!groups.has(t.conference))groups.set(t.conference,[]);groups.get(t.conference).push(t)});
       const datasets=[];let ci=0,maxRank=1;
       const focusColors=matchupTeamColors(teamRow.Team,oppRow.Team,awayTeamName);
-      const focusRefs=[];
       const team1Key=String(teamRow.Team).toLowerCase(),team2Key=String(oppRow.Team).toLowerCase();
 
       for(const [conf,arr] of groups){
@@ -2138,7 +2203,6 @@
           const key=String(t.team).toLowerCase();
           if(key===team1Key||key===team2Key)focusIndexes.push(i);
         });
-        const datasetIndex=datasets.length;
         const targetData=arr.map(t=>({x:t.conferenceRank,y:t[metric],...t}));
         const startData=targetData.map(p=>{
           const old=previousPositions?.get?.(String(p.team).toLowerCase());
@@ -2156,7 +2220,6 @@
           pointHoverRadius:arr.map((t,i)=>focusIndexes.includes(i)?7:5),
           borderWidth:1.25,tension:0,showLine:true,order:3,_focusIndexes:focusIndexes,_teamLabelColors:true
         });
-        focusIndexes.forEach(pointIndex=>focusRefs.push({datasetIndex,pointIndex}));
       }
 
       const qualityEntries=[];
@@ -2219,14 +2282,9 @@
         }
         ctx.restore();
       }};
-      const chart=new Chart(canvas,{type:'scatter',data:{datasets},plugins:[qualityOverlayPlugin],options:{responsive:true,maintainAspectRatio:false,animation:false,onClick(e,active){if(!active.length)return;const h=active[0],p=this.data.datasets[h.datasetIndex].data[h.index];if(p?.team){APP.team=p.team;setView('team',{team:p.team})}},plugins:{separateOverlappingPoints:{enabled:false},title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:15,weight:'700'}},legend:{position:'top',onClick:()=>{},labels:{usePointStyle:true,boxWidth:9,font:{size:10},generateLabels:()=>[{text:teamRow.Team,fillStyle:focusColors.team1,strokeStyle:teamDotOutline(teamRow.Team,focusColors.team1),lineWidth:1,pointStyle:'circle'},{text:oppRow.Team,fillStyle:focusColors.team2,strokeStyle:teamDotOutline(oppRow.Team,focusColors.team2),lineWidth:1,pointStyle:'circle'}]}},tooltip:{filter:(item,index)=>index===0,callbacks:{title:i=>i[0]?.raw?.team||'',label:c=>{const r=c.raw;if(!r)return'';return [`Conference: ${r.conference}`,`Conference rank: ${r.conferenceRank}`,`${METRIC_LABELS[metric]}: ${Number(r[metric]).toFixed(3)}`]}}}},scales:{x:{min:.6,max:Math.max(2,maxRank)+.4,ticks:{stepSize:1,font:{size:10},callback:value=>Number.isInteger(value)&&value>=1?value:''},title:{display:true,text:'Rank Within Conference'}},y:{...qualityYBounds,reverse:metric==='DRtg',ticks:{font:{size:10}},title:{display:true,text:METRIC_LABELS[metric]}}}}});
-      if(previousPositions?.size){
-        requestAnimationFrame(()=>animateComparisonToTargets(chart));
-      }else{
-        // Initial open keeps the existing focus animation. Real data refreshes instead
-        // slide every team from its previously displayed coordinate to its new one.
-        requestAnimationFrame(()=>animateFocusedComparison(chart,focusRefs));
-      }
+      const chart=new Chart(canvas,{type:'scatter',data:{datasets},plugins:[qualityOverlayPlugin,readableLabels],options:{responsive:true,maintainAspectRatio:false,animation:false,onClick(e,active,ch){if(!active.length)return;const h=active[0],p=ch.data.datasets[h.datasetIndex].data[h.index];if(p?.team){APP.team=p.team;setView('team',{team:p.team})}},plugins:{title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:15,weight:'700'}},legend:{position:'top',onClick:()=>{},labels:{usePointStyle:true,boxWidth:9,font:{size:10},generateLabels:()=>[{text:teamRow.Team,fillStyle:focusColors.team1,strokeStyle:teamDotOutline(teamRow.Team,focusColors.team1),lineWidth:1,pointStyle:'circle'},{text:oppRow.Team,fillStyle:focusColors.team2,strokeStyle:teamDotOutline(oppRow.Team,focusColors.team2),lineWidth:1,pointStyle:'circle'}]}},tooltip:{filter:(item,index)=>index===0,callbacks:{title:i=>i[0]?.raw?.team||'',label:c=>{const r=c.raw;if(!r)return'';return [`Conference: ${r.conference}`,`Conference rank: ${r.conferenceRank}`,`${METRIC_LABELS[metric]}: ${Number(r[metric]).toFixed(3)}`]}}}},scales:{x:{min:.6,max:Math.max(2,maxRank)+.4,ticks:{stepSize:1,font:{size:10},callback:value=>Number.isInteger(value)&&value>=1?value:''},title:{display:true,text:'Rank Within Conference'}},y:{...qualityYBounds,reverse:metric==='DRtg',ticks:{font:{size:10}},title:{display:true,text:METRIC_LABELS[metric]}}}}});
+      // After a data refresh, each team slides from where it was drawn to its new spot.
+      if(previousPositions?.size)requestAnimationFrame(()=>animateComparisonToTargets(chart));
       return chart
     }
     function scheduleGameHeader(teamRow,oppRow,game){
@@ -2235,7 +2293,7 @@
       const dateText=String(game?.startDate||'').trim();
       if(dateText){const d=new Date(dateText);parts.push(Number.isNaN(d.getTime())?dateText:d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}
       if(game?.site)parts.push(game.site);
-      return {title:`${teamRow.Team} vs. ${oppRow.Team}`,subtitle:`${APP.year} game preview report`,meta:parts.join(' • ')}
+      return {title:`${teamRow.Team} vs. ${oppRow.Team}`,subtitle:`${APP.year} game preview report`,meta:escapeHtml(parts.join(' • '))}
     }
 
     function makeReportCard(title='',className=''){
@@ -2345,9 +2403,7 @@
       for(const g of games){
         // Game exclusions are also respected by the optional display.
         if(APP.matchExclusions.has(matchGameKey(g)))continue;
-        const row=APP.rows.find(r=>String(r.Team).toLowerCase()===String(g.opp).toLowerCase());
-        if(!row)continue;
-        const rating=metric==='ModelRtg'?modelRating(row):n(row[metric]??(metric==='Ortg'?row.ORtg:null));
+        const rating=metricValue(rowFor(g.opp),metric);
         if(!Number.isFinite(rating))continue;
         points.push({rating,opponent:g.opp,week:g.week,score:`${g.teamPoints}–${g.oppPoints}`,won:g.teamPoints>g.oppPoints,lost:g.teamPoints<g.oppPoints});
       }
@@ -2359,7 +2415,6 @@
     }
     function renderQualitySummary(holder,team1,team2,metric){
       holder.replaceChildren();
-      const rowsByName=new Map(APP.rows.map(r=>[String(r.Team).toLowerCase(),r]));
       const entries=[{row:team1,data:qualityResults(team1.Team,metric),color:teamPrimaryColor(team1.Team)},{row:team2,data:qualityResults(team2.Team,metric),color:teamPrimaryColor(team2.Team)}];
       const description=document.createElement('p');description.className='note';description.textContent='Green: win against a higher-rated team. Red: loss to a lower-rated team. Gray: midpoint of both qualifying bars, or between the team rating and the sole qualifying bar. The team dot stays at its actual rating.';
       holder.append(description);
@@ -2368,8 +2423,7 @@
       for(const e of entries){
         const item=document.createElement('div');item.className='quality-team-note';item.style.borderLeft=`4px solid ${e.color}`;
         const h=document.createElement('strong');h.textContent=e.row.Team;item.append(h);
-        const currentRow=rowsByName.get(String(e.row.Team).toLowerCase());
-        const teamRating=metric==='ModelRtg'?modelRating(currentRow):n(currentRow?.[metric]??(metric==='Ortg'?currentRow?.ORtg:null));
+        const teamRating=metricValue(rowFor(e.row.Team),metric);
         const best=e.data?.win;
         const low=e.data?.loss;
         const bestDiv=document.createElement('div');
@@ -2398,10 +2452,13 @@
       holder.append(notes);
     }
     function renderMatchupComparison(team1Name,team2Name){
-      const team1Row=APP.rows.find(r=>String(r.Team).toLowerCase()===String(team1Name).toLowerCase());
-      const team2Row=APP.rows.find(r=>String(r.Team).toLowerCase()===String(team2Name).toLowerCase());
+      const team1Row=rowFor(team1Name),team2Row=rowFor(team2Name);
+      // Keep the viewer's metric and overlay choice when the chart is rebuilt
+      // (Run Prediction again, or a live data refresh).
+      const previousMetric=els.matchComparison.querySelector('.schedule-metric-select')?.value||'ModelRtg';
+      const previousQuality=els.matchComparison.querySelector('.quality-toggle')?.checked??true;
       APP.matchComparisonChart?.destroy();APP.matchComparisonChart=null;
-      els.matchComparison.innerHTML='';
+      els.matchComparison.replaceChildren();
       if(!team1Row||!team2Row){els.matchComparison.classList.add('hidden');return}
       const wrap=document.createElement('div');wrap.className='schedule-comparison';
       const location=els.matchLocation.value;
@@ -2410,6 +2467,7 @@
       wrap.innerHTML=`<div class="schedule-comparison-head"><div><h3 class="schedule-comparison-title">${escapeHtml(team1Row.Team)} vs. ${escapeHtml(team2Row.Team)}</h3><p class="schedule-comparison-subtitle">Conference-position comparison using current ${escapeHtml(APP.year)} ratings</p></div><div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap"><label class="schedule-metric-control"><span class="schedule-metric-label">Comparison metric</span><select class="schedule-metric-select"><option value="ModelRtg" selected>Model Rating</option><option value="AdjRtg">Adjusted Rating</option><option value="NetRtg">Net Rating</option><option value="Ortg">Offensive Rating</option><option value="DRtg">Defensive Rating</option><option value="SOS">Strength of Schedule</option></select></label><label class="schedule-metric-control"><input type="checkbox" class="quality-toggle" checked> <span class="schedule-metric-label" style="font-size:12px;color:#111">Show opponent-quality range</span></label></div></div><div class="schedule-comparison-teams"><span class="schedule-team-chip current" style="border-left-color:${headingColors.team1}">${escapeHtml(team1Row.Team)} • ${escapeHtml(team1Row.Conference||'Independent')}</span><span class="schedule-team-chip opponent" style="border-left-color:${headingColors.team2}">${escapeHtml(team2Row.Team)} • ${escapeHtml(team2Row.Conference||'Independent')}</span></div><div class="schedule-comparison-chart"><canvas></canvas></div><div class="quality-section"><div class="quality-head"><h4>Quality of Results Range</h4></div><div class="quality-output"></div></div>`;
       els.matchComparison.appendChild(wrap);els.matchComparison.classList.remove('hidden');
       const canvas=wrap.querySelector('canvas'),select=wrap.querySelector('select');
+      if([...select.options].some(o=>o.value===previousMetric))select.value=previousMetric;
       const toggle=wrap.querySelector('.quality-toggle'),output=wrap.querySelector('.quality-output');
       const redrawQuality=()=>{
         APP.matchComparisonChart?.destroy();
@@ -2418,25 +2476,22 @@
         if(toggle.checked)renderQualitySummary(output,team1Row,team2Row,select.value);
         else output.replaceChildren();
       };
+      toggle.checked=previousQuality;
       redrawQuality();
       toggle.onchange=redrawQuality;
       select.onchange=redrawQuality;
     }
 
     function completedFbsRecord(schedule,teamName){
-      const teamKey=String(teamName||'').trim().toLowerCase();
       const seen=new Set();
       let wins=0,losses=0,ties=0;
-      for(const raw of (Array.isArray(schedule)?schedule:[])){
-        const s=scheduleFields(raw);
-        if(String(s.team||'').trim().toLowerCase()!==teamKey || !isCompletedScheduleGame(s))continue;
-        const oppRow=APP.rows.find(r=>String(r.Team||'').trim().toLowerCase()===String(s.opp||'').trim().toLowerCase());
-        if(!oppRow)continue;
-        const key=String(s.gameId||`${s.week}|${String(s.opp||'').toLowerCase()}|${s.startDate}`);
+      for(const s of teamSchedule(schedule,teamName)){
+        if(!isCompletedScheduleGame(s)||!isFbsTeam(s.opp))continue;
+        const key=String(s.gameId||`${s.week}|${teamKey(s.opp)}|${s.startDate}`);
         if(seen.has(key))continue;
         seen.add(key);
         let result=String(s.result||'').trim().toUpperCase();
-        if(!['W','L','T'].includes(result) && Number.isFinite(s.teamPoints) && Number.isFinite(s.oppPoints))result=s.teamPoints>s.oppPoints?'W':s.teamPoints<s.oppPoints?'L':'T';
+        if(!['W','L','T'].includes(result)&&Number.isFinite(s.teamPoints)&&Number.isFinite(s.oppPoints))result=s.teamPoints>s.oppPoints?'W':s.teamPoints<s.oppPoints?'L':'T';
         if(result==='W')wins++;else if(result==='L')losses++;else if(result==='T')ties++;
       }
       return {wins,losses,ties,games:wins+losses+ties};
@@ -2456,10 +2511,10 @@
       });
       APP.scheduleComparisonCharts.forEach(c=>c?.destroy());APP.scheduleComparisonCharts.clear();
       els.teamScheduleBody.innerHTML='';
-      const rows=sortScheduleChronologically(schedule.map(scheduleFields).filter(r=>String(r.team).toLowerCase()===String(row.Team).toLowerCase()));
+      const rows=sortScheduleChronologically(teamSchedule(schedule,row.Team));
       let pw=0,pl=0,pt=0;
       rows.forEach((s,index)=>{
-        const oppRow=APP.rows.find(r=>String(r.Team).toLowerCase()===String(s.opp).toLowerCase());
+        const oppRow=rowFor(s.opp);
         const liveGame=findLiveScheduleGame(s,live),liveScore=liveScoreForTeam(liveGame,row.Team);
         let score=s.score||'',prob='—',result=s.result||'',status=s.status||'';
         if(s.completed){
@@ -2470,7 +2525,7 @@
           status=liveStatusText(liveGame);score=`${Math.trunc(liveScore.forPts)}-${Math.trunc(liveScore.againstPts)}`;result='LIVE';
         }else{
           status=status||'Scheduled';
-          if(oppRow){const loc=/home/i.test(s.site)?'team1':/away/i.test(s.site)?'team2':'neutral';const p=predictTeams(row.Team,oppRow.Team,loc);if(p){const a=Math.round(p.s1),b=Math.round(p.s2);if(a>b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='W';pw++}else if(a<b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='L';pl++}else{const otFinal=projectedOvertimeFinal(a,b,p.otP1);score=`${otFinal.score1}-${otFinal.score2} (OT)`;prob=`${p.otP1.toFixed(1)}%`;if(otFinal.team1Wins){result='W';pw++}else{result='L';pl++}}}}
+          if(oppRow){const loc=siteToLocation(s.site);const p=predictTeams(row.Team,oppRow.Team,loc);if(p){const a=Math.round(p.s1),b=Math.round(p.s2);if(a>b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='W';pw++}else if(a<b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='L';pl++}else{const otFinal=projectedOvertimeFinal(a,b,p.otP1);score=`${otFinal.score1}-${otFinal.score2} (OT)`;prob=`${p.otP1.toFixed(1)}%`;if(otFinal.team1Wins){result='W';pw++}else{result='L';pl++}}}}
         }
         const tr=document.createElement('tr');tr.className='schedule-game-row';
         const scheduleKey=`${s.week||''}|${s.opp||''}|${s.startDate||''}|${s.site||''}`;tr.dataset.scheduleKey=scheduleKey;
@@ -2479,7 +2534,7 @@
         const detail=document.createElement('tr');detail.className='schedule-detail-row hidden';const td=document.createElement('td');td.colSpan=8;detail.appendChild(td);
         els.teamScheduleBody.append(tr,detail);
         const btn=tr.querySelector('.schedule-expand-button');
-        const openComparison=(initialMetric='ModelRtg',previousPositions=null)=>{detail.classList.remove('hidden');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label',`Hide ${row.Team} vs ${s.opp} comparison`);if(!td.hasChildNodes()){const awayTeamName=/away/i.test(s.site)?row.Team:(oppRow?.Team||s.opp);const gameContext={week:s.week,site:s.site,status,score,prob,result,startDate:s.startDate,headline:status==='Final'?`${row.Team} ${result==='W'?'defeated':result==='L'?'fell to':'vs.'} ${s.opp}`:(result==='W'?`${row.Team} projected to win`:result==='L'?`${s.opp} projected to win`:`${row.Team} vs. ${s.opp}`),oppProb:(prob&&prob!=='—')?(100-(n(String(prob).replace('%',''))||0)):null};renderScheduleComparison(td,row,oppRow,s.opp||`Game ${index+1}`,awayTeamName,gameContext,initialMetric,previousPositions)}};
+        const openComparison=(initialMetric='ModelRtg',previousPositions=null)=>{detail.classList.remove('hidden');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label',`Hide ${row.Team} vs ${s.opp} comparison`);if(!td.hasChildNodes()){const awayTeamName=siteToLocation(s.site)==='team2'?row.Team:(oppRow?.Team||s.opp);const gameContext={week:s.week,site:s.site,status,score,prob,result,startDate:s.startDate,headline:status==='Final'?`${row.Team} ${result==='W'?'defeated':result==='L'?'fell to':'vs.'} ${s.opp}`:(result==='W'?`${row.Team} projected to win`:result==='L'?`${s.opp} projected to win`:`${row.Team} vs. ${s.opp}`),oppProb:(prob&&prob!=='—')?(100-(n(String(prob).replace('%',''))||0)):null};renderScheduleComparison(td,row,oppRow,s.opp||`Game ${index+1}`,awayTeamName,gameContext,initialMetric,previousPositions)}};
         btn.onclick=()=>{const opening=detail.classList.contains('hidden');if(opening)openComparison();else{detail.classList.add('hidden');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',`Show ${row.Team} vs ${s.opp} comparison`)}};
         if(expandedComparisons.has(scheduleKey)){
           const saved=expandedComparisons.get(scheduleKey);
@@ -2507,10 +2562,9 @@
     }
     function finalizeReportPages(root){const pages=[...root.querySelectorAll('.report-page')];pages.forEach((p,i)=>{const n=p.querySelector('.report-page-number');if(n)n.textContent=`Page ${i+1} of ${pages.length} • Generated ${reportTimestamp()}`});return pages}
     function distributeRows(rows,maxPerPage){const pageCount=Math.max(1,Math.ceil(rows.length/maxPerPage));const base=Math.floor(rows.length/pageCount),extra=rows.length%pageCount,out=[];let at=0;for(let i=0;i<pageCount;i++){const count=base+(i<extra?1:0);out.push(rows.slice(at,at+count));at+=count}return out}
-    function fixedPageRows(rows,perPage){const out=[];for(let i=0;i<rows.length;i+=perPage)out.push(rows.slice(i,i+perPage));return out.length?out:[[]]}
-    async function renderReportCanvases(pages){const canvases=[];for(const page of pages){canvases.push(await html2canvas(page,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false}))}return canvases}
+    async function renderReportCanvases(pages){if(typeof html2canvas!=='function')throw new Error('Image export library failed to load.');const canvases=[];for(const page of pages){canvases.push(await html2canvas(page,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false}))}return canvases}
     async function saveReportPdf(pages,name){
-      if(!pages.length)return;const canvases=await renderReportCanvases(pages);const {jsPDF}=window.jspdf;
+      if(!pages.length)return;const jsPDF=window.jspdf?.jsPDF;if(!jsPDF)throw new Error('PDF export library failed to load.');const canvases=await renderReportCanvases(pages);
       const first=pages[0],pdf=new jsPDF({orientation:first.dataset.orientation,unit:'pt',format:first.dataset.format,compress:true});
       canvases.forEach((c,i)=>{const page=pages[i];if(i>0)pdf.addPage(page.dataset.format,page.dataset.orientation);const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight();pdf.addImage(c.toDataURL('image/jpeg',0.94),'JPEG',0,0,w,h,undefined,'FAST')});
       pdf.save(name)
@@ -2571,7 +2625,7 @@
     function conferenceExportCanvas(){if(!APP.conferenceChart?.canvas)throw new Error('The graph is not ready to export yet.');const src=APP.conferenceChart.canvas,c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0);return c}
     function conferenceExportName(ext){return `cfb-conference-comparison-${APP.year}-${safeSlug(METRIC_LABELS[els.confMetric.value]||els.confMetric.value)}-${safeSlug(els.confMenuText.textContent||'all-conferences')}.${ext}`}
     async function publishConferencePng(){closeMenus();const c=conferenceExportCanvas();downloadBlob(await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Could not create image export.')),'image/png')),conferenceExportName('png'))}
-    async function publishConferencePdf(){closeMenus();const c=conferenceExportCanvas(),{jsPDF}=window.jspdf;if(!jsPDF)throw new Error('The PDF library could not be loaded.');const pdf=new jsPDF({orientation:c.width>=c.height?'landscape':'portrait',unit:'pt',format:[c.width,c.height]});pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,c.width,c.height);pdf.save(conferenceExportName('pdf'))}
+    async function publishConferencePdf(){closeMenus();const c=conferenceExportCanvas(),jsPDF=window.jspdf?.jsPDF;if(!jsPDF)throw new Error('The PDF library could not be loaded.');const pdf=new jsPDF({orientation:c.width>=c.height?'landscape':'portrait',unit:'pt',format:[c.width,c.height]});pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,c.width,c.height);pdf.save(conferenceExportName('pdf'))}
 
     function matchupReportHeader(){
       const t1=els.matchTeam1.value||'Team 1',t2=els.matchTeam2.value||'Team 2';
@@ -2581,12 +2635,11 @@
       if(els.matchPublishButton.disabled)return null;
       const root=makeReportRoot(),header=matchupReportHeader();
       const t1=els.matchTeam1.value||'Team 1',t2=els.matchTeam2.value||'Team 2';
-      const row1=APP.rows.find(r=>String(r.Team||'').toLowerCase()===String(t1).toLowerCase());
-      const row2=APP.rows.find(r=>String(r.Team||'').toLowerCase()===String(t2).toLowerCase());
+      const row1=rowFor(t1),row2=rowFor(t2);
       const score1=els.matchScore1.textContent||'—',score2=els.matchScore2.textContent||'—';
       const pText=els.matchSubheadline.textContent||'';
-      const probs=[...pText.matchAll(/([0-9]+(?:\.[0-9]+)?)%/g)].map(m=>Number(m[1]));
-      const p1=Number.isFinite(probs[0])?probs[0]:50,p2=Number.isFinite(probs[1])?probs[1]:100-p1;
+      const storedP1=Number(els.matchResult.dataset.p1);
+      const p1=Number.isFinite(storedP1)?storedP1:50,p2=100-p1;
       const winner1=els.matchRow1.classList.contains('winner'),winner2=els.matchRow2.classList.contains('winner');
       const metricSelect=els.matchComparison?.querySelector('select');
       const metricValue=metricSelect?.value||'ModelRtg';
@@ -2649,8 +2702,8 @@
     async function publishMatchupPng(){return publishMatchup('png')}
 
     function teamPrintSelection(){return {summary:els.teamPrintSummary.checked,trend:els.teamPrintTrend.checked,schedule:els.teamPrintSchedule.checked}}
-    function selectedTeamRow(){return APP.rows.find(r=>String(r.Team||'').toLowerCase()===String(APP.team||'').toLowerCase())||null}
-    function teamReportHeader(row){return {title:`${row.Team} — ${APP.year}`,subtitle:`${row.Conference||'FBS'} • FBS-vs-FBS team efficiency report`,meta:`Record ${row.W||0}-${row.L||0}<br>Generated ${reportTimestamp()}`}}
+    function selectedTeamRow(){return rowFor(APP.team)}
+    function teamReportHeader(row){return {title:`${row.Team} — ${APP.year}`,subtitle:`${row.Conference||'FBS'} • FBS-vs-FBS team efficiency report`,meta:`Record ${escapeHtml(els.teamRecord.textContent||`${row.W||0}-${row.L||0}`)}<br>Generated ${escapeHtml(reportTimestamp())}`}}
     function buildTeamReport(){
       const selected=teamPrintSelection();if(!selected.summary&&!selected.trend&&!selected.schedule){els.teamPublishMessage.classList.add('visible');return null}els.teamPublishMessage.classList.remove('visible');
       const row=selectedTeamRow();if(!row)return null;const root=makeReportRoot(),header=teamReportHeader(row);
@@ -2661,40 +2714,112 @@
     }
     async function publishTeam(type){const report=buildTeamReport();if(!report)return;closeMenus();const base=`${safeSlug(report.row.Team)}-${APP.year}-team-report`;try{if(type==='pdf')await saveReportPdf(report.pages,`${base}.pdf`);else await saveReportPngs(report.pages,base)}finally{cleanupReport(report.root)}}
 
-    async function renderCurrentView(){if(!APP.rows.length)return;switch(APP.view){case'rankings':await renderRankings();break;case'matchup':if(!els.matchResult.classList.contains('hidden'))renderMatchup();else updateMatchButton();break;case'conferences':renderConferenceChart();break;case'team':await renderTeam();break}}
+    async function renderCurrentView({refresh=false}={}){
+      if(!APP.rows.length)return;
+      switch(APP.view){
+        case'rankings':await renderRankings();break;
+        case'matchup':if(!els.matchResult.classList.contains('hidden')&&!els.matchPredict.disabled)renderMatchup();else updateMatchButton();break;
+        case'conferences':renderConferenceChart({refresh});break;
+        case'team':await renderTeam({refresh});break;
+      }
+    }
 
     // ---------- Events ----------
+    function debounce(fn,ms){let t=0;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms)}}
+    // Runs an export with its Publish button disabled, so a slow html2canvas
+    // export can't be started twice, and reports failures to the viewer.
+    async function runPublish(button,task){
+      if(button.dataset.busy)return;
+      const wasDisabled=button.disabled;
+      button.dataset.busy='1';button.disabled=true;button.setAttribute('aria-busy','true');
+      try{await task()}
+      catch(err){console.error(err);alert(err?.message||'Export failed.')}
+      finally{delete button.dataset.busy;button.disabled=wasDisabled;button.removeAttribute('aria-busy')}
+    }
+    function bindMenu(menu,button){button.addEventListener('click',e=>{e.stopPropagation();if(!button.disabled)toggleMenu(menu,button)})}
+    function bindPublish(menu,button,actions){
+      bindMenu(menu,button);
+      for(const [item,task] of actions)item.addEventListener('click',e=>{e.stopPropagation();runPublish(button,task)});
+    }
+    function setAllChecked(root,checked){root.querySelectorAll('input').forEach(i=>i.checked=checked)}
+
     els.brandHomeLink.addEventListener('click',e=>{
       // Let the browser handle modified clicks, middle clicks, and new-tab actions.
       if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();setView('rankings');
     });
-    els.pageMenuButton.onclick=e=>{e.stopPropagation();toggleMenu(els.pageMenu,els.pageMenuButton)};
-    document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>setView(b.dataset.route));
+    bindMenu(els.pageMenu,els.pageMenuButton);
+    document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.route)));
     document.addEventListener('click',e=>{if(!e.target.closest('.page-menu,.conference-menu,.publish-menu'))closeMenus()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
-    els.rankConfButton.onclick=e=>{e.stopPropagation();toggleMenu(els.rankConfMenu,els.rankConfButton)};els.rankConfAll.onclick=()=>{els.rankConfOptions.querySelectorAll('input').forEach(i=>i.checked=true);updateMultiText(els.rankConfOptions,els.rankConfText);renderRankings()};els.rankConfClear.onclick=()=>{els.rankConfOptions.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiText(els.rankConfOptions,els.rankConfText);renderRankings()};els.rankTeamSearch.oninput=renderRankings;els.rankTopN.onchange=renderRankings;els.rankWeek.onchange=async()=>{APP.rankingsWeek=els.rankWeek.value;await renderRankings()};
-    els.matchTeam1.onchange=()=>{APP.matchExclusions.clear();updateMatchButton();refreshMatchExclusionLists();updateMatchExclusionComparison(null)};els.matchTeam2.onchange=()=>{APP.matchExclusions.clear();updateMatchButton();refreshMatchExclusionLists();updateMatchExclusionComparison(null)};
-    $('matchExclusionReset').onclick=()=>{APP.matchExclusions.clear();refreshMatchExclusionLists();if(!els.matchPredict.disabled)renderMatchup();else updateMatchExclusionComparison(null)};
-    $('matchPredictionMode').onchange=()=>{if(!els.matchPredict.disabled)renderMatchup()};
-    els.matchLocation.onchange=()=>{if(!els.matchPredict.disabled)renderMatchup()};els.matchPredict.onclick=renderMatchup;els.matchPublishButton.onclick=e=>{e.stopPropagation();if(!els.matchPublishButton.disabled)toggleMenu(els.matchPublishMenu,els.matchPublishButton)};els.matchPublishPdf.onclick=e=>{e.stopPropagation();publishMatchupPdf()};els.matchPublishPng.onclick=async e=>{e.stopPropagation();await publishMatchupPng()};
-    els.confMenuButton.onclick=e=>{e.stopPropagation();toggleMenu(els.confMenu,els.confMenuButton)};els.confAll.onclick=()=>{els.confOptions.querySelectorAll('input').forEach(i=>i.checked=true);updateMultiText(els.confOptions,els.confMenuText);renderConferenceChart()};els.confClear.onclick=()=>{els.confOptions.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiText(els.confOptions,els.confMenuText);renderConferenceChart()};els.confPower4.onclick=()=>applyConferencePreset('p4');els.confGroup6.onclick=()=>applyConferencePreset('g6');els.confMetric.onchange=renderConferenceChart;els.confLabels.onchange=renderConferenceChart;
-    els.teamPicker.onchange=()=>{if(!els.teamPicker.value)return;APP.team=els.teamPicker.value;setView('team',{team:APP.team})};
-    els.teamPublishButton.onclick=e=>{e.stopPropagation();toggleMenu(els.teamPublishMenu,els.teamPublishButton)};
-    els.teamPrintAll.onclick=e=>{e.stopPropagation();[els.teamPrintSummary,els.teamPrintTrend,els.teamPrintSchedule].forEach(x=>x.checked=true);els.teamPublishMessage.classList.remove('visible')};
-    els.teamPrintNone.onclick=e=>{e.stopPropagation();[els.teamPrintSummary,els.teamPrintTrend,els.teamPrintSchedule].forEach(x=>x.checked=false)};
-    [els.teamPrintSummary,els.teamPrintTrend,els.teamPrintSchedule].forEach(x=>x.onchange=()=>els.teamPublishMessage.classList.remove('visible'));
-    els.teamPublishPdf.onclick=async e=>{e.stopPropagation();await publishTeam('pdf')};
-    els.teamPublishPng.onclick=async e=>{e.stopPropagation();await publishTeam('png')};
-    els.rankPublishButton.onclick=e=>{e.stopPropagation();toggleMenu(els.rankPublishMenu,els.rankPublishButton)};els.rankPublishPdf.onclick=()=>publishRankingsPdf();els.rankPublishPng.onclick=async()=>await publishRankingsPng();
-    els.confPublishButton.onclick=e=>{e.stopPropagation();toggleMenu(els.confPublishMenu,els.confPublishButton)};els.confPublishPng.onclick=async()=>await publishConferencePng();els.confPublishPdf.onclick=async()=>await publishConferencePdf();
 
-    window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);APP.year=p.get('year')||DEFAULT_YEAR;APP.team=p.get('team');setView(p.get('view')||'rankings',{push:false,team:APP.team});buildSeasonLinks();loadCurrentYear()});
+    // Rankings
+    bindMenu(els.rankConfMenu,els.rankConfButton);
+    els.rankConfAll.addEventListener('click',()=>{setAllChecked(els.rankConfOptions,true);updateMultiText(els.rankConfOptions,els.rankConfText);renderRankings()});
+    els.rankConfClear.addEventListener('click',()=>{setAllChecked(els.rankConfOptions,false);updateMultiText(els.rankConfOptions,els.rankConfText);renderRankings()});
+    els.rankTeamSearch.addEventListener('input',debounce(renderRankings,120));
+    els.rankTopN.addEventListener('change',renderRankings);
+    els.rankWeek.addEventListener('change',()=>{APP.rankingsWeek=els.rankWeek.value;renderRankings()});
+    els.rankingsTable.tHead.addEventListener('click',e=>{const th=e.target.closest('th[data-col]');if(th)sortRankingTable(th.dataset.col)});
+    bindPublish(els.rankPublishMenu,els.rankPublishButton,[[els.rankPublishPdf,publishRankingsPdf],[els.rankPublishPng,publishRankingsPng]]);
+
+    // Matchup
+    function resetMatchSelection(){APP.matchExclusions.clear();updateMatchButton();refreshMatchExclusionLists();updateMatchExclusionComparison(null)}
+    els.matchTeam1.addEventListener('change',resetMatchSelection);
+    els.matchTeam2.addEventListener('change',resetMatchSelection);
+    $('matchExclusionReset').addEventListener('click',()=>{APP.matchExclusions.clear();refreshMatchExclusionLists();if(!els.matchPredict.disabled)renderMatchup();else updateMatchExclusionComparison(null)});
+    $('matchPredictionMode').addEventListener('change',()=>{if(!els.matchPredict.disabled)renderMatchup()});
+    els.matchLocation.addEventListener('change',()=>{if(!els.matchPredict.disabled)renderMatchup()});
+    els.matchPredict.addEventListener('click',renderMatchup);
+    bindPublish(els.matchPublishMenu,els.matchPublishButton,[[els.matchPublishPdf,publishMatchupPdf],[els.matchPublishPng,publishMatchupPng]]);
+
+    // Conferences
+    bindMenu(els.confMenu,els.confMenuButton);
+    els.confAll.addEventListener('click',()=>{setAllChecked(els.confOptions,true);updateMultiText(els.confOptions,els.confMenuText);renderConferenceChart()});
+    els.confClear.addEventListener('click',()=>{setAllChecked(els.confOptions,false);updateMultiText(els.confOptions,els.confMenuText);renderConferenceChart()});
+    els.confPower4.addEventListener('click',()=>applyConferencePreset('p4'));
+    els.confGroup6.addEventListener('click',()=>applyConferencePreset('g6'));
+    els.confMetric.addEventListener('change',()=>renderConferenceChart());
+    els.confLabels.addEventListener('change',()=>renderConferenceChart());
+    bindPublish(els.confPublishMenu,els.confPublishButton,[[els.confPublishPdf,publishConferencePdf],[els.confPublishPng,publishConferencePng]]);
+
+    // Team
+    els.teamPicker.addEventListener('change',()=>{if(!els.teamPicker.value)return;APP.team=els.teamPicker.value;setView('team',{team:APP.team})});
+    const teamPrintBoxes=[els.teamPrintSummary,els.teamPrintTrend,els.teamPrintSchedule];
+    bindMenu(els.teamPublishMenu,els.teamPublishButton);
+    els.teamPrintAll.addEventListener('click',e=>{e.stopPropagation();teamPrintBoxes.forEach(x=>x.checked=true);els.teamPublishMessage.classList.remove('visible')});
+    els.teamPrintNone.addEventListener('click',e=>{e.stopPropagation();teamPrintBoxes.forEach(x=>x.checked=false)});
+    teamPrintBoxes.forEach(x=>x.addEventListener('change',()=>els.teamPublishMessage.classList.remove('visible')));
+    // The team menu stays open on a validation message, so the report builders
+    // close it themselves once there is something to export.
+    els.teamPublishPdf.addEventListener('click',e=>{e.stopPropagation();runPublish(els.teamPublishButton,()=>publishTeam('pdf'))});
+    els.teamPublishPng.addEventListener('click',e=>{e.stopPropagation();runPublish(els.teamPublishButton,()=>publishTeam('png'))});
+
+    window.addEventListener('popstate',async()=>{
+      const p=new URLSearchParams(location.search);
+      const year=p.get('year')||DEFAULT_YEAR;
+      APP.team=p.get('team');
+      const view=p.get('view')||(APP.team?'team':'rankings');
+      // Load the other season's data before rendering, so a view never shows
+      // one season's numbers under another season's title.
+      if(year!==APP.year){
+        APP.year=year;APP.rankingsWeek='current';APP.matchExclusions.clear();
+        buildSeasonLinks();
+        await loadCurrentYear();
+      }
+      setView(view,{push:false,team:APP.team});
+    });
 
     async function init(){
-      await Promise.all([fetchChampions(),fetchColors()]);
-      const p=new URLSearchParams(location.search);APP.year=p.get('year')||DEFAULT_YEAR;APP.team=p.get('team');APP.view=p.get('view')||(APP.team?'team':'rankings');
-      buildSeasonLinks();await loadCurrentYear();setView(APP.view,{push:false,team:APP.team});syncUrl(true);startRankingsUpdateWatcher();
+      const p=new URLSearchParams(location.search);
+      APP.year=p.get('year')||DEFAULT_YEAR;
+      APP.team=p.get('team');
+      APP.view=p.get('view')||(APP.team?'team':'rankings');
+      buildSeasonLinks();updateBrandHomeLink();
+      await Promise.all([fetchChampions(),fetchColors(),loadCurrentYear()]);
+      setView(APP.view,{push:false,team:APP.team});
+      syncUrl(true);
+      startUpdateWatcher();
     }
     init();
   </script>
