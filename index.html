@@ -395,7 +395,12 @@
     @media(max-width:720px){
       .view-toolbar .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
       .view-toolbar .controls .control:first-child{grid-column:1/-1}
-      #rankingsCapture{padding:0}
+      /* On phones the table scrolls inside its own box, so the browser can pin
+         the header row and the Rk/Team columns natively, with no scripted
+         header that lags behind during momentum scrolling. */
+      #rankingsCapture{padding:0;overflow:auto;max-height:80vh;max-height:calc(100dvh - 16px)}
+      #rankingsTable thead th{position:sticky;top:0;z-index:3}
+      #rankingsTable thead th:nth-child(-n+2){z-index:4}
       #rankingsTable{font-size:12px}
       #rankingsTable th,#rankingsTable td{padding:5px 6px}
       #rankingsTable th:nth-child(1),#rankingsTable td:nth-child(1){position:sticky;left:-4px;z-index:2;width:38px;min-width:38px;max-width:38px;padding-left:10px}
@@ -1256,7 +1261,9 @@
     }
     function syncRankStickyHeader(){
       const shell=ensureRankStickyHeader(),table=els.rankingsTable,head=table.tHead;
-      if(APP.view!=='rankings'||!head?.rows.length){shell.style.display='none';return}
+      // Phones pin the real header with CSS (see the phone table styles), so the
+      // scripted clone is only used on wider screens.
+      if(APP.view!=='rankings'||!head?.rows.length||isPhoneLayout()){shell.style.display='none';return}
       const tableRect=table.getBoundingClientRect(),headHeight=head.getBoundingClientRect().height;
       if(!(tableRect.top<0&&tableRect.bottom>headHeight)){shell.style.display='none';return}
       const wrap=$('rankingsCapture'),cloneTable=shell.firstElementChild;
