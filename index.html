@@ -1102,7 +1102,8 @@
         if(!rankingRows.length)throw new Error(week==='current'?'Current rankings are unavailable.':`Week ${week} rankings are not available for ${year}.`);
 
         const cols=RANK_COLUMNS.filter(c=>rankingData.header.includes(c));
-        const previous=cols.includes('Rk')?previousRankMap(year,week,rankingRows):null;
+        // Week-to-week movement arrows only appear for the current (active) season.
+        const previous=cols.includes('Rk')&&isCurrentSeason(year)?previousRankMap(year,week,rankingRows):null;
         const liveSet=new Set((live.liveTeams||[]).map(teamKey));
         const selected=new Set(selectedCheckboxValues(els.rankConfOptions));
         const allConfs=els.rankConfOptions.querySelectorAll('input').length;
