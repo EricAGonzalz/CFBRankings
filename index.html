@@ -118,6 +118,7 @@
     .team-link,.opponent-link{color:var(--link);text-decoration:none;font-weight:650;cursor:pointer}
     .team-link:hover,.opponent-link:hover{text-decoration:underline}
     .live-dot{display:inline-block;width:8px;height:8px;margin-left:7px;border-radius:50%;background:var(--live);animation:pulse 1.5s ease-in-out infinite}
+    @keyframes rankHeadSlide{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--rank-max-x,0px)))}}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
     .publish-menu{position:relative;display:inline-block}
@@ -403,6 +404,14 @@
       .rank-phone-head table{width:auto;table-layout:fixed;font-size:12px}
       .rank-phone-head th{padding:5px 6px;overflow:hidden}
       .rank-phone-head .rank-phone-head-fixed{position:absolute;left:0;top:0;z-index:2;background:var(--head)}
+      /* Where supported, the browser itself moves the header row with the
+         table's sideways scroll (a scroll-driven animation), so the two can't
+         drift apart. --rank-max-x is the table's furthest scroll distance. */
+      @supports (animation-timeline: scroll()) and (timeline-scope: --rank-x){
+        #view-rankings{timeline-scope:--rank-x}
+        #rankingsCapture{scroll-timeline:--rank-x x}
+        .rank-phone-head .rank-phone-head-slide{animation:rankHeadSlide linear both;animation-timeline:--rank-x}
+      }
       #rankingsTable{font-size:12px}
       #rankingsTable th,#rankingsTable td{padding:5px 6px}
       #rankingsTable td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -1311,13 +1320,17 @@
       const fr=fixedHead.createTHead().insertRow();fr.style.height=`${headHeight}px`;
       [0,1].forEach(i=>fr.appendChild(size(headRow.cells[i].cloneNode(true),i)));
       fixedHead.style.width=`${widths[0]+widths[1]}px`;
+      headCopy.className='rank-phone-head-slide';
+      headCopy.style.setProperty('--rank-max-x',`${Math.max(0,wrap.scrollWidth-wrap.clientWidth)}px`);
       head.replaceChildren(headCopy,fixedHead);
       wrap.style.marginTop=`-${headHeight}px`;
       alignRankPhoneHead();
     }
     // Sideways swipes: slide the header copy to match the table, keeping its
     // Rk and Team cells in place like the pinned columns below them.
+    const RANK_HEAD_CSS_SYNC=window.CSS?.supports?.('animation-timeline: scroll()')&&CSS.supports('timeline-scope: --rank-x');
     function alignRankPhoneHead(){
+      if(RANK_HEAD_CSS_SYNC)return; // the browser moves it (see the phone table styles)
       const table=$('rankPhoneHead')?.firstElementChild;if(!table)return;
       const x=$('rankingsCapture').scrollLeft;
       table.style.transform=`translateX(${-x}px)`;
