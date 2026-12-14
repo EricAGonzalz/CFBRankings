@@ -399,13 +399,15 @@
       #rankingsTable{font-size:12px}
       #rankingsTable th,#rankingsTable td{padding:5px 6px}
       #rankingsTable th:nth-child(1),#rankingsTable td:nth-child(1){position:sticky;left:-4px;z-index:2;width:38px;min-width:38px;max-width:38px;padding-left:10px}
-      #rankingsTable th:nth-child(2),#rankingsTable td:nth-child(2){position:sticky;left:34px;z-index:2;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:4px 0 5px -3px rgba(0,0,0,.25)}
+      #rankingsTable th:nth-child(2),#rankingsTable td:nth-child(2){position:sticky;left:var(--rk-team-left,33px);z-index:2;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:4px 0 5px -3px rgba(0,0,0,.25)}
       #rankingsTable td:nth-child(-n+2){background:var(--card)}
       #rankingsTable tbody tr:nth-child(even) td:nth-child(-n+2){background:var(--row-alt)}
       #rankingsTable tr.champion td:nth-child(-n+2){background:var(--champ)}
       #rankingsTable th:nth-child(-n+2){background:var(--head)}
       /* The Rk column sits 4px past the left edge (hidden by the scroll box) so
-         scrolled cells can't show through the border gap beside it. */
+         scrolled cells can't show through the border gap beside it. The Team
+         column's pin point (--rk-team-left) is measured from the real Rk width
+         by pinRankColumns(), overlapping it by 1px so no gap opens between them. */
     }
 
     @media(max-width:720px){
@@ -1241,7 +1243,14 @@
       document.body.appendChild(shell);
       return rankStickyHeader=shell;
     }
-    function markRankStickyDirty(){rankStickyDirty=true;scheduleRankSticky()}
+    function markRankStickyDirty(){rankStickyDirty=true;pinRankColumns();scheduleRankSticky()}
+    // Browsers can draw the Rk column a pixel or two wider than its CSS width,
+    // so the Team column is pinned using the measured width instead.
+    function pinRankColumns(){
+      const first=els.rankingsTable.tHead?.rows[0]?.cells[0];
+      if(!first)return;
+      els.rankingsTable.style.setProperty('--rk-team-left',`${first.getBoundingClientRect().width-5}px`);
+    }
     function scheduleRankSticky(){
       if(!rankStickyFrame)rankStickyFrame=requestAnimationFrame(()=>{rankStickyFrame=0;syncRankStickyHeader()});
     }
@@ -1276,7 +1285,7 @@
       const pinned=isPhoneLayout()?2:0;
       [...(cloneTable.tHead.rows[0]?.cells||[])].forEach((c,i)=>{
         const pin=i<pinned;
-        c.style.transform=pin?`translateX(${Math.max(0,wrap.scrollLeft-4)}px)`:'';
+        c.style.transform=pin?`translateX(${Math.max(0,wrap.scrollLeft-(i===0?4:5))}px)`:'';
         c.style.position=pin?'relative':'';c.style.zIndex=pin?'2':'';
       });
     }
