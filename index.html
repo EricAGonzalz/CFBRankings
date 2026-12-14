@@ -391,6 +391,23 @@
     .conf-mobile-list li span:first-child{color:var(--muted);min-width:22px}
     .conf-mobile-list li a{flex:1}
 
+    /* Phone rankings table: Rk and Team stay pinned while the stats scroll. */
+    @media(max-width:720px){
+      .view-toolbar .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+      .view-toolbar .controls .control:first-child{grid-column:1/-1}
+      #rankingsCapture{padding:0}
+      #rankingsTable{font-size:12px}
+      #rankingsTable th,#rankingsTable td{padding:5px 6px}
+      #rankingsTable th:nth-child(1),#rankingsTable td:nth-child(1){position:sticky;left:-4px;z-index:2;width:38px;min-width:38px;max-width:38px;padding-left:10px}
+      #rankingsTable th:nth-child(2),#rankingsTable td:nth-child(2){position:sticky;left:34px;z-index:2;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:4px 0 5px -3px rgba(0,0,0,.25)}
+      #rankingsTable td:nth-child(-n+2){background:var(--card)}
+      #rankingsTable tbody tr:nth-child(even) td:nth-child(-n+2){background:var(--row-alt)}
+      #rankingsTable tr.champion td:nth-child(-n+2){background:var(--champ)}
+      #rankingsTable th:nth-child(-n+2){background:var(--head)}
+      /* The Rk column sits 4px past the left edge (hidden by the scroll box) so
+         scrolled cells can't show through the border gap beside it. */
+    }
+
     @media(max-width:720px){
       body{margin:10px}.brandrow{align-items:center}.page-menu-list{right:0;min-width:min(300px,90vw)}
       .season-links{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.season-links span{flex:0 0 auto}.season-links button{flex:0 0 auto}
@@ -1253,6 +1270,15 @@
       shell.style.left=`${wrap.getBoundingClientRect().left+rankStickyInset.left}px`;
       shell.style.width=`${Math.max(0,wrap.clientWidth-rankStickyInset.padL-rankStickyInset.padR)}px`;
       cloneTable.style.transform=`translateX(${-wrap.scrollLeft}px)`;
+      // On phones the first two columns (Rk, Team) are pinned in the table, so
+      // the header clone keeps them in place too (the table pins them 4px past
+      // the left edge, hence the -4).
+      const pinned=isPhoneLayout()?2:0;
+      [...(cloneTable.tHead.rows[0]?.cells||[])].forEach((c,i)=>{
+        const pin=i<pinned;
+        c.style.transform=pin?`translateX(${Math.max(0,wrap.scrollLeft-4)}px)`:'';
+        c.style.position=pin?'relative':'';c.style.zIndex=pin?'2':'';
+      });
     }
     window.addEventListener('scroll',scheduleRankSticky,{passive:true});
     window.addEventListener('resize',markRankStickyDirty);
@@ -1502,6 +1528,7 @@
     const PHONE_CHART_QUERY=window.matchMedia('(max-width:720px)');
     function isPhoneLayout(){return PHONE_CHART_QUERY.matches}
     PHONE_CHART_QUERY.addEventListener('change',()=>{
+      markRankStickyDirty();
       if(APP.view==='conferences')renderConferenceChart({refresh:true});
       else if(APP.view==='team')renderTeam({refresh:true});
     });
