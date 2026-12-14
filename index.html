@@ -994,7 +994,7 @@
     }
 
     // ---------- Rankings ----------
-    const RANK_COLUMNS=["Rk","Team","Conference","W","L","NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","PF","PA","ODrives","DDrives","SOS"];
+    const RANK_COLUMNS=["Rk","Team","Conference","W","L","AdjRtg","NetRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","PF","PA","ODrives","DDrives","SOS"];
     const RANK_THREE_DECIMAL=new Set(["NetRtg","AdjRtg","Win %","PyW %","Luck","Luck Z","ORtg","Ortg","DRtg","SOS"]);
     const RANK_LEFT=new Set(["Team","Conference"]);
 
@@ -1050,6 +1050,22 @@
       td.appendChild(sub);
     }
 
+    // The Rk column shows the rank by Adjusted Rating. Files carry it as AdjRk;
+    // a file without AdjRk is ranked from AdjRtg (ties share a rank), and a file
+    // with neither falls back to its own Rk column. The CSV files are unchanged.
+    function adjustedRankMap(rows){
+      const map=new Map();
+      if(rows.some(r=>Number.isFinite(n(r.AdjRk)))){rows.forEach(r=>map.set(teamKey(r.Team),n(r.AdjRk)));return map}
+      const rated=rows.map(r=>({key:teamKey(r.Team),value:n(r.AdjRtg)})).filter(x=>x.key&&Number.isFinite(x.value)).sort((a,b)=>b.value-a.value);
+      if(rated.length){
+        let previousValue=null,previousRank=0;
+        rated.forEach((x,i)=>{const rank=previousValue!==null&&Math.abs(x.value-previousValue)<1e-12?previousRank:i+1;map.set(x.key,rank);previousValue=x.value;previousRank=rank});
+        return map;
+      }
+      rows.forEach(r=>map.set(teamKey(r.Team),n(r.Rk)));
+      return map;
+    }
+
     // Rank change compares against the most recent archived week with fewer
     // games played. That is "last week" both for the live table (whose newest
     // archive may already match it) and for any archived week.
@@ -1058,15 +1074,15 @@
       const current=gamesPlayed(rows);
       for(let w=(week==='current'?15:Number(week))-1;w>=1;w--){
         const data=APP.rankingWeekCache.get(`${year}:${w}`);
-        if(data&&gamesPlayed(data.objects)<current)return {week:w,ranks:new Map(data.objects.map(r=>[teamKey(r.Team),n(r.Rk)]))};
+        if(data&&gamesPlayed(data.objects)<current)return {week:w,ranks:adjustedRankMap(data.objects)};
       }
       return null;
     }
     // Adds ▲/▼ with the number of places moved. Nothing is shown when the rank
     // is unchanged or there is no earlier week to compare with.
-    function appendRankMove(td,previous,row){
+    function appendRankMove(td,previous,row,now){
       if(!previous)return;
-      const before=previous.ranks.get(teamKey(row.Team)),now=n(row.Rk);
+      const before=previous.ranks.get(teamKey(row.Team));
       if(!Number.isFinite(before)||!Number.isFinite(now)||before===now)return;
       const change=before-now,span=document.createElement('span');
       span.className=`rank-move ${change>0?'up':'down'}`;
@@ -1104,18 +1120,19 @@
           const name=teamKey(team);
           return searchTerms.some(term=>knownNames.has(term)?name===term:name.includes(term));
         };
+        const adjRanks=adjustedRankMap(rankingRows),rankOf=r=>adjRanks.get(teamKey(r.Team))??null;
         const top=Number(els.rankTopN.value||0);
         const rows=rankingRows.filter(r=>{
           if(!matchesSearch(r.Team))return false;
           if(allConfs>0&&selected.size<allConfs&&!selected.has(r.Conference))return false;
-          if(top>0&&(n(r.Rk)??999)>top)return false;
+          if(top>0&&(rankOf(r)??999)>top)return false;
           return true;
         });
         // Archived weekly files aren't guaranteed to be stored in rank order.
-        rows.sort((a,b)=>((n(a.Rk)??Infinity)-(n(b.Rk)??Infinity))||String(a.Team||'').localeCompare(String(b.Team||'')));
+        rows.sort((a,b)=>((rankOf(a)??Infinity)-(rankOf(b)??Infinity))||String(a.Team||'').localeCompare(String(b.Team||'')));
 
         const thead=els.rankingsTable.tHead,tbody=els.rankingsTable.tBodies[0];
-        thead.innerHTML='<tr>'+cols.map(c=>`<th class="sortable${RANK_LEFT.has(c)?' left':''}" data-col="${escapeHtml(c)}">${escapeHtml(c)}</th>`).join('')+'</tr>';
+        thead.innerHTML='<tr>'+cols.map(c=>`<th class="sortable${RANK_LEFT.has(c)?' left':''}" data-col="${escapeHtml(c)}"${c==='Rk'?' title="Rank by Adjusted Rating (AdjRtg)"':''}>${escapeHtml(c)}</th>`).join('')+'</tr>';
         const statRankMaps=buildStatRankMaps(rankingRows);
         const champ=week==='current'?APP.champions[year]:null,champKey=champ?teamKey(champ):null;
         const frag=document.createDocumentFragment();
@@ -1132,12 +1149,16 @@
               a.addEventListener('click',e=>openTeamLink(e,r.Team));
               td.appendChild(a);
               if(liveSet.has(teamKey(r.Team))){const dot=document.createElement('span');dot.className='live-dot';td.appendChild(dot)}
-              appendRankMove(td,previous,r);
+              appendRankMove(td,previous,r,rankOf(r));
+            }else if(c==='Rk'){
+              const rank=rankOf(r);
+              td.dataset.sortValue=rank??'';
+              td.textContent=rank??'';
             }else{
               const raw=r[c]??'';
               td.dataset.sortValue=raw;
               td.appendChild(document.createTextNode(RANK_THREE_DECIMAL.has(c)?fmt(raw):raw));
-              if(c!=='NetRtg')appendStatRank(td,r,c,statRankMaps);
+              if(c!=='AdjRtg')appendStatRank(td,r,c,statRankMaps);
             }
             tr.appendChild(td);
           }
