@@ -1582,7 +1582,9 @@
         const isMainConferenceChart=chart.canvas?.id==='conferenceChart';
         // Only the Conference Comparison page has a Labels control; the matchup
         // and schedule comparison charts always label every team.
-        const mode=isMainConferenceChart?(els.confLabels?.value||'all'):'all';
+        const phoneFocus=isMainConferenceChart&&isPhoneLayout()?APP.confPhoneFocus:undefined;
+        if(phoneFocus===null)return;
+        const mode=isMainConferenceChart&&phoneFocus===undefined?(els.confLabels?.value||'all'):'all';
         if(mode==='none')return;
 
         const limit=mode==='top3'?3:mode==='top5'?5:Infinity;
@@ -1596,6 +1598,7 @@
           meta.data.forEach((el,pi)=>{
             const p=ds.data[pi];
             if(!p?.team || p.conferenceRank>limit)return;
+            if(phoneFocus&&ds.label!==phoneFocus)return;
             items.push({ds,di,el,pi,p,isFocus:Array.isArray(ds._focusIndexes)&&ds._focusIndexes.includes(pi)});
           });
         });
@@ -1845,17 +1848,15 @@
       let teams=APP.rows.map(scheduleComparisonTeamData).filter(t=>t.team&&Number.isFinite(t[metric]));
       if(allConfs>0&&selected.size<allConfs)teams=teams.filter(t=>selected.has(t.conference));
 
+      // Phones draw the same chart (rating vs. rank within conference) but
+      // highlight one conference at a time instead of labeling every team.
       const phone=isPhoneLayout();
-      // The Labels menu only applies to the desktop chart.
       els.confLabels.closest('.control')?.classList.toggle('hidden',phone);
       const note=els.conferenceChart.closest('.chart-card')?.querySelector('.note');
       if(note){
         note.dataset.desktopText??=note.textContent;
-        note.textContent=phone?'Each row is a conference and each dot is a team, sorted by the selected metric. Tap a dot to see that conference\'s teams in order.':note.dataset.desktopText;
+        note.textContent=phone?'X-axis position is rank within each conference using the selected metric. Tap a conference above the chart, or tap a dot, to highlight that conference and label its teams.':note.dataset.desktopText;
       }
-      if(phone){renderConferenceDotPlot(teams,metric);return}
-      els.conferenceChart.parentElement.style.height='';
-      $('confMobileList')?.remove();
 
       const groups=new Map();
       teams.forEach(t=>{if(!groups.has(t.conference))groups.set(t.conference,[]);groups.get(t.conference).push(t)});
@@ -1912,57 +1913,60 @@
       els.confTeamsShown.textContent=teams.length;
       els.confConfsShown.textContent=groups.size;
       els.confMetricSummary.textContent=METRIC_LABELS[metric];
+      applyConferencePhoneLayout(groups,metric);
+    }
+    // Phone styling for Conference Comparison. Every conference line stays on
+    // the chart; the focused one keeps its color and labels, the rest fade.
+    APP.confPhoneFocus=null;
+    function applyConferencePhoneLayout(groups,metric){
+      let chips=$('confPhoneChips');
+      if(!chips){
+        chips=document.createElement('div');chips.id='confPhoneChips';chips.className='trend-chips hidden';
+        els.conferenceChart.parentElement.before(chips);
+      }
+      const chart=APP.conferenceChart;
+      if(!chart||!isPhoneLayout()){chips.classList.add('hidden');chips.replaceChildren();$('confMobileList')?.remove();return}
+      if(APP.confPhoneFocus&&!groups.has(APP.confPhoneFocus))APP.confPhoneFocus=null;
+      const focus=APP.confPhoneFocus;
+      chips.replaceChildren(...chart.data.datasets.map(ds=>{
+        const b=document.createElement('button');b.type='button';
+        b.className=`trend-chip${ds.label===focus?' active':''}`;
+        const sw=document.createElement('span');sw.style.cssText=`display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:${ds.borderColor}`;
+        b.append(sw,document.createTextNode(shortConferenceName(ds.label)));
+        b.onclick=()=>{APP.confPhoneFocus=APP.confPhoneFocus===ds.label?null:ds.label;renderConferenceChart({refresh:true})};
+        return b;
+      }));
+      chips.classList.remove('hidden');
+      chart.data.datasets.forEach(ds=>{
+        const faded=focus&&ds.label!==focus;
+        if(faded){
+          ds.borderColor=withAlpha(ds.backgroundColor,.15);
+          ds.pointBackgroundColor=ds.data.map(()=> 'rgba(150,150,150,.35)');
+          ds.pointBorderColor='rgba(0,0,0,0)';ds.pointRadius=2.5;ds.borderWidth=1;
+        }else{
+          ds.pointRadius=focus?5:3.5;ds.borderWidth=focus?2.5:1.5;ds.order=focus?0:1;
+        }
+      });
+      const o=chart.options;
+      o.plugins.legend.display=false;
+      o.plugins.title.font={size:14,weight:'700'};
+      o.scales.x.ticks={...o.scales.x.ticks,font:{size:10}};
+      o.scales.y.ticks={...(o.scales.y.ticks||{}),font:{size:10}};
+      o.scales.x.title={...o.scales.x.title,font:{size:11}};
+      o.scales.y.title={...o.scales.y.title,font:{size:11}};
+      // A tap focuses the tapped dot's conference (the list below links to teams).
+      o.onClick=(e,active,ch)=>{
+        if(!active.length)return;
+        const p=ch.data.datasets[active[0].datasetIndex].data[active[0].index];
+        if(p?.conference&&p.conference!==APP.confPhoneFocus){APP.confPhoneFocus=p.conference;renderConferenceChart({refresh:true})}
+      };
+      chart.update('none');
+      if(focus)showConferenceTeamList(focus,groups.get(focus),metric);
+      else $('confMobileList')?.remove();
     }
 
     function shortConferenceName(name){
       return {"American Athletic":"American","Conference USA":"C-USA","FBS Independents":"Independents","Mid-American":"MAC","Mountain West":"Mountain West"}[name]||name;
-    }
-    // Phone version of Conference Comparison: one row per conference (sorted
-    // by the conference median), one dot per team, no on-chart labels.
-    function renderConferenceDotPlot(teams,metric){
-      const lowerBetter=metric==='DRtg';
-      const groups=new Map();
-      teams.forEach(t=>{if(!groups.has(t.conference))groups.set(t.conference,[]);groups.get(t.conference).push(t)});
-      const median=arr=>{const v=arr.map(t=>t[metric]).sort((a,b)=>a-b),m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2};
-      const confs=[...groups.keys()].sort((a,b)=>lowerBetter?median(groups.get(a))-median(groups.get(b)):median(groups.get(b))-median(groups.get(a)));
-      confs.forEach(c=>{const arr=groups.get(c);arr.sort((a,b)=>lowerBetter?a[metric]-b[metric]:b[metric]-a[metric]);arr.forEach((t,i)=>t.conferenceRank=i+1)});
-      const data=confs.flatMap((c,row)=>groups.get(c).map(t=>({...t,x:t[metric],y:row})));
-      els.conferenceChart.parentElement.style.height=`${Math.max(260,confs.length*34+80)}px`;
-      APP.conferenceChart?.destroy();
-      APP.conferenceChart=new Chart(els.conferenceChart,{
-        type:'scatter',
-        data:{datasets:[{data,
-          pointBackgroundColor:data.map(p=>teamPrimaryColor(p.team)),
-          pointBorderColor:data.map(p=>teamDotOutline(p.team,teamPrimaryColor(p.team))),
-          pointBorderWidth:1,pointRadius:5,pointHoverRadius:7,pointHitRadius:6}]},
-        options:{
-          responsive:true,maintainAspectRatio:false,animation:false,
-          interaction:{mode:'nearest',intersect:false,axis:'xy'},
-          onClick(e,active,chart){
-            if(!active.length)return;
-            const p=chart.data.datasets[0].data[active[0].index];
-            showConferenceTeamList(p.conference,groups.get(p.conference),metric,p.team);
-          },
-          plugins:{
-            legend:{display:false},
-            title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Conference`,font:{size:14,weight:'700'}},
-            tooltip:{callbacks:{title:items=>items[0]?.raw?.team||'',label:c=>`${c.raw.conference} #${c.raw.conferenceRank} • ${Number(c.raw[metric]).toFixed(1)}`}}
-          },
-          scales:{
-            y:{type:'linear',min:-.6,max:confs.length-.4,reverse:true,grid:{display:false},
-              afterBuildTicks(scale){scale.ticks=confs.map((_,i)=>({value:i}))},
-              ticks:{autoSkip:false,font:{size:11},callback:v=>shortConferenceName(confs[v]??'')}},
-            x:{reverse:lowerBetter,ticks:{font:{size:10},maxTicksLimit:6},title:{display:true,text:METRIC_LABELS[metric],font:{size:11}}}
-          }
-        }
-      });
-      els.confTeamsShown.textContent=teams.length;
-      els.confConfsShown.textContent=groups.size;
-      els.confMetricSummary.textContent=METRIC_LABELS[metric];
-      // Keep an open list in step with the chart after a filter or metric change.
-      const open=$('confMobileList')?.dataset.conference;
-      if(open&&groups.has(open))showConferenceTeamList(open,groups.get(open),metric);
-      else $('confMobileList')?.remove();
     }
     function showConferenceTeamList(conference,teams,metric,focusTeam=null){
       let list=$('confMobileList');
@@ -2228,10 +2232,9 @@
       APP.teamTrendChart=new Chart(els.teamTrendChart,{type:'line',data:{labels:graphWeekSlots.map(w=>`Week ${w}`),datasets:available.map(([k,label,color],i)=>({_metricKey:k,label,data:graphPlottedRows.map(r=>r?trendMetricValue(r,k):null),borderColor:color,backgroundColor:color,yAxisID:`y${i}`,borderWidth:2,pointRadius:graphPlottedRows.map(r=>r?(r._current?4:3):0),pointStyle:graphPlottedRows.map(r=>r?(r._current?'rectRot':'circle'):'circle'),tension:.15,spanGaps:true,hidden:APP.teamTrendHidden.has(k)}))},options:{responsive:true,maintainAspectRatio:false,...(refresh?{animation:false}:{}),interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:10},onClick(e,legendItem,legend){const chart=legend.chart,idx=legendItem.datasetIndex;if(!Number.isInteger(idx))return;const dataset=chart.data.datasets[idx],key=String(dataset?._metricKey||'');if(!key)return;if(chart.isDatasetVisible(idx)){chart.hide(idx);APP.teamTrendHidden.add(key)}else{chart.show(idx);APP.teamTrendHidden.delete(key)}saveTeamTrendVisibility()}},tooltip:{callbacks:{afterTitle(items){const idx=items?.[0]?.dataIndex;return graphPlottedRows[idx]?._current?'Current ratings (not yet archived)':''}}}},scales}});
       applyTrendPhoneLayout();
     }
-    // Phones show one trend metric at a time with its own visible axis; buttons
-    // above the chart switch metrics. Desktop keeps the full multi-line chart.
-    APP.teamTrendPhoneMetric='AdjRtg';
-    // Short button labels so all eight fit in two rows on a phone.
+    // Phones show the same lines as desktop. The buttons above the chart act as
+    // a compact legend (tap to show/hide a line, saved like the desktop legend).
+    // With exactly one line shown, its axis numbers appear.
     const TREND_CHIP_LABELS={AdjRtg:'AdjRtg',NetRtg:'NetRtg',Ortg:'ORtg',DRtg:'DRtg',AdjRk:'Rank',SOS:'SOS','Win %':'Win %','PyW %':'PyW %'};
     function applyTrendPhoneLayout(){
       let chips=$('teamTrendChips');
@@ -2241,19 +2244,23 @@
       }
       const chart=APP.teamTrendChart;
       if(!chart||!isPhoneLayout()){chips.classList.add('hidden');chips.replaceChildren();return}
-      const datasets=chart.data.datasets,keys=datasets.map(d=>d._metricKey);
-      if(!keys.includes(APP.teamTrendPhoneMetric))APP.teamTrendPhoneMetric=keys.includes('AdjRtg')?'AdjRtg':keys[0];
+      const datasets=chart.data.datasets;
+      datasets.forEach(ds=>{ds.hidden=APP.teamTrendHidden.has(String(ds._metricKey))});
       chips.replaceChildren(...datasets.map(ds=>{
-        const b=document.createElement('button');b.type='button';b.textContent=TREND_CHIP_LABELS[ds._metricKey]||ds.label;b.title=ds.label;
-        b.className=`trend-chip${ds._metricKey===APP.teamTrendPhoneMetric?' active':''}`;
-        b.onclick=()=>{APP.teamTrendPhoneMetric=ds._metricKey;applyTrendPhoneLayout()};
+        const key=String(ds._metricKey),b=document.createElement('button');b.type='button';b.title=ds.label;
+        b.className=`trend-chip${ds.hidden?'':' active'}`;
+        if(!ds.hidden)b.style.cssText=`background:${ds.borderColor};border-color:${ds.borderColor};color:#fff`;
+        b.textContent=TREND_CHIP_LABELS[key]||ds.label;
+        b.onclick=()=>{if(APP.teamTrendHidden.has(key))APP.teamTrendHidden.delete(key);else APP.teamTrendHidden.add(key);saveTeamTrendVisibility();applyTrendPhoneLayout()};
         return b;
       }));
       chips.classList.remove('hidden');
+      const shown=datasets.filter(ds=>!ds.hidden);
       datasets.forEach(ds=>{
-        const show=ds._metricKey===APP.teamTrendPhoneMetric,scale=chart.options.scales[ds.yAxisID];
-        ds.hidden=!show;
-        if(scale){scale.display=show;scale.grid={...(scale.grid||{}),drawOnChartArea:show};scale.ticks={...(scale.ticks||{}),font:{size:10},maxTicksLimit:5}}
+        const scale=chart.options.scales[ds.yAxisID];if(!scale)return;
+        const only=shown.length===1&&shown[0]===ds;
+        scale.display=only;
+        scale.ticks={...(scale.ticks||{}),font:{size:10},maxTicksLimit:5};
       });
       chart.options.plugins.legend.display=false;
       chart.options.scales.x.ticks={...(chart.options.scales.x.ticks||{}),font:{size:10},maxRotation:0,autoSkip:true};
