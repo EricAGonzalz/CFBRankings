@@ -395,24 +395,31 @@
     @media(max-width:720px){
       .view-toolbar .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
       .view-toolbar .controls .control:first-child{grid-column:1/-1}
-      /* On phones the table scrolls inside its own box, so the browser can pin
-         the header row and the Rk/Team columns natively, with no scripted
-         header that lags behind during momentum scrolling. */
-      #rankingsCapture{padding:0;overflow:auto;max-height:80vh;max-height:calc(100dvh - 16px)}
-      #rankingsTable thead th{position:sticky;top:0;z-index:3}
-      #rankingsTable thead th:nth-child(-n+2){z-index:4}
+      /* The page scrolls up and down as usual; only sideways swipes move the
+         table. The header row is a copy pinned to the top of the screen with
+         CSS (position:sticky), so it never lags during vertical scrolling. */
+      #rankingsCapture{padding:0;overflow-x:auto;overflow-y:hidden;position:relative;z-index:1}
+      .rank-phone-head{position:sticky;top:0;z-index:20;overflow:hidden;background:var(--head);border:1px solid #cfcfcf;border-bottom:0}
+      .rank-phone-head table{width:auto;table-layout:fixed;font-size:12px}
+      .rank-phone-head th{padding:5px 6px;overflow:hidden}
+      .rank-phone-head .rank-phone-head-fixed{position:absolute;left:0;top:0;z-index:2;background:var(--head)}
       #rankingsTable{font-size:12px}
       #rankingsTable th,#rankingsTable td{padding:5px 6px}
-      #rankingsTable th:nth-child(1),#rankingsTable td:nth-child(1){position:sticky;left:-4px;z-index:2;width:38px;min-width:38px;max-width:38px;padding-left:10px}
-      #rankingsTable th:nth-child(2),#rankingsTable td:nth-child(2){position:sticky;left:var(--rk-team-left,33px);z-index:2;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:4px 0 5px -3px rgba(0,0,0,.25)}
-      #rankingsTable td:nth-child(-n+2){background:var(--card)}
-      #rankingsTable tbody tr:nth-child(even) td:nth-child(-n+2){background:var(--row-alt)}
-      #rankingsTable tr.champion td:nth-child(-n+2){background:var(--champ)}
-      #rankingsTable th:nth-child(-n+2){background:var(--head)}
-      /* The Rk column sits 4px past the left edge (hidden by the scroll box) so
-         scrolled cells can't show through the border gap beside it. The Team
-         column's pin point (--rk-team-left) is measured from the real Rk width
-         by pinRankColumns(), overlapping it by 1px so no gap opens between them. */
+      #rankingsTable td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}
+      #rankingsTable tr{height:30px}
+      /* Keep the movement arrow on the same line as the team name so every row
+         stays one line tall in both the table and the pinned copy. */
+      #rankingsTable td:nth-child(2) .rank-move,.rank-pinned .rank-move{float:none;margin-left:6px}
+      /* Rk and Team are pinned as ONE overlay block (built by syncPinnedRankColumns)
+         instead of 270+ individually pinned cells, which Safari stops drawing
+         partway down a long table. */
+      .rank-pinned{position:sticky;left:0;z-index:5;width:max-content;box-shadow:4px 0 5px -3px rgba(0,0,0,.25)}
+      .rank-pinned table{width:auto;table-layout:fixed;font-size:12px}
+      .rank-pinned th,.rank-pinned td{padding:5px 6px;overflow:hidden;text-overflow:ellipsis}
+      .rank-pinned tr{height:30px}
+      .rank-pinned td{background:var(--card)}
+      .rank-pinned tbody tr:nth-child(even) td{background:var(--row-alt)}
+      .rank-pinned tr.champion td{background:var(--champ)}
     }
 
     @media(max-width:720px){
@@ -1248,13 +1255,72 @@
       document.body.appendChild(shell);
       return rankStickyHeader=shell;
     }
-    function markRankStickyDirty(){rankStickyDirty=true;pinRankColumns();scheduleRankSticky()}
-    // Browsers can draw the Rk column a pixel or two wider than its CSS width,
-    // so the Team column is pinned using the measured width instead.
-    function pinRankColumns(){
-      const first=els.rankingsTable.tHead?.rows[0]?.cells[0];
-      if(!first)return;
-      els.rankingsTable.style.setProperty('--rk-team-left',`${first.getBoundingClientRect().width-5}px`);
+    function markRankStickyDirty(){rankStickyDirty=true;syncPinnedRankColumns();scheduleRankSticky()}
+    // Phones: a copy of the Rk and Team columns sits over the table as one
+    // block pinned with CSS (position:sticky; left:0). It lives in the same
+    // scroll box as the table, so it moves with the rows natively; only the
+    // block itself is pinned, which Safari handles reliably. Rebuilt whenever
+    // the table is drawn, sorted or resized.
+    function syncPinnedRankColumns(){
+      const wrap=$('rankingsCapture'),table=els.rankingsTable,headRow=table.tHead?.rows[0];
+      let pinned=$('rankPinned');
+      if(!isPhoneLayout()||APP.view!=='rankings'||!headRow||headRow.cells.length<2){pinned?.remove();$('rankPhoneHead')?.remove();wrap.style.marginTop='';return}
+      if(!pinned){
+        pinned=document.createElement('div');pinned.id='rankPinned';pinned.className='rank-pinned';pinned.setAttribute('aria-hidden','true');
+        pinned.addEventListener('click',e=>{
+          const a=e.target.closest('a.team-link');if(a){openTeamLink(e,a.textContent);return}
+          const th=e.target.closest('th[data-col]');if(th)sortRankingTable(th.dataset.col);
+        });
+        wrap.prepend(pinned);
+      }
+      const widths=[0,1].map(i=>headRow.cells[i].getBoundingClientRect().width);
+      const size=(c,i)=>{c.style.width=c.style.minWidth=c.style.maxWidth=`${widths[i]}px`;return c};
+      const copy=document.createElement('table');
+      const hr=copy.createTHead().insertRow();
+      hr.style.height=`${headRow.getBoundingClientRect().height}px`;
+      [0,1].forEach(i=>hr.appendChild(size(headRow.cells[i].cloneNode(true),i)));
+      const body=copy.createTBody();
+      for(const tr of table.tBodies[0].rows){
+        const r=body.insertRow();r.className=tr.className;r.style.height=`${tr.getBoundingClientRect().height}px`;
+        [0,1].forEach(i=>{if(tr.cells[i])r.appendChild(size(tr.cells[i].cloneNode(true),i))});
+      }
+      copy.style.width=`${widths[0]+widths[1]}px`;
+      pinned.replaceChildren(copy);
+      // Overlay the copy on the table instead of pushing the table down.
+      pinned.style.marginBottom=`-${copy.getBoundingClientRect().height}px`;
+
+      // Sticky header copy, placed just above the scroll box. The box is pulled
+      // up under it so the table's own header row sits hidden beneath it.
+      let head=$('rankPhoneHead');
+      if(!head){
+        head=document.createElement('div');head.id='rankPhoneHead';head.className='rank-phone-head';head.setAttribute('aria-hidden','true');
+        head.addEventListener('click',e=>{const th=e.target.closest('th[data-col]');if(th)sortRankingTable(th.dataset.col)});
+        wrap.before(head);
+      }
+      const headCopy=document.createElement('table'),row=headCopy.createTHead().insertRow();
+      let total=0;
+      [...headRow.cells].forEach(th=>{
+        const w=th.getBoundingClientRect().width,c=th.cloneNode(true);total+=w;
+        c.style.width=c.style.minWidth=c.style.maxWidth=`${w}px`;row.appendChild(c);
+      });
+      const headHeight=headRow.getBoundingClientRect().height;
+      row.style.height=`${headHeight}px`;headCopy.style.width=`${total}px`;
+      // Rk and Team header cells sit on a solid block over the sliding row, so
+      // no sliding text can show through the borders between them.
+      const fixedHead=document.createElement('table');fixedHead.className='rank-phone-head-fixed';
+      const fr=fixedHead.createTHead().insertRow();fr.style.height=`${headHeight}px`;
+      [0,1].forEach(i=>fr.appendChild(size(headRow.cells[i].cloneNode(true),i)));
+      fixedHead.style.width=`${widths[0]+widths[1]}px`;
+      head.replaceChildren(headCopy,fixedHead);
+      wrap.style.marginTop=`-${headHeight}px`;
+      alignRankPhoneHead();
+    }
+    // Sideways swipes: slide the header copy to match the table, keeping its
+    // Rk and Team cells in place like the pinned columns below them.
+    function alignRankPhoneHead(){
+      const table=$('rankPhoneHead')?.firstElementChild;if(!table)return;
+      const x=$('rankingsCapture').scrollLeft;
+      table.style.transform=`translateX(${-x}px)`;
     }
     function scheduleRankSticky(){
       if(!rankStickyFrame)rankStickyFrame=requestAnimationFrame(()=>{rankStickyFrame=0;syncRankStickyHeader()});
@@ -1286,19 +1352,11 @@
       shell.style.left=`${wrap.getBoundingClientRect().left+rankStickyInset.left}px`;
       shell.style.width=`${Math.max(0,wrap.clientWidth-rankStickyInset.padL-rankStickyInset.padR)}px`;
       cloneTable.style.transform=`translateX(${-wrap.scrollLeft}px)`;
-      // On phones the first two columns (Rk, Team) are pinned in the table, so
-      // the header clone keeps them in place too (the table pins them 4px past
-      // the left edge, hence the -4).
-      const pinned=isPhoneLayout()?2:0;
-      [...(cloneTable.tHead.rows[0]?.cells||[])].forEach((c,i)=>{
-        const pin=i<pinned;
-        c.style.transform=pin?`translateX(${Math.max(0,wrap.scrollLeft-(i===0?4:5))}px)`:'';
-        c.style.position=pin?'relative':'';c.style.zIndex=pin?'2':'';
-      });
     }
     window.addEventListener('scroll',scheduleRankSticky,{passive:true});
     window.addEventListener('resize',markRankStickyDirty);
     $('rankingsCapture').addEventListener('scroll',scheduleRankSticky,{passive:true});
+    $('rankingsCapture').addEventListener('scroll',alignRankPhoneHead,{passive:true});
 
     // ---------- Schedule status ----------
     function isCompletedScheduleGame(s){
