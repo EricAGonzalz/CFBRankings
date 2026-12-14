@@ -232,15 +232,6 @@
     .hidden{display:none!important}
     .schedule-summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;padding:10px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
     .schedule-summary span{color:var(--muted);font-size:12px}.schedule-summary strong{font-size:18px}
-    .record-odds{margin:-4px 0 14px}
-    .record-odds-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);margin-bottom:6px}
-    .record-odds-grid{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
-    .record-odds-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;font-size:11px;font-variant-numeric:tabular-nums}
-    .record-odds-track{height:44px;width:100%;display:flex;align-items:flex-end}
-    .record-odds-bar{width:100%;min-height:2px;background:#a8a8a8;border-radius:2px 2px 0 0}
-    .record-odds-item.peak .record-odds-bar{background:#111}
-    .record-odds-item.peak .record-odds-record{font-weight:800}
-    .record-odds-pct{color:var(--muted);font-size:10px}
     /* Week-over-week rank change, tucked against the right edge of the Team cell. */
     .rank-move{float:right;margin-left:12px;font-size:10px;font-weight:700}
     .rank-move.up{color:var(--good)}
@@ -538,7 +529,7 @@
           </div>
           <section id="teamSummarySection" class="card" style="margin-top:14px"><h2 class="section-title">Current Team Summary</h2><div class="summary-grid"><div class="metric"><div class="metric-label">Record</div><div class="metric-value" id="teamRecord">—</div></div><div class="metric"><div class="metric-label">Rank</div><div class="metric-value" id="teamRank">—</div></div><div class="metric"><div class="metric-label">Adj Rank</div><div class="metric-value" id="teamAdjRank">—</div></div><div class="metric"><div class="metric-label">AdjRtg</div><div class="metric-value" id="teamAdjRtg">—</div></div><div class="metric"><div class="metric-label">ORtg</div><div class="metric-value" id="teamORtg">—</div></div><div class="metric"><div class="metric-label">DRtg</div><div class="metric-value" id="teamDRtg">—</div></div><div class="metric"><div class="metric-label">SOS</div><div class="metric-value" id="teamSOS">—</div></div><div class="metric"><div class="metric-label">PyW % Wins</div><div class="metric-value" id="teamPyW">—</div></div></div></section>
           <section id="teamTrendSection" class="card" style="margin-top:14px"><h2 class="section-title">Weekly Trends</h2><div class="trend-wrap" id="teamTrendWrap"><canvas id="teamTrendChart"></canvas></div><div id="teamTrendEmpty" class="note hidden">Weekly history is not available yet.</div></section>
-          <section id="teamScheduleSection" class="card" style="margin-top:14px"><h2 class="section-title">Season Schedule & Projections</h2><div class="schedule-summary"><div><span>Current record vs FBS</span><br><strong id="teamCurrentRecord">—</strong></div><div><span>Projected remaining</span><br><strong id="teamRemaining">—</strong></div><div><span>Projected final record vs FBS</span><br><strong id="teamProjected">—</strong></div><div><span>Expected final wins vs FBS</span><br><strong id="teamExpectedWins">—</strong></div></div><div id="teamRecordOdds" class="record-odds hidden"></div><div class="table-wrap"><table><thead><tr><th>Week</th><th class="left">Opponent</th><th>Site</th><th>Status</th><th>Score / Projection</th><th>Win Prob.</th><th>Result</th><th>Opp. AdjRtg</th></tr></thead><tbody id="teamScheduleBody"></tbody></table></div><p class="note">Future FBS scores and win probabilities use the same current-rating matchup model as the Matchup Predictor. OT occurs when a tie in regulation is projected. OT is resolved probabilistically. The projected record gives each game to the favored side; expected wins add up the win probabilities, and the record odds show how likely each final FBS record is.</p></section>
+          <section id="teamScheduleSection" class="card" style="margin-top:14px"><h2 class="section-title">Season Schedule & Projections</h2><div class="schedule-summary"><div><span>Current record vs FBS</span><br><strong id="teamCurrentRecord">—</strong></div><div><span>Projected remaining</span><br><strong id="teamRemaining">—</strong></div><div><span>Projected final record vs FBS</span><br><strong id="teamProjected">—</strong></div><div><span>Expected final wins vs FBS</span><br><strong id="teamExpectedWins">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>Week</th><th class="left">Opponent</th><th>Site</th><th>Status</th><th>Score / Projection</th><th>Win Prob.</th><th>Result</th><th>Opp. AdjRtg</th></tr></thead><tbody id="teamScheduleBody"></tbody></table></div><p class="note">Future FBS scores and win probabilities use the same current-rating matchup model as the Matchup Predictor. OT occurs when a tie in regulation is projected. OT is resolved probabilistically. The projected record gives each game to the favored side; expected wins add up the win probabilities.</p></section>
         </div>
       </section>
     </main>
@@ -2587,36 +2578,11 @@
       return {wins,losses,ties,games:wins+losses+ties};
     }
 
-    // Exact chance of winning k of the remaining games, given each game's win
-    // probability (games treated as independent).
-    function winDistribution(probs){
-      let dist=[1];
-      for(const p of probs){
-        const next=new Array(dist.length+1).fill(0);
-        dist.forEach((q,k)=>{next[k]+=q*(1-p);next[k+1]+=q*p});
-        dist=next;
-      }
-      return dist;
-    }
-    function renderRecordOdds(record,winProbs){
-      const holder=$('teamRecordOdds');
+    // Expected final FBS wins: current wins plus the sum of the remaining
+    // games' win probabilities.
+    function renderExpectedWins(record,winProbs){
       const expected=winProbs.reduce((s,p)=>s+p,0);
       $('teamExpectedWins').textContent=(record.wins+expected).toFixed(1);
-      if(!winProbs.length){holder.classList.add('hidden');holder.replaceChildren();return}
-      const dist=winDistribution(winProbs),peak=Math.max(...dist),games=winProbs.length;
-      const title=document.createElement('div');title.className='record-odds-title';
-      title.textContent=`Final FBS record odds · ${games} remaining game${games===1?'':'s'}`;
-      const grid=document.createElement('div');grid.className='record-odds-grid';
-      // Best record on the left; outcomes under 0.5% are left out.
-      for(let k=games;k>=0;k--){
-        if(dist[k]<.005)continue;
-        const item=document.createElement('div');item.className=`record-odds-item${dist[k]===peak?' peak':''}`;
-        item.title=`${(dist[k]*100).toFixed(1)}% chance of finishing ${record.wins+k}-${record.losses+games-k} vs FBS`;
-        item.innerHTML=`<div class="record-odds-track"><div class="record-odds-bar" style="height:${Math.max(2,dist[k]/peak*44)}px"></div></div><div class="record-odds-record">${record.wins+k}-${record.losses+games-k}</div><div class="record-odds-pct">${dist[k]<.995?(dist[k]*100).toFixed(1):'>99'}%</div>`;
-        grid.appendChild(item);
-      }
-      holder.replaceChildren(title,grid);
-      holder.classList.remove('hidden');
     }
     function renderTeamSchedule(schedule,row,live,actualRecord=null){
       const expandedComparisons=new Map();
@@ -2666,7 +2632,7 @@
       const record=(actualRecord&&actualRecord.games)?actualRecord:{wins:(n(row.W)??0),losses:(n(row.L)??0),ties:0,games:(n(row.W)??0)+(n(row.L)??0)};
       els.teamRemaining.textContent=`${pw}-${pl}`;
       els.teamProjected.textContent=`${record.wins+pw}-${record.losses+pl}`;
-      renderRecordOdds(record,winProbs);
+      renderExpectedWins(record,winProbs);
       els.teamScheduleBody.querySelectorAll('[data-team]').forEach(a=>{
         a.style.color=teamPrimaryColor(a.dataset.team);
         a.onclick=e=>openTeamLink(e,a.dataset.team);
