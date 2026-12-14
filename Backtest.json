@@ -1,0 +1,4580 @@
+{
+ "generatedAt": "2026-12-14T20:56:11.919370+00:00",
+ "note": "Each game is predicted from the latest weekly snapshot taken before it, using the same projection as the Matchup Predictor. Schedule.csv has no neutral-site flag, so bowls and other neutral games get the home edge like the site's team pages do.",
+ "constants": {
+  "HOME_FIELD_POINTS": 2.5,
+  "WIN_PROB_MARGIN_SCALE": 6.5,
+  "CONFIDENCE_K": 5,
+  "MODEL_NET_WEIGHT": 0.5,
+  "MODEL_ADJ_WEIGHT": 0.5
+ },
+ "seasons": [
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "overall": {
+  "summary": {
+   "games": 11973,
+   "pickAccuracy": 0.6953144575294412,
+   "marginMAE": 14.511852367023439,
+   "marginRMSE": 18.50896476846287,
+   "marginBias": 0.841102796352797,
+   "totalMAE": 15.434715969738308,
+   "brier": 0.20025900984478603,
+   "logLoss": 0.5851079768117045,
+   "calibrationError": 0.014246863980525092,
+   "homeWinRate": 0.5724546897185334,
+   "betterAdjRtgWinRate": 0.6772469094553959
+  },
+  "calibration": [
+   {
+    "bin": "50-60%",
+    "games": 3300,
+    "predicted": 0.560464028628584,
+    "actual": 0.5809090909090909
+   },
+   {
+    "bin": "60-70%",
+    "games": 3298,
+    "predicted": 0.651221345319415,
+    "actual": 0.6485748938750758
+   },
+   {
+    "bin": "70-80%",
+    "games": 3045,
+    "predicted": 0.7467910575451895,
+    "actual": 0.7326765188834155
+   },
+   {
+    "bin": "80-90%",
+    "games": 2061,
+    "predicted": 0.8446727871673684,
+    "actual": 0.8646288209606987
+   },
+   {
+    "bin": "90-100%",
+    "games": 269,
+    "predicted": 0.9134838506447294,
+    "actual": 0.9516728624535316
+   }
+  ],
+  "bySample": [
+   {
+    "label": "1-2 games",
+    "games": 2302,
+    "pickAccuracy": 0.6520417028670721,
+    "marginMAE": 18.332727141552294,
+    "brier": 0.22436048005678766
+   },
+   {
+    "label": "3-4 games",
+    "games": 2330,
+    "pickAccuracy": 0.6871244635193133,
+    "marginMAE": 14.686636269333553,
+    "brier": 0.20546822684978755
+   },
+   {
+    "label": "5-7 games",
+    "games": 3364,
+    "pickAccuracy": 0.7107609988109393,
+    "marginMAE": 13.565188659962201,
+    "brier": 0.19184560380798785
+   },
+   {
+    "label": "8+ games",
+    "games": 3977,
+    "pickAccuracy": 0.7120945436258487,
+    "marginMAE": 12.99857011588087,
+    "brier": 0.19037307518501936
+   }
+  ],
+  "biggestMisses": [
+   {
+    "season": 2016,
+    "week": "13",
+    "date": "2016-11-26",
+    "favorite": "Louisville",
+    "underdog": "Kentucky",
+    "favoriteProb": 0.922683787997945,
+    "projected": "50-21",
+    "final": "38-41"
+   },
+   {
+    "season": 2024,
+    "week": "14",
+    "date": "2024-11-30",
+    "favorite": "Ohio State",
+    "underdog": "Michigan",
+    "favoriteProb": 0.9190547923887862,
+    "projected": "32-9",
+    "final": "10-13"
+   },
+   {
+    "season": 2017,
+    "week": "13",
+    "date": "2017-11-25",
+    "favorite": "Wyoming",
+    "underdog": "San Jos\u00e9 State",
+    "favoriteProb": 0.918755869239203,
+    "projected": "36-9",
+    "final": "17-20"
+   },
+   {
+    "season": 2014,
+    "week": "15",
+    "date": "2014-12-06",
+    "favorite": "Oklahoma",
+    "underdog": "Oklahoma State",
+    "favoriteProb": 0.918326963634238,
+    "projected": "45-19",
+    "final": "35-38"
+   },
+   {
+    "season": 2015,
+    "week": "14",
+    "date": "2015-12-05",
+    "favorite": "Baylor",
+    "underdog": "Texas",
+    "favoriteProb": 0.9153601760435444,
+    "projected": "52-27",
+    "final": "17-23"
+   },
+   {
+    "season": 2014,
+    "week": "14",
+    "date": "2014-11-28",
+    "favorite": "Marshall",
+    "underdog": "Western Kentucky",
+    "favoriteProb": 0.9125732130571634,
+    "projected": "54-29",
+    "final": "66-67"
+   },
+   {
+    "season": 2010,
+    "week": "14",
+    "date": "2010-12-04",
+    "favorite": "Northern Illinois",
+    "underdog": "Miami (OH)",
+    "favoriteProb": 0.9122317774974336,
+    "projected": "35-14",
+    "final": "21-26"
+   },
+   {
+    "season": 2011,
+    "week": "12",
+    "date": "2011-11-18",
+    "favorite": "Southern Miss",
+    "underdog": "UAB",
+    "favoriteProb": 0.9089708008350017,
+    "projected": "44-14",
+    "final": "31-34"
+   },
+   {
+    "season": 2010,
+    "week": "Bowl",
+    "date": "2010-12-31",
+    "favorite": "Nebraska",
+    "underdog": "Washington",
+    "favoriteProb": 0.9084801060946113,
+    "projected": "35-16",
+    "final": "7-19"
+   },
+   {
+    "season": 2020,
+    "week": "Bowl",
+    "date": "2020-12-31",
+    "favorite": "Florida",
+    "underdog": "Oklahoma",
+    "favoriteProb": 0.9074219130453485,
+    "projected": "54-25",
+    "final": "20-55"
+   },
+   {
+    "season": 2011,
+    "week": "13",
+    "date": "2011-11-25",
+    "favorite": "Utah",
+    "underdog": "Colorado",
+    "favoriteProb": 0.9041513919735793,
+    "projected": "36-14",
+    "final": "14-17"
+   },
+   {
+    "season": 2013,
+    "week": "14",
+    "date": "2013-11-30",
+    "favorite": "Wisconsin",
+    "underdog": "Penn State",
+    "favoriteProb": 0.9040213242150462,
+    "projected": "35-13",
+    "final": "24-31"
+   },
+   {
+    "season": 2024,
+    "week": "13",
+    "date": "2024-11-24",
+    "favorite": "Texas State",
+    "underdog": "Georgia State",
+    "favoriteProb": 0.9004565374406339,
+    "projected": "40-15",
+    "final": "44-52"
+   },
+   {
+    "season": 2022,
+    "week": "13",
+    "date": "2022-11-26",
+    "favorite": "Liberty",
+    "underdog": "New Mexico State",
+    "favoriteProb": 0.898298279936161,
+    "projected": "34-10",
+    "final": "14-49"
+   },
+   {
+    "season": 2016,
+    "week": "12",
+    "date": "2016-11-19",
+    "favorite": "Texas",
+    "underdog": "Kansas",
+    "favoriteProb": 0.8976091525516575,
+    "projected": "46-22",
+    "final": "21-24"
+   },
+   {
+    "season": 2015,
+    "week": "14",
+    "date": "2015-12-05",
+    "favorite": "Georgia Southern",
+    "underdog": "Georgia State",
+    "favoriteProb": 0.8973161867457771,
+    "projected": "40-19",
+    "final": "7-34"
+   },
+   {
+    "season": 2018,
+    "week": "Bowl",
+    "date": "2019-01-02",
+    "favorite": "Georgia",
+    "underdog": "Texas",
+    "favoriteProb": 0.8967019364962554,
+    "projected": "38-21",
+    "final": "21-28"
+   },
+   {
+    "season": 2021,
+    "week": "11",
+    "date": "2021-11-14",
+    "favorite": "Texas",
+    "underdog": "Kansas",
+    "favoriteProb": 0.8964969546581796,
+    "projected": "55-18",
+    "final": "56-57"
+   },
+   {
+    "season": 2026,
+    "week": "12",
+    "date": "2026-11-21",
+    "favorite": "Penn State",
+    "underdog": "Rutgers",
+    "favoriteProb": 0.8960856266922803,
+    "projected": "38-15",
+    "final": "24-25"
+   },
+   {
+    "season": 2016,
+    "week": "Bowl",
+    "date": "2017-01-10",
+    "favorite": "Alabama",
+    "underdog": "Clemson",
+    "favoriteProb": 0.8948264144671867,
+    "projected": "36-19",
+    "final": "31-35"
+   }
+  ]
+ },
+ "bySeason": {
+  "2009": {
+   "summary": {
+    "games": 640,
+    "pickAccuracy": 0.7046875,
+    "marginMAE": 13.106187292448737,
+    "marginRMSE": 17.04098292706675,
+    "marginBias": 1.6666690042997305,
+    "totalMAE": 14.629339431320682,
+    "brier": 0.1905432273271977,
+    "logLoss": 0.561792540042219,
+    "calibrationError": 0.03217528907314213,
+    "homeWinRate": 0.6,
+    "betterAdjRtgWinRate": 0.69375
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 190,
+     "predicted": 0.5615693654792965,
+     "actual": 0.5421052631578948
+    },
+    {
+     "bin": "60-70%",
+     "games": 185,
+     "predicted": 0.6505408110758115,
+     "actual": 0.6918918918918919
+    },
+    {
+     "bin": "70-80%",
+     "games": 147,
+     "predicted": 0.7498666301501047,
+     "actual": 0.7687074829931972
+    },
+    {
+     "bin": "80-90%",
+     "games": 103,
+     "predicted": 0.8431446007799505,
+     "actual": 0.8932038834951457
+    },
+    {
+     "bin": "90-100%",
+     "games": 15,
+     "predicted": 0.9121103915219969,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 128,
+     "pickAccuracy": 0.59375,
+     "marginMAE": 16.6785609757552,
+     "brier": 0.23094132715431678
+    },
+    {
+     "label": "3-4 games",
+     "games": 121,
+     "pickAccuracy": 0.71900826446281,
+     "marginMAE": 13.132299226437533,
+     "brier": 0.1965819183817909
+    },
+    {
+     "label": "5-7 games",
+     "games": 176,
+     "pickAccuracy": 0.7556818181818182,
+     "marginMAE": 12.691720394241598,
+     "brier": 0.17539769894853052
+    },
+    {
+     "label": "8+ games",
+     "games": 215,
+     "pickAccuracy": 0.7209302325581395,
+     "marginMAE": 11.303967751093328,
+     "brier": 0.17549194639309726
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2009,
+     "week": "10",
+     "date": "2009-11-07",
+     "favorite": "Iowa",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.8554234803731176,
+     "projected": "29-11",
+     "final": "10-17"
+    },
+    {
+     "season": 2009,
+     "week": "13",
+     "date": "2009-11-29",
+     "favorite": "Georgia Tech",
+     "underdog": "Georgia",
+     "favoriteProb": 0.8479328113035622,
+     "projected": "39-25",
+     "final": "24-30"
+    },
+    {
+     "season": 2009,
+     "week": "14",
+     "date": "2009-12-05",
+     "favorite": "Florida",
+     "underdog": "Alabama",
+     "favoriteProb": 0.8366193632290794,
+     "projected": "17-17",
+     "final": "13-32"
+    },
+    {
+     "season": 2009,
+     "week": "8",
+     "date": "2009-10-24",
+     "favorite": "Texas Tech",
+     "underdog": "Texas A&M",
+     "favoriteProb": 0.8325702302236736,
+     "projected": "52-28",
+     "final": "30-52"
+    },
+    {
+     "season": 2009,
+     "week": "13",
+     "date": "2009-11-28",
+     "favorite": "Clemson",
+     "underdog": "South Carolina",
+     "favoriteProb": 0.8250623014061066,
+     "projected": "25-13",
+     "final": "17-34"
+    },
+    {
+     "season": 2009,
+     "week": "13",
+     "date": "2009-11-28",
+     "favorite": "Ole Miss",
+     "underdog": "Mississippi State",
+     "favoriteProb": 0.8210308518343689,
+     "projected": "28-15",
+     "final": "27-41"
+    },
+    {
+     "season": 2009,
+     "week": "Bowl",
+     "date": "2009-12-25",
+     "favorite": "Nevada",
+     "underdog": "SMU",
+     "favoriteProb": 0.8184126064082582,
+     "projected": "43-31",
+     "final": "10-45"
+    },
+    {
+     "season": 2009,
+     "week": "8",
+     "date": "2009-10-24",
+     "favorite": "Nebraska",
+     "underdog": "Iowa State",
+     "favoriteProb": 0.8168537598667318,
+     "projected": "30-11",
+     "final": "7-9"
+    },
+    {
+     "season": 2009,
+     "week": "9",
+     "date": "2009-10-31",
+     "favorite": "Michigan",
+     "underdog": "Illinois",
+     "favoriteProb": 0.8164299350947611,
+     "projected": "32-12",
+     "final": "13-38"
+    },
+    {
+     "season": 2009,
+     "week": "Bowl",
+     "date": "2009-12-19",
+     "favorite": "Fresno State",
+     "underdog": "Wyoming",
+     "favoriteProb": 0.8073297141863225,
+     "projected": "33-22",
+     "final": "28-35"
+    },
+    {
+     "season": 2009,
+     "week": "13",
+     "date": "2009-11-29",
+     "favorite": "Navy",
+     "underdog": "Hawai'i",
+     "favoriteProb": 0.8010247624917338,
+     "projected": "31-19",
+     "final": "17-24"
+    },
+    {
+     "season": 2009,
+     "week": "10",
+     "date": "2009-11-07",
+     "favorite": "UTEP",
+     "underdog": "Tulane",
+     "favoriteProb": 0.7990884269540461,
+     "projected": "33-19",
+     "final": "38-45"
+    },
+    {
+     "season": 2009,
+     "week": "10",
+     "date": "2009-11-07",
+     "favorite": "Texas A&M",
+     "underdog": "Colorado",
+     "favoriteProb": 0.7915959098964714,
+     "projected": "39-27",
+     "final": "34-35"
+    },
+    {
+     "season": 2009,
+     "week": "7",
+     "date": "2009-10-17",
+     "favorite": "Nebraska",
+     "underdog": "Texas Tech",
+     "favoriteProb": 0.790260186674401,
+     "projected": "41-21",
+     "final": "10-31"
+    },
+    {
+     "season": 2009,
+     "week": "9",
+     "date": "2009-10-29",
+     "favorite": "Virginia Tech",
+     "underdog": "North Carolina",
+     "favoriteProb": 0.7848768330791802,
+     "projected": "27-8",
+     "final": "17-20"
+    }
+   ]
+  },
+  "2010": {
+   "summary": {
+    "games": 647,
+    "pickAccuracy": 0.6816074188562596,
+    "marginMAE": 14.850456358598077,
+    "marginRMSE": 18.73818222792008,
+    "marginBias": 1.5167186934992127,
+    "totalMAE": 15.525846214367064,
+    "brier": 0.20283094243075656,
+    "logLoss": 0.5905451918438598,
+    "calibrationError": 0.016365427829708186,
+    "homeWinRate": 0.5564142194744977,
+    "betterAdjRtgWinRate": 0.6754250386398764
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 178,
+     "predicted": 0.561246393225729,
+     "actual": 0.550561797752809
+    },
+    {
+     "bin": "60-70%",
+     "games": 179,
+     "predicted": 0.6496530452120445,
+     "actual": 0.6201117318435754
+    },
+    {
+     "bin": "70-80%",
+     "games": 164,
+     "predicted": 0.7466608887912531,
+     "actual": 0.7439024390243902
+    },
+    {
+     "bin": "80-90%",
+     "games": 107,
+     "predicted": 0.8451435225093141,
+     "actual": 0.8691588785046729
+    },
+    {
+     "bin": "90-100%",
+     "games": 19,
+     "predicted": 0.9145605192324507,
+     "actual": 0.8947368421052632
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 127,
+     "pickAccuracy": 0.6141732283464567,
+     "marginMAE": 17.553506232538588,
+     "brier": 0.23175124840582828
+    },
+    {
+     "label": "3-4 games",
+     "games": 126,
+     "pickAccuracy": 0.6587301587301587,
+     "marginMAE": 16.229530526992395,
+     "brier": 0.20872140319780766
+    },
+    {
+     "label": "5-7 games",
+     "games": 176,
+     "pickAccuracy": 0.7159090909090909,
+     "marginMAE": 13.441505218182193,
+     "brier": 0.18666342441545297
+    },
+    {
+     "label": "8+ games",
+     "games": 218,
+     "pickAccuracy": 0.7064220183486238,
+     "marginMAE": 13.616166090272696,
+     "brier": 0.19563097112438435
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2010,
+     "week": "14",
+     "date": "2010-12-04",
+     "favorite": "Northern Illinois",
+     "underdog": "Miami (OH)",
+     "favoriteProb": 0.9122317774974336,
+     "projected": "35-14",
+     "final": "21-26"
+    },
+    {
+     "season": 2010,
+     "week": "Bowl",
+     "date": "2010-12-31",
+     "favorite": "Nebraska",
+     "underdog": "Washington",
+     "favoriteProb": 0.9084801060946113,
+     "projected": "35-16",
+     "final": "7-19"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "Oregon State",
+     "underdog": "Washington State",
+     "favoriteProb": 0.8821720889698826,
+     "projected": "41-16",
+     "final": "14-31"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "Utah",
+     "underdog": "Notre Dame",
+     "favoriteProb": 0.8764784166592764,
+     "projected": "38-18",
+     "final": "3-28"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "Illinois",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.8738893660989993,
+     "projected": "38-16",
+     "final": "34-38"
+    },
+    {
+     "season": 2010,
+     "week": "13",
+     "date": "2010-11-27",
+     "favorite": "Iowa",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.873043185334605,
+     "projected": "31-14",
+     "final": "24-27"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "UCF",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.8420260062346973,
+     "projected": "39-23",
+     "final": "21-31"
+    },
+    {
+     "season": 2010,
+     "week": "9",
+     "date": "2010-10-30",
+     "favorite": "Troy",
+     "underdog": "UL Monroe",
+     "favoriteProb": 0.8296159406017591,
+     "projected": "42-19",
+     "final": "14-28"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "Arkansas State",
+     "underdog": "Western Kentucky",
+     "favoriteProb": 0.8210821923218221,
+     "projected": "35-22",
+     "final": "35-36"
+    },
+    {
+     "season": 2010,
+     "week": "9",
+     "date": "2010-10-30",
+     "favorite": "Navy",
+     "underdog": "Duke",
+     "favoriteProb": 0.8210493813847546,
+     "projected": "36-15",
+     "final": "31-34"
+    },
+    {
+     "season": 2010,
+     "week": "13",
+     "date": "2010-11-27",
+     "favorite": "Miami",
+     "underdog": "South Florida",
+     "favoriteProb": 0.8196741373428122,
+     "projected": "23-10",
+     "final": "20-23"
+    },
+    {
+     "season": 2010,
+     "week": "10",
+     "date": "2010-11-07",
+     "favorite": "Missouri",
+     "underdog": "Texas Tech",
+     "favoriteProb": 0.818877401636912,
+     "projected": "36-20",
+     "final": "17-24"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-13",
+     "favorite": "Iowa",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.814218336568332,
+     "projected": "28-14",
+     "final": "17-21"
+    },
+    {
+     "season": 2010,
+     "week": "11",
+     "date": "2010-11-12",
+     "favorite": "Pittsburgh",
+     "underdog": "UConn",
+     "favoriteProb": 0.8128844900819834,
+     "projected": "27-11",
+     "final": "28-30"
+    },
+    {
+     "season": 2010,
+     "week": "8",
+     "date": "2010-10-23",
+     "favorite": "Texas",
+     "underdog": "Iowa State",
+     "favoriteProb": 0.8095953523185675,
+     "projected": "34-16",
+     "final": "21-28"
+    }
+   ]
+  },
+  "2011": {
+   "summary": {
+    "games": 638,
+    "pickAccuracy": 0.6974921630094044,
+    "marginMAE": 14.688603902180983,
+    "marginRMSE": 18.52711030968898,
+    "marginBias": 1.4999797484444841,
+    "totalMAE": 15.438246946817946,
+    "brier": 0.1978055549913941,
+    "logLoss": 0.5807105939864184,
+    "calibrationError": 0.014142262213374565,
+    "homeWinRate": 0.5846394984326019,
+    "betterAdjRtgWinRate": 0.6802507836990596
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 162,
+     "predicted": 0.5596951869685813,
+     "actual": 0.5679012345679012
+    },
+    {
+     "bin": "60-70%",
+     "games": 175,
+     "predicted": 0.6563616075839679,
+     "actual": 0.64
+    },
+    {
+     "bin": "70-80%",
+     "games": 173,
+     "predicted": 0.7485730031846302,
+     "actual": 0.7687861271676301
+    },
+    {
+     "bin": "80-90%",
+     "games": 111,
+     "predicted": 0.844884347894077,
+     "actual": 0.8378378378378378
+    },
+    {
+     "bin": "90-100%",
+     "games": 17,
+     "predicted": 0.9147687757968971,
+     "actual": 0.8823529411764706
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 118,
+     "pickAccuracy": 0.6101694915254238,
+     "marginMAE": 19.781879204904907,
+     "brier": 0.22854024548506197
+    },
+    {
+     "label": "3-4 games",
+     "games": 127,
+     "pickAccuracy": 0.7244094488188977,
+     "marginMAE": 15.78222563931283,
+     "brier": 0.19587167709394054
+    },
+    {
+     "label": "5-7 games",
+     "games": 175,
+     "pickAccuracy": 0.6628571428571428,
+     "marginMAE": 13.527116164769101,
+     "brier": 0.2122573603175888
+    },
+    {
+     "label": "8+ games",
+     "games": 218,
+     "pickAccuracy": 0.7568807339449541,
+     "marginMAE": 12.226970451309016,
+     "brier": 0.17069474344386995
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-18",
+     "favorite": "Southern Miss",
+     "underdog": "UAB",
+     "favoriteProb": 0.9089708008350017,
+     "projected": "44-14",
+     "final": "31-34"
+    },
+    {
+     "season": 2011,
+     "week": "13",
+     "date": "2011-11-25",
+     "favorite": "Utah",
+     "underdog": "Colorado",
+     "favoriteProb": 0.9041513919735793,
+     "projected": "36-14",
+     "final": "14-17"
+    },
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-19",
+     "favorite": "Oklahoma State",
+     "underdog": "Iowa State",
+     "favoriteProb": 0.888269513507431,
+     "projected": "54-26",
+     "final": "31-37"
+    },
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-20",
+     "favorite": "Florida State",
+     "underdog": "Virginia",
+     "favoriteProb": 0.883062061359758,
+     "projected": "32-11",
+     "final": "13-14"
+    },
+    {
+     "season": 2011,
+     "week": "14",
+     "date": "2011-12-03",
+     "favorite": "Houston",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.878220356376231,
+     "projected": "48-32",
+     "final": "28-49"
+    },
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-20",
+     "favorite": "Arizona State",
+     "underdog": "Arizona",
+     "favoriteProb": 0.8719162978294807,
+     "projected": "45-26",
+     "final": "27-31"
+    },
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-20",
+     "favorite": "Oklahoma",
+     "underdog": "Baylor",
+     "favoriteProb": 0.8707580383762861,
+     "projected": "58-37",
+     "final": "38-45"
+    },
+    {
+     "season": 2011,
+     "week": "13",
+     "date": "2011-11-26",
+     "favorite": "Illinois",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.8561730869191118,
+     "projected": "28-13",
+     "final": "7-27"
+    },
+    {
+     "season": 2011,
+     "week": "13",
+     "date": "2011-11-25",
+     "favorite": "Miami",
+     "underdog": "Boston College",
+     "favoriteProb": 0.8515702101510937,
+     "projected": "24-9",
+     "final": "17-24"
+    },
+    {
+     "season": 2011,
+     "week": "12",
+     "date": "2011-11-20",
+     "favorite": "Oregon",
+     "underdog": "USC",
+     "favoriteProb": 0.8459689999023405,
+     "projected": "45-29",
+     "final": "35-38"
+    },
+    {
+     "season": 2011,
+     "week": "11",
+     "date": "2011-11-13",
+     "favorite": "Arizona State",
+     "underdog": "Washington State",
+     "favoriteProb": 0.8409897812678693,
+     "projected": "39-23",
+     "final": "27-37"
+    },
+    {
+     "season": 2011,
+     "week": "9",
+     "date": "2011-10-29",
+     "favorite": "Texas Tech",
+     "underdog": "Iowa State",
+     "favoriteProb": 0.8212977428147592,
+     "projected": "53-33",
+     "final": "7-41"
+    },
+    {
+     "season": 2011,
+     "week": "11",
+     "date": "2011-11-12",
+     "favorite": "Boise State",
+     "underdog": "TCU",
+     "favoriteProb": 0.8205430013073972,
+     "projected": "42-28",
+     "final": "35-36"
+    },
+    {
+     "season": 2011,
+     "week": "8",
+     "date": "2011-10-22",
+     "favorite": "Temple",
+     "underdog": "Bowling Green",
+     "favoriteProb": 0.81904136495638,
+     "projected": "31-11",
+     "final": "10-13"
+    },
+    {
+     "season": 2011,
+     "week": "10",
+     "date": "2011-11-05",
+     "favorite": "Arizona State",
+     "underdog": "UCLA",
+     "favoriteProb": 0.8084235695102302,
+     "projected": "37-22",
+     "final": "28-29"
+    }
+   ]
+  },
+  "2012": {
+   "summary": {
+    "games": 656,
+    "pickAccuracy": 0.7164634146341463,
+    "marginMAE": 14.148921146171416,
+    "marginRMSE": 18.12963706821597,
+    "marginBias": 2.4318985535823088,
+    "totalMAE": 16.643883247256625,
+    "brier": 0.18811448675780446,
+    "logLoss": 0.5572725028388733,
+    "calibrationError": 0.027431428698422813,
+    "homeWinRate": 0.5655487804878049,
+    "betterAdjRtgWinRate": 0.6890243902439024
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 173,
+     "predicted": 0.5615828296459643,
+     "actual": 0.5664739884393064
+    },
+    {
+     "bin": "60-70%",
+     "games": 172,
+     "predicted": 0.6510961906790778,
+     "actual": 0.6453488372093024
+    },
+    {
+     "bin": "70-80%",
+     "games": 183,
+     "predicted": 0.7450747227265153,
+     "actual": 0.8032786885245902
+    },
+    {
+     "bin": "80-90%",
+     "games": 118,
+     "predicted": 0.8419753659049013,
+     "actual": 0.8813559322033898
+    },
+    {
+     "bin": "90-100%",
+     "games": 10,
+     "predicted": 0.913793060615353,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 130,
+     "pickAccuracy": 0.7,
+     "marginMAE": 18.017938200391214,
+     "brier": 0.2135653624178218
+    },
+    {
+     "label": "3-4 games",
+     "games": 127,
+     "pickAccuracy": 0.7165354330708661,
+     "marginMAE": 14.282274059797725,
+     "brier": 0.18216026479322375
+    },
+    {
+     "label": "5-7 games",
+     "games": 185,
+     "pickAccuracy": 0.7621621621621621,
+     "marginMAE": 13.170820017449222,
+     "brier": 0.1652812960990392
+    },
+    {
+     "label": "8+ games",
+     "games": 214,
+     "pickAccuracy": 0.6869158878504673,
+     "marginMAE": 12.564999051472773,
+     "brier": 0.19592622799879073
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2012,
+     "week": "12",
+     "date": "2012-11-18",
+     "favorite": "Oregon",
+     "underdog": "Stanford",
+     "favoriteProb": 0.8661370542259204,
+     "projected": "42-24",
+     "final": "14-17"
+    },
+    {
+     "season": 2012,
+     "week": "12",
+     "date": "2012-11-18",
+     "favorite": "Kansas State",
+     "underdog": "Baylor",
+     "favoriteProb": 0.8596950904839583,
+     "projected": "52-33",
+     "final": "24-52"
+    },
+    {
+     "season": 2012,
+     "week": "14",
+     "date": "2012-12-02",
+     "favorite": "South Alabama",
+     "underdog": "Hawai'i",
+     "favoriteProb": 0.8525735080130926,
+     "projected": "35-20",
+     "final": "7-23"
+    },
+    {
+     "season": 2012,
+     "week": "Bowl",
+     "date": "2013-01-03",
+     "favorite": "Florida",
+     "underdog": "Louisville",
+     "favoriteProb": 0.8417929184554224,
+     "projected": "27-14",
+     "final": "23-33"
+    },
+    {
+     "season": 2012,
+     "week": "Bowl",
+     "date": "2012-12-25",
+     "favorite": "Fresno State",
+     "underdog": "SMU",
+     "favoriteProb": 0.8380086575673523,
+     "projected": "39-26",
+     "final": "10-43"
+    },
+    {
+     "season": 2012,
+     "week": "10",
+     "date": "2012-11-03",
+     "favorite": "NC State",
+     "underdog": "Virginia",
+     "favoriteProb": 0.8363808259639973,
+     "projected": "29-11",
+     "final": "6-33"
+    },
+    {
+     "season": 2012,
+     "week": "13",
+     "date": "2012-11-24",
+     "favorite": "Texas State",
+     "underdog": "UTSA",
+     "favoriteProb": 0.8303680374748998,
+     "projected": "39-21",
+     "final": "31-38"
+    },
+    {
+     "season": 2012,
+     "week": "12",
+     "date": "2012-11-15",
+     "favorite": "Ohio",
+     "underdog": "Ball State",
+     "favoriteProb": 0.8249879652263611,
+     "projected": "32-32",
+     "final": "27-52"
+    },
+    {
+     "season": 2012,
+     "week": "11",
+     "date": "2012-11-10",
+     "favorite": "Western Kentucky",
+     "underdog": "Florida Atlantic",
+     "favoriteProb": 0.823652549078534,
+     "projected": "32-17",
+     "final": "28-37"
+    },
+    {
+     "season": 2012,
+     "week": "11",
+     "date": "2012-11-10",
+     "favorite": "Alabama",
+     "underdog": "Texas A&M",
+     "favoriteProb": 0.8204054024092169,
+     "projected": "35-20",
+     "final": "24-29"
+    },
+    {
+     "season": 2012,
+     "week": "9",
+     "date": "2012-10-28",
+     "favorite": "Oregon State",
+     "underdog": "Washington",
+     "favoriteProb": 0.8143288167202815,
+     "projected": "27-7",
+     "final": "17-20"
+    },
+    {
+     "season": 2012,
+     "week": "11",
+     "date": "2012-11-10",
+     "favorite": "Akron",
+     "underdog": "Massachusetts",
+     "favoriteProb": 0.8069054666538491,
+     "projected": "36-24",
+     "final": "14-22"
+    },
+    {
+     "season": 2012,
+     "week": "10",
+     "date": "2012-11-03",
+     "favorite": "UL Monroe",
+     "underdog": "Louisiana",
+     "favoriteProb": 0.801789300633257,
+     "projected": "48-31",
+     "final": "24-40"
+    },
+    {
+     "season": 2012,
+     "week": "13",
+     "date": "2012-11-25",
+     "favorite": "UNLV",
+     "underdog": "Hawai'i",
+     "favoriteProb": 0.8003177285595825,
+     "projected": "36-24",
+     "final": "10-48"
+    },
+    {
+     "season": 2012,
+     "week": "12",
+     "date": "2012-11-17",
+     "favorite": "Texas State",
+     "underdog": "Navy",
+     "favoriteProb": 0.7982077829482417,
+     "projected": "25-25",
+     "final": "10-21"
+    }
+   ]
+  },
+  "2013": {
+   "summary": {
+    "games": 662,
+    "pickAccuracy": 0.7099697885196374,
+    "marginMAE": 14.408684566369574,
+    "marginRMSE": 18.00562056398324,
+    "marginBias": 1.4769756635912916,
+    "totalMAE": 15.80284306754382,
+    "brier": 0.190467912901503,
+    "logLoss": 0.5616237700539396,
+    "calibrationError": 0.024658579787156697,
+    "homeWinRate": 0.5725075528700906,
+    "betterAdjRtgWinRate": 0.6918429003021148
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 169,
+     "predicted": 0.5594009343387908,
+     "actual": 0.5798816568047337
+    },
+    {
+     "bin": "60-70%",
+     "games": 192,
+     "predicted": 0.6524620964063462,
+     "actual": 0.6510416666666666
+    },
+    {
+     "bin": "70-80%",
+     "games": 143,
+     "predicted": 0.7469657458249298,
+     "actual": 0.7202797202797203
+    },
+    {
+     "bin": "80-90%",
+     "games": 139,
+     "predicted": 0.8479274972275107,
+     "actual": 0.9064748201438849
+    },
+    {
+     "bin": "90-100%",
+     "games": 19,
+     "predicted": 0.913903385579267,
+     "actual": 0.9473684210526315
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 132,
+     "pickAccuracy": 0.6515151515151515,
+     "marginMAE": 18.374675598126245,
+     "brier": 0.22143860441715807
+    },
+    {
+     "label": "3-4 games",
+     "games": 127,
+     "pickAccuracy": 0.6850393700787402,
+     "marginMAE": 14.577677350269402,
+     "brier": 0.2031525589388323
+    },
+    {
+     "label": "5-7 games",
+     "games": 184,
+     "pickAccuracy": 0.7445652173913043,
+     "marginMAE": 12.564190974980193,
+     "brier": 0.1595483256617222
+    },
+    {
+     "label": "8+ games",
+     "games": 219,
+     "pickAccuracy": 0.730593607305936,
+     "marginMAE": 13.46993534750422,
+     "brier": 0.19042281119060053
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2013,
+     "week": "14",
+     "date": "2013-11-30",
+     "favorite": "Wisconsin",
+     "underdog": "Penn State",
+     "favoriteProb": 0.9040213242150462,
+     "projected": "35-13",
+     "final": "24-31"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2014-01-02",
+     "favorite": "Baylor",
+     "underdog": "UCF",
+     "favoriteProb": 0.8753595172190817,
+     "projected": "43-27",
+     "final": "42-52"
+    },
+    {
+     "season": 2013,
+     "week": "14",
+     "date": "2013-11-29",
+     "favorite": "Fresno State",
+     "underdog": "San Jos\u00e9 State",
+     "favoriteProb": 0.8701586471623156,
+     "projected": "52-34",
+     "final": "52-62"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2014-01-03",
+     "favorite": "Alabama",
+     "underdog": "Oklahoma",
+     "favoriteProb": 0.8699387777805118,
+     "projected": "31-16",
+     "final": "31-45"
+    },
+    {
+     "season": 2013,
+     "week": "13",
+     "date": "2013-11-23",
+     "favorite": "North Texas",
+     "underdog": "UTSA",
+     "favoriteProb": 0.8663800710382152,
+     "projected": "33-17",
+     "final": "13-21"
+    },
+    {
+     "season": 2013,
+     "week": "13",
+     "date": "2013-11-23",
+     "favorite": "Oregon",
+     "underdog": "Arizona",
+     "favoriteProb": 0.863798055117432,
+     "projected": "44-26",
+     "final": "16-42"
+    },
+    {
+     "season": 2013,
+     "week": "14",
+     "date": "2013-12-01",
+     "favorite": "Louisiana",
+     "underdog": "UL Monroe",
+     "favoriteProb": 0.8598976164036972,
+     "projected": "38-21",
+     "final": "28-31"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2014-01-06",
+     "favorite": "Ball State",
+     "underdog": "Arkansas State",
+     "favoriteProb": 0.8594918877804709,
+     "projected": "38-23",
+     "final": "20-23"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2013-12-26",
+     "favorite": "Bowling Green",
+     "underdog": "Pittsburgh",
+     "favoriteProb": 0.8505929443295092,
+     "projected": "30-16",
+     "final": "27-30"
+    },
+    {
+     "season": 2013,
+     "week": "12",
+     "date": "2013-11-16",
+     "favorite": "Arizona",
+     "underdog": "Washington State",
+     "favoriteProb": 0.8475888254888378,
+     "projected": "41-24",
+     "final": "17-24"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2013-12-31",
+     "favorite": "Arizona State",
+     "underdog": "Texas Tech",
+     "favoriteProb": 0.8437756054730852,
+     "projected": "46-32",
+     "final": "23-37"
+    },
+    {
+     "season": 2013,
+     "week": "13",
+     "date": "2013-11-24",
+     "favorite": "Baylor",
+     "underdog": "Oklahoma State",
+     "favoriteProb": 0.8278669669930552,
+     "projected": "49-34",
+     "final": "17-49"
+    },
+    {
+     "season": 2013,
+     "week": "Bowl",
+     "date": "2014-01-01",
+     "favorite": "Wisconsin",
+     "underdog": "South Carolina",
+     "favoriteProb": 0.8218846815896333,
+     "projected": "23-23",
+     "final": "24-34"
+    },
+    {
+     "season": 2013,
+     "week": "14",
+     "date": "2013-11-30",
+     "favorite": "Alabama",
+     "underdog": "Auburn",
+     "favoriteProb": 0.8067944590186208,
+     "projected": "32-20",
+     "final": "28-34"
+    },
+    {
+     "season": 2013,
+     "week": "12",
+     "date": "2013-11-16",
+     "favorite": "Virginia Tech",
+     "underdog": "Maryland",
+     "favoriteProb": 0.7975625454443253,
+     "projected": "22-10",
+     "final": "24-27"
+    }
+   ]
+  },
+  "2014": {
+   "summary": {
+    "games": 677,
+    "pickAccuracy": 0.6957163958641064,
+    "marginMAE": 14.490686627494217,
+    "marginRMSE": 18.586214813745485,
+    "marginBias": -0.1015733137611952,
+    "totalMAE": 15.142027641209808,
+    "brier": 0.2024107913533562,
+    "logLoss": 0.5904526625554734,
+    "calibrationError": 0.02964758888780063,
+    "homeWinRate": 0.5598227474150664,
+    "betterAdjRtgWinRate": 0.6735598227474151
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 200,
+     "predicted": 0.5570812585525442,
+     "actual": 0.615
+    },
+    {
+     "bin": "60-70%",
+     "games": 186,
+     "predicted": 0.6484369860380285,
+     "actual": 0.6182795698924731
+    },
+    {
+     "bin": "70-80%",
+     "games": 165,
+     "predicted": 0.7462821459369172,
+     "actual": 0.7454545454545455
+    },
+    {
+     "bin": "80-90%",
+     "games": 105,
+     "predicted": 0.8417764544414683,
+     "actual": 0.8666666666666667
+    },
+    {
+     "bin": "90-100%",
+     "games": 21,
+     "predicted": 0.9108744581542575,
+     "actual": 0.9047619047619048
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 129,
+     "pickAccuracy": 0.6821705426356589,
+     "marginMAE": 18.904506718710643,
+     "brier": 0.22116941274467888
+    },
+    {
+     "label": "3-4 games",
+     "games": 127,
+     "pickAccuracy": 0.6692913385826772,
+     "marginMAE": 13.475152740822562,
+     "brier": 0.2104553975611839
+    },
+    {
+     "label": "5-7 games",
+     "games": 193,
+     "pickAccuracy": 0.7305699481865285,
+     "marginMAE": 13.8405218008192,
+     "brier": 0.1836614759284909
+    },
+    {
+     "label": "8+ games",
+     "games": 228,
+     "pickAccuracy": 0.6885964912280702,
+     "marginMAE": 13.109422694988337,
+     "brier": 0.2031875050775854
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2014,
+     "week": "15",
+     "date": "2014-12-06",
+     "favorite": "Oklahoma",
+     "underdog": "Oklahoma State",
+     "favoriteProb": 0.918326963634238,
+     "projected": "45-19",
+     "final": "35-38"
+    },
+    {
+     "season": 2014,
+     "week": "14",
+     "date": "2014-11-28",
+     "favorite": "Marshall",
+     "underdog": "Western Kentucky",
+     "favoriteProb": 0.9125732130571634,
+     "projected": "54-29",
+     "final": "66-67"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-21",
+     "favorite": "Duke",
+     "underdog": "North Carolina",
+     "favoriteProb": 0.8796427596952501,
+     "projected": "44-24",
+     "final": "20-45"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-22",
+     "favorite": "Louisiana Tech",
+     "underdog": "Old Dominion",
+     "favoriteProb": 0.8794563311596022,
+     "projected": "50-30",
+     "final": "27-30"
+    },
+    {
+     "season": 2014,
+     "week": "11",
+     "date": "2014-11-08",
+     "favorite": "Auburn",
+     "underdog": "Texas A&M",
+     "favoriteProb": 0.8770201302405867,
+     "projected": "44-21",
+     "final": "38-41"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-22",
+     "favorite": "Virginia Tech",
+     "underdog": "Wake Forest",
+     "favoriteProb": 0.8671923586285375,
+     "projected": "25-8",
+     "final": "3-6"
+    },
+    {
+     "season": 2014,
+     "week": "11",
+     "date": "2014-11-08",
+     "favorite": "Houston",
+     "underdog": "Tulane",
+     "favoriteProb": 0.8562403798052091,
+     "projected": "28-5",
+     "final": "24-31"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-23",
+     "favorite": "Nevada",
+     "underdog": "Fresno State",
+     "favoriteProb": 0.8531056490002726,
+     "projected": "41-25",
+     "final": "20-40"
+    },
+    {
+     "season": 2014,
+     "week": "12",
+     "date": "2014-11-15",
+     "favorite": "Notre Dame",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.8480663497219232,
+     "projected": "31-13",
+     "final": "40-43"
+    },
+    {
+     "season": 2014,
+     "week": "10",
+     "date": "2014-11-01",
+     "favorite": "Georgia",
+     "underdog": "Florida",
+     "favoriteProb": 0.8378310757697031,
+     "projected": "44-17",
+     "final": "20-38"
+    },
+    {
+     "season": 2014,
+     "week": "12",
+     "date": "2014-11-16",
+     "favorite": "Arizona State",
+     "underdog": "Oregon State",
+     "favoriteProb": 0.8336444697331938,
+     "projected": "39-24",
+     "final": "27-35"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-22",
+     "favorite": "Penn State",
+     "underdog": "Illinois",
+     "favoriteProb": 0.8062756622672915,
+     "projected": "28-16",
+     "final": "14-16"
+    },
+    {
+     "season": 2014,
+     "week": "12",
+     "date": "2014-11-15",
+     "favorite": "Duke",
+     "underdog": "Virginia Tech",
+     "favoriteProb": 0.8056364194825523,
+     "projected": "28-15",
+     "final": "16-17"
+    },
+    {
+     "season": 2014,
+     "week": "13",
+     "date": "2014-11-22",
+     "favorite": "Nebraska",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.8029513257928196,
+     "projected": "34-22",
+     "final": "24-28"
+    },
+    {
+     "season": 2014,
+     "week": "10",
+     "date": "2014-11-01",
+     "favorite": "UCF",
+     "underdog": "UConn",
+     "favoriteProb": 0.8012822821818384,
+     "projected": "23-6",
+     "final": "29-37"
+    }
+   ]
+  },
+  "2015": {
+   "summary": {
+    "games": 684,
+    "pickAccuracy": 0.7324561403508771,
+    "marginMAE": 14.5317937292057,
+    "marginRMSE": 18.533439569814313,
+    "marginBias": 0.04515996136447809,
+    "totalMAE": 16.242892886995133,
+    "brier": 0.18504414838240277,
+    "logLoss": 0.5520639912642918,
+    "calibrationError": 0.04300507905719689,
+    "homeWinRate": 0.5628654970760234,
+    "betterAdjRtgWinRate": 0.7076023391812866
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 188,
+     "predicted": 0.562015038018778,
+     "actual": 0.5904255319148937
+    },
+    {
+     "bin": "60-70%",
+     "games": 194,
+     "predicted": 0.6492999288993198,
+     "actual": 0.7010309278350515
+    },
+    {
+     "bin": "70-80%",
+     "games": 166,
+     "predicted": 0.7469957317465927,
+     "actual": 0.8012048192771084
+    },
+    {
+     "bin": "80-90%",
+     "games": 123,
+     "predicted": 0.8464841342774894,
+     "actual": 0.8861788617886179
+    },
+    {
+     "bin": "90-100%",
+     "games": 13,
+     "predicted": 0.9109748142164201,
+     "actual": 0.9230769230769231
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 130,
+     "pickAccuracy": 0.676923076923077,
+     "marginMAE": 17.95539193841477,
+     "brier": 0.21290909003973746
+    },
+    {
+     "label": "3-4 games",
+     "games": 128,
+     "pickAccuracy": 0.671875,
+     "marginMAE": 15.211514711271715,
+     "brier": 0.20891879827751364
+    },
+    {
+     "label": "5-7 games",
+     "games": 193,
+     "pickAccuracy": 0.7875647668393783,
+     "marginMAE": 13.560723536499866,
+     "brier": 0.16365672499269038
+    },
+    {
+     "label": "8+ games",
+     "games": 233,
+     "pickAccuracy": 0.7510729613733905,
+     "marginMAE": 13.052585550195381,
+     "brier": 0.174097260451874
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2015,
+     "week": "14",
+     "date": "2015-12-05",
+     "favorite": "Baylor",
+     "underdog": "Texas",
+     "favoriteProb": 0.9153601760435444,
+     "projected": "52-27",
+     "final": "17-23"
+    },
+    {
+     "season": 2015,
+     "week": "14",
+     "date": "2015-12-05",
+     "favorite": "Georgia Southern",
+     "underdog": "Georgia State",
+     "favoriteProb": 0.8973161867457771,
+     "projected": "40-19",
+     "final": "7-34"
+    },
+    {
+     "season": 2015,
+     "week": "11",
+     "date": "2015-11-15",
+     "favorite": "Boise State",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8882026586856016,
+     "projected": "41-14",
+     "final": "24-31"
+    },
+    {
+     "season": 2015,
+     "week": "12",
+     "date": "2015-11-21",
+     "favorite": "Houston",
+     "underdog": "UConn",
+     "favoriteProb": 0.8685634065760764,
+     "projected": "31-13",
+     "final": "17-20"
+    },
+    {
+     "season": 2015,
+     "week": "10",
+     "date": "2015-11-06",
+     "favorite": "App State",
+     "underdog": "Arkansas State",
+     "favoriteProb": 0.8610141253567263,
+     "projected": "45-20",
+     "final": "27-40"
+    },
+    {
+     "season": 2015,
+     "week": "10",
+     "date": "2015-11-07",
+     "favorite": "Utah State",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8361838410112395,
+     "projected": "40-22",
+     "final": "13-14"
+    },
+    {
+     "season": 2015,
+     "week": "11",
+     "date": "2015-11-15",
+     "favorite": "Utah",
+     "underdog": "Arizona",
+     "favoriteProb": 0.8351735854627077,
+     "projected": "41-27",
+     "final": "30-37"
+    },
+    {
+     "season": 2015,
+     "week": "13",
+     "date": "2015-11-27",
+     "favorite": "Toledo",
+     "underdog": "Western Michigan",
+     "favoriteProb": 0.8312937432781291,
+     "projected": "37-24",
+     "final": "30-35"
+    },
+    {
+     "season": 2015,
+     "week": "11",
+     "date": "2015-11-15",
+     "favorite": "Stanford",
+     "underdog": "Oregon",
+     "favoriteProb": 0.8278726593827885,
+     "projected": "46-31",
+     "final": "36-38"
+    },
+    {
+     "season": 2015,
+     "week": "12",
+     "date": "2015-11-21",
+     "favorite": "Wisconsin",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.8228686632576285,
+     "projected": "18-5",
+     "final": "7-13"
+    },
+    {
+     "season": 2015,
+     "week": "12",
+     "date": "2015-11-21",
+     "favorite": "Louisiana",
+     "underdog": "New Mexico State",
+     "favoriteProb": 0.8126523066250841,
+     "projected": "45-31",
+     "final": "34-37"
+    },
+    {
+     "season": 2015,
+     "week": "9",
+     "date": "2015-10-31",
+     "favorite": "Nebraska",
+     "underdog": "Purdue",
+     "favoriteProb": 0.8123558599986501,
+     "projected": "38-19",
+     "final": "45-55"
+    },
+    {
+     "season": 2015,
+     "week": "10",
+     "date": "2015-11-04",
+     "favorite": "Toledo",
+     "underdog": "Northern Illinois",
+     "favoriteProb": 0.80588958448995,
+     "projected": "35-20",
+     "final": "27-32"
+    },
+    {
+     "season": 2015,
+     "week": "7",
+     "date": "2015-10-17",
+     "favorite": "Michigan",
+     "underdog": "Michigan State",
+     "favoriteProb": 0.8049125109855915,
+     "projected": "26-9",
+     "final": "23-27"
+    },
+    {
+     "season": 2015,
+     "week": "13",
+     "date": "2015-11-29",
+     "favorite": "Air Force",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8027952505227486,
+     "projected": "30-19",
+     "final": "35-47"
+    }
+   ]
+  },
+  "2016": {
+   "summary": {
+    "games": 678,
+    "pickAccuracy": 0.6799410029498525,
+    "marginMAE": 15.188225037882985,
+    "marginRMSE": 19.440320768281552,
+    "marginBias": 1.311806372438482,
+    "totalMAE": 15.859621912483933,
+    "brier": 0.2083492885251187,
+    "logLoss": 0.6049900611000893,
+    "calibrationError": 0.02138244291260157,
+    "homeWinRate": 0.5678466076696165,
+    "betterAdjRtgWinRate": 0.6873156342182891
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 176,
+     "predicted": 0.5587984658046875,
+     "actual": 0.5681818181818182
+    },
+    {
+     "bin": "60-70%",
+     "games": 177,
+     "predicted": 0.6524579661312723,
+     "actual": 0.6384180790960452
+    },
+    {
+     "bin": "70-80%",
+     "games": 182,
+     "predicted": 0.7469260020314603,
+     "actual": 0.7197802197802198
+    },
+    {
+     "bin": "80-90%",
+     "games": 127,
+     "predicted": 0.8426755899722345,
+     "actual": 0.8031496062992126
+    },
+    {
+     "bin": "90-100%",
+     "games": 16,
+     "predicted": 0.912472876566618,
+     "actual": 0.9375
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 126,
+     "pickAccuracy": 0.6825396825396826,
+     "marginMAE": 17.889802052466752,
+     "brier": 0.21507777246538023
+    },
+    {
+     "label": "3-4 games",
+     "games": 131,
+     "pickAccuracy": 0.6335877862595419,
+     "marginMAE": 15.203052371106532,
+     "brier": 0.2208307398660974
+    },
+    {
+     "label": "5-7 games",
+     "games": 190,
+     "pickAccuracy": 0.7421052631578947,
+     "marginMAE": 14.15903036148558,
+     "brier": 0.18413367328574587
+    },
+    {
+     "label": "8+ games",
+     "games": 231,
+     "pickAccuracy": 0.6536796536796536,
+     "marginMAE": 14.552752760937826,
+     "brier": 0.2175185863317841
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2016,
+     "week": "13",
+     "date": "2016-11-26",
+     "favorite": "Louisville",
+     "underdog": "Kentucky",
+     "favoriteProb": 0.922683787997945,
+     "projected": "50-21",
+     "final": "38-41"
+    },
+    {
+     "season": 2016,
+     "week": "12",
+     "date": "2016-11-19",
+     "favorite": "Texas",
+     "underdog": "Kansas",
+     "favoriteProb": 0.8976091525516575,
+     "projected": "46-22",
+     "final": "21-24"
+    },
+    {
+     "season": 2016,
+     "week": "Bowl",
+     "date": "2017-01-10",
+     "favorite": "Alabama",
+     "underdog": "Clemson",
+     "favoriteProb": 0.8948264144671867,
+     "projected": "36-19",
+     "final": "31-35"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-13",
+     "favorite": "Michigan",
+     "underdog": "Iowa",
+     "favoriteProb": 0.8680501264325677,
+     "projected": "35-14",
+     "final": "13-14"
+    },
+    {
+     "season": 2016,
+     "week": "13",
+     "date": "2016-11-25",
+     "favorite": "Louisiana Tech",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.8621938237311246,
+     "projected": "50-34",
+     "final": "24-39"
+    },
+    {
+     "season": 2016,
+     "week": "Bowl",
+     "date": "2016-12-31",
+     "favorite": "Michigan",
+     "underdog": "Florida State",
+     "favoriteProb": 0.8562041779605494,
+     "projected": "34-20",
+     "final": "32-33"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-12",
+     "favorite": "Clemson",
+     "underdog": "Pittsburgh",
+     "favoriteProb": 0.8519664383940315,
+     "projected": "45-27",
+     "final": "42-43"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-12",
+     "favorite": "Auburn",
+     "underdog": "Georgia",
+     "favoriteProb": 0.8509059704269976,
+     "projected": "30-12",
+     "final": "7-13"
+    },
+    {
+     "season": 2016,
+     "week": "12",
+     "date": "2016-11-18",
+     "favorite": "Louisville",
+     "underdog": "Houston",
+     "favoriteProb": 0.8505227750715767,
+     "projected": "44-28",
+     "final": "10-36"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-13",
+     "favorite": "Washington",
+     "underdog": "USC",
+     "favoriteProb": 0.847193949914858,
+     "projected": "41-24",
+     "final": "13-26"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-13",
+     "favorite": "Middle Tennessee",
+     "underdog": "Marshall",
+     "favoriteProb": 0.8464025331009192,
+     "projected": "48-30",
+     "final": "17-42"
+    },
+    {
+     "season": 2016,
+     "week": "11",
+     "date": "2016-11-10",
+     "favorite": "Akron",
+     "underdog": "Bowling Green",
+     "favoriteProb": 0.8398182112851318,
+     "projected": "45-29",
+     "final": "28-38"
+    },
+    {
+     "season": 2016,
+     "week": "8",
+     "date": "2016-10-23",
+     "favorite": "Ohio State",
+     "underdog": "Penn State",
+     "favoriteProb": 0.8337150657103645,
+     "projected": "45-20",
+     "final": "21-24"
+    },
+    {
+     "season": 2016,
+     "week": "10",
+     "date": "2016-11-05",
+     "favorite": "Southern Miss",
+     "underdog": "Charlotte",
+     "favoriteProb": 0.8293068897350442,
+     "projected": "43-25",
+     "final": "27-38"
+    },
+    {
+     "season": 2016,
+     "week": "Bowl",
+     "date": "2016-12-27",
+     "favorite": "Temple",
+     "underdog": "Wake Forest",
+     "favoriteProb": 0.829060328484601,
+     "projected": "23-10",
+     "final": "26-34"
+    }
+   ]
+  },
+  "2017": {
+   "summary": {
+    "games": 693,
+    "pickAccuracy": 0.6911976911976911,
+    "marginMAE": 14.245415756876739,
+    "marginRMSE": 18.00377275131452,
+    "marginBias": 0.9172291034796111,
+    "totalMAE": 16.70828811445124,
+    "brier": 0.1976376070875805,
+    "logLoss": 0.5772820545021956,
+    "calibrationError": 0.053317981909836776,
+    "homeWinRate": 0.5598845598845599,
+    "betterAdjRtgWinRate": 0.6753246753246753
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 204,
+     "predicted": 0.5572544453246736,
+     "actual": 0.5392156862745098
+    },
+    {
+     "bin": "60-70%",
+     "games": 176,
+     "predicted": 0.6516983794591866,
+     "actual": 0.7102272727272727
+    },
+    {
+     "bin": "70-80%",
+     "games": 180,
+     "predicted": 0.7491005973347588,
+     "actual": 0.6722222222222223
+    },
+    {
+     "bin": "80-90%",
+     "games": 119,
+     "predicted": 0.8488106198240877,
+     "actual": 0.9243697478991597
+    },
+    {
+     "bin": "90-100%",
+     "games": 14,
+     "predicted": 0.9186624542207015,
+     "actual": 0.9285714285714286
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 131,
+     "pickAccuracy": 0.6259541984732825,
+     "marginMAE": 17.745200342690293,
+     "brier": 0.22652414526970938
+    },
+    {
+     "label": "3-4 games",
+     "games": 136,
+     "pickAccuracy": 0.75,
+     "marginMAE": 13.38076934485842,
+     "brier": 0.18038561303142772
+    },
+    {
+     "label": "5-7 games",
+     "games": 188,
+     "pickAccuracy": 0.648936170212766,
+     "marginMAE": 14.134034865520436,
+     "brier": 0.21333696219412443
+    },
+    {
+     "label": "8+ games",
+     "games": 238,
+     "pickAccuracy": 0.726890756302521,
+     "marginMAE": 12.901128945397332,
+     "brier": 0.17919498494366293
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2017,
+     "week": "13",
+     "date": "2017-11-25",
+     "favorite": "Wyoming",
+     "underdog": "San Jos\u00e9 State",
+     "favoriteProb": 0.918755869239203,
+     "projected": "36-9",
+     "final": "17-20"
+    },
+    {
+     "season": 2017,
+     "week": "13",
+     "date": "2017-11-24",
+     "favorite": "Mississippi State",
+     "underdog": "Ole Miss",
+     "favoriteProb": 0.8741714407227338,
+     "projected": "41-23",
+     "final": "28-31"
+    },
+    {
+     "season": 2017,
+     "week": "13",
+     "date": "2017-11-24",
+     "favorite": "Miami",
+     "underdog": "Pittsburgh",
+     "favoriteProb": 0.8601334153420672,
+     "projected": "32-15",
+     "final": "14-24"
+    },
+    {
+     "season": 2017,
+     "week": "10",
+     "date": "2017-11-04",
+     "favorite": "Penn State",
+     "underdog": "Michigan State",
+     "favoriteProb": 0.8461762391587594,
+     "projected": "29-11",
+     "final": "24-27"
+    },
+    {
+     "season": 2017,
+     "week": "13",
+     "date": "2017-11-25",
+     "favorite": "Texas",
+     "underdog": "Texas Tech",
+     "favoriteProb": 0.842438595231101,
+     "projected": "39-25",
+     "final": "23-27"
+    },
+    {
+     "season": 2017,
+     "week": "12",
+     "date": "2017-11-18",
+     "favorite": "Oklahoma State",
+     "underdog": "Kansas State",
+     "favoriteProb": 0.8358894786431101,
+     "projected": "45-30",
+     "final": "40-45"
+    },
+    {
+     "season": 2017,
+     "week": "12",
+     "date": "2017-11-15",
+     "favorite": "Ohio",
+     "underdog": "Akron",
+     "favoriteProb": 0.8235246628098843,
+     "projected": "34-21",
+     "final": "34-37"
+    },
+    {
+     "season": 2017,
+     "week": "10",
+     "date": "2017-11-04",
+     "favorite": "Ohio State",
+     "underdog": "Iowa",
+     "favoriteProb": 0.8153209895733324,
+     "projected": "32-18",
+     "final": "24-55"
+    },
+    {
+     "season": 2017,
+     "week": "9",
+     "date": "2017-10-28",
+     "favorite": "South Florida",
+     "underdog": "Houston",
+     "favoriteProb": 0.8087240892902143,
+     "projected": "37-19",
+     "final": "24-28"
+    },
+    {
+     "season": 2017,
+     "week": "7",
+     "date": "2017-10-15",
+     "favorite": "Washington",
+     "underdog": "Arizona State",
+     "favoriteProb": 0.8008880992206906,
+     "projected": "43-19",
+     "final": "7-13"
+    },
+    {
+     "season": 2017,
+     "week": "11",
+     "date": "2017-11-12",
+     "favorite": "Florida International",
+     "underdog": "Old Dominion",
+     "favoriteProb": 0.7998365501989875,
+     "projected": "30-15",
+     "final": "30-37"
+    },
+    {
+     "season": 2017,
+     "week": "7",
+     "date": "2017-10-13",
+     "favorite": "Clemson",
+     "underdog": "Syracuse",
+     "favoriteProb": 0.798972637704922,
+     "projected": "34-11",
+     "final": "24-27"
+    },
+    {
+     "season": 2017,
+     "week": "7",
+     "date": "2017-10-14",
+     "favorite": "Washington State",
+     "underdog": "California",
+     "favoriteProb": 0.797129633426304,
+     "projected": "42-19",
+     "final": "3-37"
+    },
+    {
+     "season": 2017,
+     "week": "11",
+     "date": "2017-11-11",
+     "favorite": "Arkansas State",
+     "underdog": "South Alabama",
+     "favoriteProb": 0.7950020953204446,
+     "projected": "36-20",
+     "final": "19-24"
+    },
+    {
+     "season": 2017,
+     "week": "9",
+     "date": "2017-10-28",
+     "favorite": "Colorado State",
+     "underdog": "Air Force",
+     "favoriteProb": 0.7904413378758697,
+     "projected": "45-30",
+     "final": "28-45"
+    }
+   ]
+  },
+  "2018": {
+   "summary": {
+    "games": 689,
+    "pickAccuracy": 0.714078374455733,
+    "marginMAE": 14.777556781909059,
+    "marginRMSE": 18.894536108800857,
+    "marginBias": 0.7033009944996246,
+    "totalMAE": 15.477494175918915,
+    "brier": 0.19773892457828615,
+    "logLoss": 0.5782054448509523,
+    "calibrationError": 0.053297610587967344,
+    "homeWinRate": 0.5921625544267054,
+    "betterAdjRtgWinRate": 0.6865021770682148
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 191,
+     "predicted": 0.5632625503661424,
+     "actual": 0.6596858638743456
+    },
+    {
+     "bin": "60-70%",
+     "games": 158,
+     "predicted": 0.6534417676604923,
+     "actual": 0.6329113924050633
+    },
+    {
+     "bin": "70-80%",
+     "games": 183,
+     "predicted": 0.7504633238842935,
+     "actual": 0.6939890710382514
+    },
+    {
+     "bin": "80-90%",
+     "games": 137,
+     "predicted": 0.8464249146342964,
+     "actual": 0.8686131386861314
+    },
+    {
+     "bin": "90-100%",
+     "games": 20,
+     "predicted": 0.9156586720621103,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 135,
+     "pickAccuracy": 0.6888888888888889,
+     "marginMAE": 17.546921317127406,
+     "brier": 0.22537331708979677
+    },
+    {
+     "label": "3-4 games",
+     "games": 128,
+     "pickAccuracy": 0.7109375,
+     "marginMAE": 16.766690695554672,
+     "brier": 0.20168557011116633
+    },
+    {
+     "label": "5-7 games",
+     "games": 192,
+     "pickAccuracy": 0.7395833333333334,
+     "marginMAE": 13.322260322428741,
+     "brier": 0.18376585381109756
+    },
+    {
+     "label": "8+ games",
+     "games": 234,
+     "pickAccuracy": 0.7094017094017094,
+     "marginMAE": 13.28586262387104,
+     "brier": 0.19110224068955792
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2018,
+     "week": "Bowl",
+     "date": "2019-01-02",
+     "favorite": "Georgia",
+     "underdog": "Texas",
+     "favoriteProb": 0.8967019364962554,
+     "projected": "38-21",
+     "final": "21-28"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-10",
+     "favorite": "North Texas",
+     "underdog": "Old Dominion",
+     "favoriteProb": 0.8829281072298691,
+     "projected": "45-20",
+     "final": "31-34"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-11",
+     "favorite": "San Diego State",
+     "underdog": "UNLV",
+     "favoriteProb": 0.8702101141090206,
+     "projected": "37-16",
+     "final": "24-27"
+    },
+    {
+     "season": 2018,
+     "week": "10",
+     "date": "2018-11-03",
+     "favorite": "Houston",
+     "underdog": "SMU",
+     "favoriteProb": 0.8587915042074473,
+     "projected": "53-29",
+     "final": "31-45"
+    },
+    {
+     "season": 2018,
+     "week": "9",
+     "date": "2018-10-27",
+     "favorite": "Colorado",
+     "underdog": "Oregon State",
+     "favoriteProb": 0.8468034369435331,
+     "projected": "54-18",
+     "final": "34-41"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-10",
+     "favorite": "Central Michigan",
+     "underdog": "Bowling Green",
+     "favoriteProb": 0.844000017960708,
+     "projected": "37-20",
+     "final": "13-24"
+    },
+    {
+     "season": 2018,
+     "week": "13",
+     "date": "2018-11-24",
+     "favorite": "Florida Atlantic",
+     "underdog": "Charlotte",
+     "favoriteProb": 0.8416235676871578,
+     "projected": "34-20",
+     "final": "24-27"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-10",
+     "favorite": "Purdue",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.8394916454575337,
+     "projected": "38-23",
+     "final": "10-41"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-10",
+     "favorite": "Iowa",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.8390060563070759,
+     "projected": "29-13",
+     "final": "10-14"
+    },
+    {
+     "season": 2018,
+     "week": "13",
+     "date": "2018-11-25",
+     "favorite": "Nevada",
+     "underdog": "UNLV",
+     "favoriteProb": 0.8363432505697755,
+     "projected": "40-27",
+     "final": "29-34"
+    },
+    {
+     "season": 2018,
+     "week": "12",
+     "date": "2018-11-17",
+     "favorite": "Akron",
+     "underdog": "Bowling Green",
+     "favoriteProb": 0.83304047350878,
+     "projected": "37-21",
+     "final": "6-21"
+    },
+    {
+     "season": 2018,
+     "week": "11",
+     "date": "2018-11-09",
+     "favorite": "NC State",
+     "underdog": "Wake Forest",
+     "favoriteProb": 0.8262999249854296,
+     "projected": "46-29",
+     "final": "23-27"
+    },
+    {
+     "season": 2018,
+     "week": "13",
+     "date": "2018-11-24",
+     "favorite": "Duke",
+     "underdog": "Wake Forest",
+     "favoriteProb": 0.8240120115209284,
+     "projected": "36-23",
+     "final": "7-59"
+    },
+    {
+     "season": 2018,
+     "week": "10",
+     "date": "2018-11-03",
+     "favorite": "Georgia Southern",
+     "underdog": "UL Monroe",
+     "favoriteProb": 0.8187995144190293,
+     "projected": "34-18",
+     "final": "25-44"
+    },
+    {
+     "season": 2018,
+     "week": "Bowl",
+     "date": "2018-12-29",
+     "favorite": "Arkansas State",
+     "underdog": "Nevada",
+     "favoriteProb": 0.8167778293965499,
+     "projected": "29-29",
+     "final": "13-16"
+    }
+   ]
+  },
+  "2019": {
+   "summary": {
+    "games": 695,
+    "pickAccuracy": 0.7035971223021583,
+    "marginMAE": 14.418447211510799,
+    "marginRMSE": 18.708563622642238,
+    "marginBias": 1.4422141322907287,
+    "totalMAE": 15.154764485413384,
+    "brier": 0.19518963113127585,
+    "logLoss": 0.572784575162727,
+    "calibrationError": 0.013083578161012799,
+    "homeWinRate": 0.5841726618705037,
+    "betterAdjRtgWinRate": 0.697841726618705
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 175,
+     "predicted": 0.5581426063729847,
+     "actual": 0.5542857142857143
+    },
+    {
+     "bin": "60-70%",
+     "games": 199,
+     "predicted": 0.6509186349510113,
+     "actual": 0.6482412060301508
+    },
+    {
+     "bin": "70-80%",
+     "games": 179,
+     "predicted": 0.7472940526051919,
+     "actual": 0.7597765363128491
+    },
+    {
+     "bin": "80-90%",
+     "games": 123,
+     "predicted": 0.8452393323679032,
+     "actual": 0.8780487804878049
+    },
+    {
+     "bin": "90-100%",
+     "games": 19,
+     "predicted": 0.9149791763704339,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 137,
+     "pickAccuracy": 0.6496350364963503,
+     "marginMAE": 19.439205340319095,
+     "brier": 0.2294243387429946
+    },
+    {
+     "label": "3-4 games",
+     "games": 127,
+     "pickAccuracy": 0.6771653543307087,
+     "marginMAE": 14.151109193445418,
+     "brier": 0.2027872116483957
+    },
+    {
+     "label": "5-7 games",
+     "games": 192,
+     "pickAccuracy": 0.6979166666666666,
+     "marginMAE": 14.276128096411997,
+     "brier": 0.19860762940756152
+    },
+    {
+     "label": "8+ games",
+     "games": 239,
+     "pickAccuracy": 0.7531380753138075,
+     "marginMAE": 11.796829365262003,
+     "brier": 0.1687825041960184
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2019,
+     "week": "14",
+     "date": "2019-11-30",
+     "favorite": "Illinois",
+     "underdog": "Northwestern",
+     "favoriteProb": 0.8841593864292017,
+     "projected": "27-10",
+     "final": "10-29"
+    },
+    {
+     "season": 2019,
+     "week": "12",
+     "date": "2019-11-16",
+     "favorite": "Kansas State",
+     "underdog": "West Virginia",
+     "favoriteProb": 0.8738822846801885,
+     "projected": "37-15",
+     "final": "20-24"
+    },
+    {
+     "season": 2019,
+     "week": "14",
+     "date": "2019-11-29",
+     "favorite": "TCU",
+     "underdog": "West Virginia",
+     "favoriteProb": 0.8675120607951922,
+     "projected": "36-20",
+     "final": "17-20"
+    },
+    {
+     "season": 2019,
+     "week": "14",
+     "date": "2019-11-29",
+     "favorite": "Arkansas State",
+     "underdog": "South Alabama",
+     "favoriteProb": 0.8631819699055996,
+     "projected": "38-22",
+     "final": "30-34"
+    },
+    {
+     "season": 2019,
+     "week": "11",
+     "date": "2019-11-09",
+     "favorite": "UCF",
+     "underdog": "Tulsa",
+     "favoriteProb": 0.8596514413279889,
+     "projected": "45-26",
+     "final": "31-34"
+    },
+    {
+     "season": 2019,
+     "week": "11",
+     "date": "2019-11-10",
+     "favorite": "San Diego State",
+     "underdog": "Nevada",
+     "favoriteProb": 0.8561115687290297,
+     "projected": "32-9",
+     "final": "13-17"
+    },
+    {
+     "season": 2019,
+     "week": "8",
+     "date": "2019-10-19",
+     "favorite": "Wisconsin",
+     "underdog": "Illinois",
+     "favoriteProb": 0.8477424391055615,
+     "projected": "46-7",
+     "final": "23-24"
+    },
+    {
+     "season": 2019,
+     "week": "12",
+     "date": "2019-11-16",
+     "favorite": "Duke",
+     "underdog": "Syracuse",
+     "favoriteProb": 0.8404129094005587,
+     "projected": "35-18",
+     "final": "6-49"
+    },
+    {
+     "season": 2019,
+     "week": "13",
+     "date": "2019-11-24",
+     "favorite": "Oregon",
+     "underdog": "Arizona State",
+     "favoriteProb": 0.8390629273138268,
+     "projected": "32-17",
+     "final": "28-31"
+    },
+    {
+     "season": 2019,
+     "week": "14",
+     "date": "2019-11-30",
+     "favorite": "Alabama",
+     "underdog": "Auburn",
+     "favoriteProb": 0.8372332609191695,
+     "projected": "37-23",
+     "final": "45-48"
+    },
+    {
+     "season": 2019,
+     "week": "13",
+     "date": "2019-11-24",
+     "favorite": "Fresno State",
+     "underdog": "Nevada",
+     "favoriteProb": 0.8366411285924187,
+     "projected": "38-24",
+     "final": "28-35"
+    },
+    {
+     "season": 2019,
+     "week": "10",
+     "date": "2019-11-01",
+     "favorite": "App State",
+     "underdog": "Georgia Southern",
+     "favoriteProb": 0.8287733959936243,
+     "projected": "42-19",
+     "final": "21-24"
+    },
+    {
+     "season": 2019,
+     "week": "8",
+     "date": "2019-10-19",
+     "favorite": "Missouri",
+     "underdog": "Vanderbilt",
+     "favoriteProb": 0.8133156197240684,
+     "projected": "45-10",
+     "final": "14-21"
+    },
+    {
+     "season": 2019,
+     "week": "9",
+     "date": "2019-10-26",
+     "favorite": "Iowa State",
+     "underdog": "Oklahoma State",
+     "favoriteProb": 0.8073647633902916,
+     "projected": "45-27",
+     "final": "27-34"
+    },
+    {
+     "season": 2019,
+     "week": "13",
+     "date": "2019-11-24",
+     "favorite": "Washington",
+     "underdog": "Colorado",
+     "favoriteProb": 0.8061332442002582,
+     "projected": "33-21",
+     "final": "14-20"
+    }
+   ]
+  },
+  "2020": {
+   "summary": {
+    "games": 451,
+    "pickAccuracy": 0.6940133037694013,
+    "marginMAE": 17.72731396590583,
+    "marginRMSE": 22.742023502405075,
+    "marginBias": -1.6356713614100187,
+    "totalMAE": 16.915304693871146,
+    "brier": 0.20612186827675874,
+    "logLoss": 0.5999418225691773,
+    "calibrationError": 0.04095607824669538,
+    "homeWinRate": 0.5609756097560976,
+    "betterAdjRtgWinRate": 0.6430155210643016
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 132,
+     "predicted": 0.5633649873633567,
+     "actual": 0.6439393939393939
+    },
+    {
+     "bin": "60-70%",
+     "games": 140,
+     "predicted": 0.6535440328381142,
+     "actual": 0.6285714285714286
+    },
+    {
+     "bin": "70-80%",
+     "games": 115,
+     "predicted": 0.7425788098807606,
+     "actual": 0.7304347826086957
+    },
+    {
+     "bin": "80-90%",
+     "games": 59,
+     "predicted": 0.8414615824831483,
+     "actual": 0.8813559322033898
+    },
+    {
+     "bin": "90-100%",
+     "games": 5,
+     "predicted": 0.9177750508209972,
+     "actual": 0.8
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 134,
+     "pickAccuracy": 0.6716417910447762,
+     "marginMAE": 18.445784097704543,
+     "brier": 0.22449314388558664
+    },
+    {
+     "label": "3-4 games",
+     "games": 125,
+     "pickAccuracy": 0.616,
+     "marginMAE": 19.423487147229856,
+     "brier": 0.2288866091353973
+    },
+    {
+     "label": "5-7 games",
+     "games": 138,
+     "pickAccuracy": 0.782608695652174,
+     "marginMAE": 15.42254019059201,
+     "brier": 0.16698575329747492
+    },
+    {
+     "label": "8+ games",
+     "games": 54,
+     "pickAccuracy": 0.7037037037037037,
+     "marginMAE": 17.908094256031315,
+     "brier": 0.20785224472543293
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2020,
+     "week": "Bowl",
+     "date": "2020-12-31",
+     "favorite": "Florida",
+     "underdog": "Oklahoma",
+     "favoriteProb": 0.9074219130453485,
+     "projected": "54-25",
+     "final": "20-55"
+    },
+    {
+     "season": 2020,
+     "week": "Bowl",
+     "date": "2020-12-27",
+     "favorite": "Coastal Carolina",
+     "underdog": "Liberty",
+     "favoriteProb": 0.8875738473345913,
+     "projected": "42-14",
+     "final": "34-37"
+    },
+    {
+     "season": 2020,
+     "week": "15",
+     "date": "2020-12-13",
+     "favorite": "Florida",
+     "underdog": "LSU",
+     "favoriteProb": 0.8734667749436958,
+     "projected": "48-25",
+     "final": "34-37"
+    },
+    {
+     "season": 2020,
+     "week": "15",
+     "date": "2020-12-10",
+     "favorite": "Florida Atlantic",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.8562233747491084,
+     "projected": "28-5",
+     "final": "31-45"
+    },
+    {
+     "season": 2020,
+     "week": "12",
+     "date": "2020-11-21",
+     "favorite": "Troy",
+     "underdog": "Middle Tennessee",
+     "favoriteProb": 0.8357731470121661,
+     "projected": "41-15",
+     "final": "17-20"
+    },
+    {
+     "season": 2020,
+     "week": "15",
+     "date": "2020-12-12",
+     "favorite": "Duke",
+     "underdog": "Florida State",
+     "favoriteProb": 0.827912974623783,
+     "projected": "39-21",
+     "final": "35-56"
+    },
+    {
+     "season": 2020,
+     "week": "14",
+     "date": "2020-12-05",
+     "favorite": "BYU",
+     "underdog": "Coastal Carolina",
+     "favoriteProb": 0.8096431508179642,
+     "projected": "28-28",
+     "final": "17-22"
+    },
+    {
+     "season": 2020,
+     "week": "14",
+     "date": "2020-12-05",
+     "favorite": "Illinois",
+     "underdog": "Iowa",
+     "favoriteProb": 0.801296858214767,
+     "projected": "35-10",
+     "final": "21-35"
+    },
+    {
+     "season": 2020,
+     "week": "Bowl",
+     "date": "2021-01-03",
+     "favorite": "North Carolina",
+     "underdog": "Texas A&M",
+     "favoriteProb": 0.7996496687712028,
+     "projected": "39-27",
+     "final": "27-41"
+    },
+    {
+     "season": 2020,
+     "week": "16",
+     "date": "2020-12-19",
+     "favorite": "USC",
+     "underdog": "Oregon",
+     "favoriteProb": 0.7979927940294667,
+     "projected": "44-21",
+     "final": "24-31"
+    },
+    {
+     "season": 2020,
+     "week": "15",
+     "date": "2020-12-12",
+     "favorite": "Miami",
+     "underdog": "North Carolina",
+     "favoriteProb": 0.7907932274287949,
+     "projected": "41-30",
+     "final": "26-62"
+    },
+    {
+     "season": 2020,
+     "week": "16",
+     "date": "2020-12-19",
+     "favorite": "Buffalo",
+     "underdog": "Ball State",
+     "favoriteProb": 0.7885930416888352,
+     "projected": "48-28",
+     "final": "28-38"
+    },
+    {
+     "season": 2020,
+     "week": "15",
+     "date": "2020-12-12",
+     "favorite": "Maryland",
+     "underdog": "Rutgers",
+     "favoriteProb": 0.7753210387726868,
+     "projected": "69-0",
+     "final": "24-27"
+    },
+    {
+     "season": 2020,
+     "week": "13",
+     "date": "2020-11-28",
+     "favorite": "Northwestern",
+     "underdog": "Michigan State",
+     "favoriteProb": 0.7747038116305799,
+     "projected": "44-0",
+     "final": "20-29"
+    },
+    {
+     "season": 2020,
+     "week": "13",
+     "date": "2020-11-28",
+     "favorite": "SMU",
+     "underdog": "East Carolina",
+     "favoriteProb": 0.7721026962888043,
+     "projected": "42-31",
+     "final": "38-52"
+    }
+   ]
+  },
+  "2021": {
+   "summary": {
+    "games": 693,
+    "pickAccuracy": 0.6608946608946609,
+    "marginMAE": 14.969854908804544,
+    "marginRMSE": 18.6832687330991,
+    "marginBias": -0.4019988481004849,
+    "totalMAE": 15.357245466717451,
+    "brier": 0.20944598145938664,
+    "logLoss": 0.6033987308568971,
+    "calibrationError": 0.04511660536072198,
+    "homeWinRate": 0.5670995670995671,
+    "betterAdjRtgWinRate": 0.6479076479076479
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 196,
+     "predicted": 0.5608565783702317,
+     "actual": 0.5255102040816326
+    },
+    {
+     "bin": "60-70%",
+     "games": 191,
+     "predicted": 0.6500517006184903,
+     "actual": 0.6230366492146597
+    },
+    {
+     "bin": "70-80%",
+     "games": 163,
+     "predicted": 0.7427126084592159,
+     "actual": 0.6625766871165644
+    },
+    {
+     "bin": "80-90%",
+     "games": 130,
+     "predicted": 0.8462469344489356,
+     "actual": 0.8846153846153846
+    },
+    {
+     "bin": "90-100%",
+     "games": 13,
+     "predicted": 0.9132315664774844,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 132,
+     "pickAccuracy": 0.6287878787878788,
+     "marginMAE": 19.827133319889946,
+     "brier": 0.22697560262200492
+    },
+    {
+     "label": "3-4 games",
+     "games": 135,
+     "pickAccuracy": 0.6296296296296297,
+     "marginMAE": 14.537311182209045,
+     "brier": 0.22612550211808766
+    },
+    {
+     "label": "5-7 games",
+     "games": 186,
+     "pickAccuracy": 0.6720430107526881,
+     "marginMAE": 13.237764048445687,
+     "brier": 0.2080816733613028
+    },
+    {
+     "label": "8+ games",
+     "games": 240,
+     "pickAccuracy": 0.6875,
+     "marginMAE": 13.88402804569566,
+     "brier": 0.1914797982254423
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2021,
+     "week": "11",
+     "date": "2021-11-14",
+     "favorite": "Texas",
+     "underdog": "Kansas",
+     "favoriteProb": 0.8964969546581796,
+     "projected": "55-18",
+     "final": "56-57"
+    },
+    {
+     "season": 2021,
+     "week": "12",
+     "date": "2021-11-20",
+     "favorite": "Louisiana Tech",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.8847520420464483,
+     "projected": "35-14",
+     "final": "19-35"
+    },
+    {
+     "season": 2021,
+     "week": "11",
+     "date": "2021-11-13",
+     "favorite": "Coastal Carolina",
+     "underdog": "Georgia State",
+     "favoriteProb": 0.8769725535004214,
+     "projected": "40-17",
+     "final": "40-42"
+    },
+    {
+     "season": 2021,
+     "week": "Bowl",
+     "date": "2021-12-27",
+     "favorite": "Nevada",
+     "underdog": "Western Michigan",
+     "favoriteProb": 0.8731654331781651,
+     "projected": "42-27",
+     "final": "24-52"
+    },
+    {
+     "season": 2021,
+     "week": "13",
+     "date": "2021-11-27",
+     "favorite": "UTSA",
+     "underdog": "North Texas",
+     "favoriteProb": 0.8619772857881656,
+     "projected": "37-21",
+     "final": "23-45"
+    },
+    {
+     "season": 2021,
+     "week": "11",
+     "date": "2021-11-10",
+     "favorite": "Eastern Michigan",
+     "underdog": "Ohio",
+     "favoriteProb": 0.8471246744252094,
+     "projected": "40-23",
+     "final": "26-34"
+    },
+    {
+     "season": 2021,
+     "week": "15",
+     "date": "2021-12-11",
+     "favorite": "Army",
+     "underdog": "Navy",
+     "favoriteProb": 0.843698022338115,
+     "projected": "32-18",
+     "final": "13-17"
+    },
+    {
+     "season": 2021,
+     "week": "9",
+     "date": "2021-10-30",
+     "favorite": "Pittsburgh",
+     "underdog": "Miami",
+     "favoriteProb": 0.8367864322625879,
+     "projected": "47-22",
+     "final": "34-38"
+    },
+    {
+     "season": 2021,
+     "week": "10",
+     "date": "2021-11-06",
+     "favorite": "Minnesota",
+     "underdog": "Illinois",
+     "favoriteProb": 0.8159427221451161,
+     "projected": "24-10",
+     "final": "6-14"
+    },
+    {
+     "season": 2021,
+     "week": "Bowl",
+     "date": "2021-12-17",
+     "favorite": "Toledo",
+     "underdog": "Middle Tennessee",
+     "favoriteProb": 0.8138024600341115,
+     "projected": "33-21",
+     "final": "24-31"
+    },
+    {
+     "season": 2021,
+     "week": "13",
+     "date": "2021-11-27",
+     "favorite": "SMU",
+     "underdog": "Tulsa",
+     "favoriteProb": 0.8121739240160676,
+     "projected": "39-27",
+     "final": "31-34"
+    },
+    {
+     "season": 2021,
+     "week": "8",
+     "date": "2021-10-23",
+     "favorite": "UAB",
+     "underdog": "Rice",
+     "favoriteProb": 0.8110795846081725,
+     "projected": "38-6",
+     "final": "24-30"
+    },
+    {
+     "season": 2021,
+     "week": "8",
+     "date": "2021-10-23",
+     "favorite": "Penn State",
+     "underdog": "Illinois",
+     "favoriteProb": 0.8043796989504812,
+     "projected": "27-1",
+     "final": "18-20"
+    },
+    {
+     "season": 2021,
+     "week": "Bowl",
+     "date": "2021-12-22",
+     "favorite": "UTSA",
+     "underdog": "San Diego State",
+     "favoriteProb": 0.8015432497276896,
+     "projected": "26-26",
+     "final": "24-38"
+    },
+    {
+     "season": 2021,
+     "week": "8",
+     "date": "2021-10-23",
+     "favorite": "Wyoming",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8006876371652423,
+     "projected": "31-7",
+     "final": "3-14"
+    }
+   ]
+  },
+  "2022": {
+   "summary": {
+    "games": 694,
+    "pickAccuracy": 0.6844380403458213,
+    "marginMAE": 14.341301741329753,
+    "marginRMSE": 18.181874407125786,
+    "marginBias": -0.3392252906234696,
+    "totalMAE": 14.612039621098065,
+    "brier": 0.2107610957956394,
+    "logLoss": 0.610670770860534,
+    "calibrationError": 0.035106086479293634,
+    "homeWinRate": 0.5677233429394812,
+    "betterAdjRtgWinRate": 0.6426512968299711
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 187,
+     "predicted": 0.5607009059021039,
+     "actual": 0.6203208556149733
+    },
+    {
+     "bin": "60-70%",
+     "games": 209,
+     "predicted": 0.6501939820975012,
+     "actual": 0.6172248803827751
+    },
+    {
+     "bin": "70-80%",
+     "games": 177,
+     "predicted": 0.7470913891597385,
+     "actual": 0.7344632768361582
+    },
+    {
+     "bin": "80-90%",
+     "games": 113,
+     "predicted": 0.8444592327026226,
+     "actual": 0.8141592920353983
+    },
+    {
+     "bin": "90-100%",
+     "games": 8,
+     "predicted": 0.9168647518405774,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 131,
+     "pickAccuracy": 0.648854961832061,
+     "marginMAE": 18.816466809608247,
+     "brier": 0.23097063392448153
+    },
+    {
+     "label": "3-4 games",
+     "games": 129,
+     "pickAccuracy": 0.751937984496124,
+     "marginMAE": 13.877798702477886,
+     "brier": 0.20817783544511956
+    },
+    {
+     "label": "5-7 games",
+     "games": 196,
+     "pickAccuracy": 0.6377551020408163,
+     "marginMAE": 13.310655833501325,
+     "brier": 0.21074706908148758
+    },
+    {
+     "label": "8+ games",
+     "games": 238,
+     "pickAccuracy": 0.7058823529411765,
+     "marginMAE": 12.97807428755571,
+     "brier": 0.20104908035997757
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2022,
+     "week": "13",
+     "date": "2022-11-26",
+     "favorite": "Liberty",
+     "underdog": "New Mexico State",
+     "favoriteProb": 0.898298279936161,
+     "projected": "34-10",
+     "final": "14-49"
+    },
+    {
+     "season": 2022,
+     "week": "12",
+     "date": "2022-11-19",
+     "favorite": "North Carolina",
+     "underdog": "Georgia Tech",
+     "favoriteProb": 0.8885316683072584,
+     "projected": "42-20",
+     "final": "17-21"
+    },
+    {
+     "season": 2022,
+     "week": "12",
+     "date": "2022-11-20",
+     "favorite": "Tennessee",
+     "underdog": "South Carolina",
+     "favoriteProb": 0.8823381814109007,
+     "projected": "44-23",
+     "final": "38-63"
+    },
+    {
+     "season": 2022,
+     "week": "13",
+     "date": "2022-11-25",
+     "favorite": "Iowa",
+     "underdog": "Nebraska",
+     "favoriteProb": 0.8817376954971665,
+     "projected": "24-6",
+     "final": "17-24"
+    },
+    {
+     "season": 2022,
+     "week": "12",
+     "date": "2022-11-16",
+     "favorite": "Toledo",
+     "underdog": "Bowling Green",
+     "favoriteProb": 0.8777218856910561,
+     "projected": "39-19",
+     "final": "35-42"
+    },
+    {
+     "season": 2022,
+     "week": "11",
+     "date": "2022-11-12",
+     "favorite": "NC State",
+     "underdog": "Boston College",
+     "favoriteProb": 0.8723527246115961,
+     "projected": "29-7",
+     "final": "20-21"
+    },
+    {
+     "season": 2022,
+     "week": "12",
+     "date": "2022-11-19",
+     "favorite": "Liberty",
+     "underdog": "Virginia Tech",
+     "favoriteProb": 0.8667310996660877,
+     "projected": "30-13",
+     "final": "22-23"
+    },
+    {
+     "season": 2022,
+     "week": "11",
+     "date": "2022-11-13",
+     "favorite": "UCLA",
+     "underdog": "Arizona",
+     "favoriteProb": 0.8541879317775498,
+     "projected": "50-32",
+     "final": "28-34"
+    },
+    {
+     "season": 2022,
+     "week": "13",
+     "date": "2022-11-25",
+     "favorite": "Toledo",
+     "underdog": "Western Michigan",
+     "favoriteProb": 0.8489104978511699,
+     "projected": "34-19",
+     "final": "14-20"
+    },
+    {
+     "season": 2022,
+     "week": "13",
+     "date": "2022-11-27",
+     "favorite": "Houston",
+     "underdog": "Tulsa",
+     "favoriteProb": 0.8488790441079752,
+     "projected": "48-33",
+     "final": "30-37"
+    },
+    {
+     "season": 2022,
+     "week": "10",
+     "date": "2022-11-05",
+     "favorite": "Illinois",
+     "underdog": "Michigan State",
+     "favoriteProb": 0.846708967096342,
+     "projected": "27-6",
+     "final": "15-23"
+    },
+    {
+     "season": 2022,
+     "week": "12",
+     "date": "2022-11-19",
+     "favorite": "UCF",
+     "underdog": "Navy",
+     "favoriteProb": 0.8435100909277786,
+     "projected": "34-18",
+     "final": "14-17"
+    },
+    {
+     "season": 2022,
+     "week": "11",
+     "date": "2022-11-12",
+     "favorite": "Georgia State",
+     "underdog": "UL Monroe",
+     "favoriteProb": 0.8418598203582546,
+     "projected": "43-26",
+     "final": "28-31"
+    },
+    {
+     "season": 2022,
+     "week": "9",
+     "date": "2022-10-29",
+     "favorite": "Western Kentucky",
+     "underdog": "North Texas",
+     "favoriteProb": 0.8397819385985202,
+     "projected": "46-26",
+     "final": "13-40"
+    },
+    {
+     "season": 2022,
+     "week": "11",
+     "date": "2022-11-12",
+     "favorite": "Illinois",
+     "underdog": "Purdue",
+     "favoriteProb": 0.8363756900906245,
+     "projected": "25-9",
+     "final": "24-31"
+    }
+   ]
+  },
+  "2023": {
+   "summary": {
+    "games": 713,
+    "pickAccuracy": 0.6984572230014026,
+    "marginMAE": 14.506155217266542,
+    "marginRMSE": 18.21338234180438,
+    "marginBias": 0.49922384661541147,
+    "totalMAE": 15.044865722883566,
+    "brier": 0.20459568561196367,
+    "logLoss": 0.5953832360648729,
+    "calibrationError": 0.031556343959851296,
+    "homeWinRate": 0.5638148667601683,
+    "betterAdjRtgWinRate": 0.664796633941094
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 190,
+     "predicted": 0.561317506380093,
+     "actual": 0.631578947368421
+    },
+    {
+     "bin": "60-70%",
+     "games": 211,
+     "predicted": 0.6478910424699467,
+     "actual": 0.6445497630331753
+    },
+    {
+     "bin": "70-80%",
+     "games": 184,
+     "predicted": 0.7473492063167884,
+     "actual": 0.7119565217391305
+    },
+    {
+     "bin": "80-90%",
+     "games": 113,
+     "predicted": 0.844483368233473,
+     "actual": 0.8495575221238938
+    },
+    {
+     "bin": "90-100%",
+     "games": 15,
+     "predicted": 0.9093762571649124,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 134,
+     "pickAccuracy": 0.6940298507462687,
+     "marginMAE": 16.694133604732052,
+     "brier": 0.21946618763919942
+    },
+    {
+     "label": "3-4 games",
+     "games": 138,
+     "pickAccuracy": 0.6884057971014492,
+     "marginMAE": 14.69553567137165,
+     "brier": 0.20929648785541144
+    },
+    {
+     "label": "5-7 games",
+     "games": 192,
+     "pickAccuracy": 0.6927083333333334,
+     "marginMAE": 14.14746260181172,
+     "brier": 0.20751107702674731
+    },
+    {
+     "label": "8+ games",
+     "games": 249,
+     "pickAccuracy": 0.7108433734939759,
+     "marginMAE": 13.500313352127753,
+     "brier": 0.19173980957628559
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2023,
+     "week": "12",
+     "date": "2023-11-19",
+     "favorite": "Fresno State",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8884687320489304,
+     "projected": "42-21",
+     "final": "17-25"
+    },
+    {
+     "season": 2023,
+     "week": "Bowl",
+     "date": "2023-12-30",
+     "favorite": "Penn State",
+     "underdog": "Ole Miss",
+     "favoriteProb": 0.8780855916002056,
+     "projected": "32-16",
+     "final": "25-38"
+    },
+    {
+     "season": 2023,
+     "week": "11",
+     "date": "2023-11-12",
+     "favorite": "Air Force",
+     "underdog": "Hawai'i",
+     "favoriteProb": 0.8718363195937237,
+     "projected": "34-12",
+     "final": "13-27"
+    },
+    {
+     "season": 2023,
+     "week": "13",
+     "date": "2023-11-26",
+     "favorite": "Kansas State",
+     "underdog": "Iowa State",
+     "favoriteProb": 0.869792664263001,
+     "projected": "34-17",
+     "final": "35-42"
+    },
+    {
+     "season": 2023,
+     "week": "10",
+     "date": "2023-11-04",
+     "favorite": "Air Force",
+     "underdog": "Army",
+     "favoriteProb": 0.859984609691388,
+     "projected": "31-7",
+     "final": "3-23"
+    },
+    {
+     "season": 2023,
+     "week": "11",
+     "date": "2023-11-08",
+     "favorite": "Northern Illinois",
+     "underdog": "Ball State",
+     "favoriteProb": 0.8586236616312984,
+     "projected": "31-12",
+     "final": "17-20"
+    },
+    {
+     "season": 2023,
+     "week": "Bowl",
+     "date": "2023-12-28",
+     "favorite": "SMU",
+     "underdog": "Boston College",
+     "favoriteProb": 0.8564472653749675,
+     "projected": "36-22",
+     "final": "14-23"
+    },
+    {
+     "season": 2023,
+     "week": "11",
+     "date": "2023-11-12",
+     "favorite": "UCLA",
+     "underdog": "Arizona State",
+     "favoriteProb": 0.8550407592573994,
+     "projected": "28-9",
+     "final": "7-17"
+    },
+    {
+     "season": 2023,
+     "week": "Bowl",
+     "date": "2023-12-30",
+     "favorite": "Ohio State",
+     "underdog": "Missouri",
+     "favoriteProb": 0.8461120407102695,
+     "projected": "31-17",
+     "final": "3-14"
+    },
+    {
+     "season": 2023,
+     "week": "12",
+     "date": "2023-11-18",
+     "favorite": "Duke",
+     "underdog": "Virginia",
+     "favoriteProb": 0.8379199901742592,
+     "projected": "32-18",
+     "final": "27-30"
+    },
+    {
+     "season": 2023,
+     "week": "11",
+     "date": "2023-11-10",
+     "favorite": "Louisiana",
+     "underdog": "Southern Miss",
+     "favoriteProb": 0.8247584606287578,
+     "projected": "41-26",
+     "final": "31-34"
+    },
+    {
+     "season": 2023,
+     "week": "10",
+     "date": "2023-11-04",
+     "favorite": "Notre Dame",
+     "underdog": "Clemson",
+     "favoriteProb": 0.8204276529614093,
+     "projected": "31-14",
+     "final": "23-31"
+    },
+    {
+     "season": 2023,
+     "week": "Bowl",
+     "date": "2023-12-28",
+     "favorite": "Miami",
+     "underdog": "Rutgers",
+     "favoriteProb": 0.8143089547725738,
+     "projected": "27-16",
+     "final": "24-31"
+    },
+    {
+     "season": 2023,
+     "week": "8",
+     "date": "2023-10-21",
+     "favorite": "North Carolina",
+     "underdog": "Virginia",
+     "favoriteProb": 0.8124025096469214,
+     "projected": "48-14",
+     "final": "27-31"
+    },
+    {
+     "season": 2023,
+     "week": "10",
+     "date": "2023-11-04",
+     "favorite": "Wisconsin",
+     "underdog": "Indiana",
+     "favoriteProb": 0.8069799253087534,
+     "projected": "27-12",
+     "final": "14-20"
+    }
+   ]
+  },
+  "2024": {
+   "summary": {
+    "games": 716,
+    "pickAccuracy": 0.6885474860335196,
+    "marginMAE": 14.309424129023233,
+    "marginRMSE": 18.335877057023506,
+    "marginBias": 0.5097531037093016,
+    "totalMAE": 15.319776555470934,
+    "brier": 0.20578169207238398,
+    "logLoss": 0.5995917104656322,
+    "calibrationError": 0.017478181115766885,
+    "homeWinRate": 0.5824022346368715,
+    "betterAdjRtgWinRate": 0.6801675977653632
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 193,
+     "predicted": 0.5605648060243645,
+     "actual": 0.5699481865284974
+    },
+    {
+     "bin": "60-70%",
+     "games": 200,
+     "predicted": 0.6524119805108901,
+     "actual": 0.67
+    },
+    {
+     "bin": "70-80%",
+     "games": 189,
+     "predicted": 0.7455864858019495,
+     "actual": 0.7142857142857143
+    },
+    {
+     "bin": "80-90%",
+     "games": 121,
+     "predicted": 0.8478345492525482,
+     "actual": 0.8512396694214877
+    },
+    {
+     "bin": "90-100%",
+     "games": 13,
+     "predicted": 0.9121473835968709,
+     "actual": 0.8461538461538461
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 138,
+     "pickAccuracy": 0.6304347826086957,
+     "marginMAE": 18.886946004339915,
+     "brier": 0.22727878502314283
+    },
+    {
+     "label": "3-4 games",
+     "games": 128,
+     "pickAccuracy": 0.7109375,
+     "marginMAE": 13.18278335303463,
+     "brier": 0.18996601069441163
+    },
+    {
+     "label": "5-7 games",
+     "games": 201,
+     "pickAccuracy": 0.7064676616915423,
+     "marginMAE": 13.859156311354932,
+     "brier": 0.20249888129664398
+    },
+    {
+     "label": "8+ games",
+     "games": 249,
+     "pickAccuracy": 0.6947791164658634,
+     "marginMAE": 12.7151102008472,
+     "brier": 0.20464776980370722
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2024,
+     "week": "14",
+     "date": "2024-11-30",
+     "favorite": "Ohio State",
+     "underdog": "Michigan",
+     "favoriteProb": 0.9190547923887862,
+     "projected": "32-9",
+     "final": "10-13"
+    },
+    {
+     "season": 2024,
+     "week": "13",
+     "date": "2024-11-24",
+     "favorite": "Texas State",
+     "underdog": "Georgia State",
+     "favoriteProb": 0.9004565374406339,
+     "projected": "40-15",
+     "final": "44-52"
+    },
+    {
+     "season": 2024,
+     "week": "14",
+     "date": "2024-11-30",
+     "favorite": "Washington State",
+     "underdog": "Wyoming",
+     "favoriteProb": 0.8852049517259399,
+     "projected": "41-22",
+     "final": "14-15"
+    },
+    {
+     "season": 2024,
+     "week": "13",
+     "date": "2024-11-24",
+     "favorite": "Alabama",
+     "underdog": "Oklahoma",
+     "favoriteProb": 0.8838081929487683,
+     "projected": "33-13",
+     "final": "3-24"
+    },
+    {
+     "season": 2024,
+     "week": "13",
+     "date": "2024-11-23",
+     "favorite": "James Madison",
+     "underdog": "App State",
+     "favoriteProb": 0.8746258955750922,
+     "projected": "45-22",
+     "final": "20-34"
+    },
+    {
+     "season": 2024,
+     "week": "12",
+     "date": "2024-11-16",
+     "favorite": "Louisville",
+     "underdog": "Stanford",
+     "favoriteProb": 0.8718468156356898,
+     "projected": "42-20",
+     "final": "35-38"
+    },
+    {
+     "season": 2024,
+     "week": "14",
+     "date": "2024-11-29",
+     "favorite": "Tulane",
+     "underdog": "Memphis",
+     "favoriteProb": 0.8667611548837304,
+     "projected": "40-24",
+     "final": "24-34"
+    },
+    {
+     "season": 2024,
+     "week": "12",
+     "date": "2024-11-17",
+     "favorite": "Washington State",
+     "underdog": "New Mexico",
+     "favoriteProb": 0.8600993312860019,
+     "projected": "50-30",
+     "final": "35-38"
+    },
+    {
+     "season": 2024,
+     "week": "Bowl",
+     "date": "2024-12-27",
+     "favorite": "Bowling Green",
+     "underdog": "Arkansas State",
+     "favoriteProb": 0.8592100552991812,
+     "projected": "32-17",
+     "final": "31-38"
+    },
+    {
+     "season": 2024,
+     "week": "13",
+     "date": "2024-11-23",
+     "favorite": "Ole Miss",
+     "underdog": "Florida",
+     "favoriteProb": 0.8571535356519323,
+     "projected": "34-18",
+     "final": "17-24"
+    },
+    {
+     "season": 2024,
+     "week": "10",
+     "date": "2024-11-02",
+     "favorite": "Navy",
+     "underdog": "Rice",
+     "favoriteProb": 0.8412048724133484,
+     "projected": "43-14",
+     "final": "10-24"
+    },
+    {
+     "season": 2024,
+     "week": "14",
+     "date": "2024-11-27",
+     "favorite": "Toledo",
+     "underdog": "Akron",
+     "favoriteProb": 0.8362018862794494,
+     "projected": "31-17",
+     "final": "14-21"
+    },
+    {
+     "season": 2024,
+     "week": "10",
+     "date": "2024-11-02",
+     "favorite": "Memphis",
+     "underdog": "UTSA",
+     "favoriteProb": 0.8300749228626272,
+     "projected": "41-23",
+     "final": "36-44"
+    },
+    {
+     "season": 2024,
+     "week": "11",
+     "date": "2024-11-10",
+     "favorite": "Pittsburgh",
+     "underdog": "Virginia",
+     "favoriteProb": 0.8287525391117403,
+     "projected": "40-22",
+     "final": "19-24"
+    },
+    {
+     "season": 2024,
+     "week": "11",
+     "date": "2024-11-09",
+     "favorite": "Miami",
+     "underdog": "Georgia Tech",
+     "favoriteProb": 0.8244125838374206,
+     "projected": "39-24",
+     "final": "23-28"
+    }
+   ]
+  },
+  "2025": {
+   "summary": {
+    "games": 725,
+    "pickAccuracy": 0.696551724137931,
+    "marginMAE": 13.719802219267583,
+    "marginRMSE": 17.491293766778682,
+    "marginBias": 1.677675514143461,
+    "totalMAE": 14.728877764455252,
+    "brier": 0.19887600456525162,
+    "logLoss": 0.5804865061102668,
+    "calibrationError": 0.01780442399333162,
+    "homeWinRate": 0.5820689655172414,
+    "betterAdjRtgWinRate": 0.6786206896551724
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 205,
+     "predicted": 0.5590201950999346,
+     "actual": 0.5853658536585366
+    },
+    {
+     "bin": "60-70%",
+     "games": 203,
+     "predicted": 0.6482507991020688,
+     "actual": 0.645320197044335
+    },
+    {
+     "bin": "70-80%",
+     "games": 182,
+     "predicted": 0.7465799475358156,
+     "actual": 0.7362637362637363
+    },
+    {
+     "bin": "80-90%",
+     "games": 115,
+     "predicted": 0.8406162779900235,
+     "actual": 0.8695652173913043
+    },
+    {
+     "bin": "90-100%",
+     "games": 20,
+     "predicted": 0.9147121654866835,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 138,
+     "pickAccuracy": 0.6956521739130435,
+     "marginMAE": 17.77033170788373,
+     "brier": 0.2163815210175282
+    },
+    {
+     "label": "3-4 games",
+     "games": 133,
+     "pickAccuracy": 0.6842105263157895,
+     "marginMAE": 13.87011915598815,
+     "brier": 0.2066379432380111
+    },
+    {
+     "label": "5-7 games",
+     "games": 206,
+     "pickAccuracy": 0.6893203883495146,
+     "marginMAE": 12.639713180483849,
+     "brier": 0.20235359343333367
+    },
+    {
+     "label": "8+ games",
+     "games": 248,
+     "pickAccuracy": 0.7096774193548387,
+     "marginMAE": 12.28243576756027,
+     "brier": 0.18208373673978354
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2025,
+     "week": "14",
+     "date": "2025-11-30",
+     "favorite": "SMU",
+     "underdog": "California",
+     "favoriteProb": 0.8810737131788396,
+     "projected": "33-15",
+     "final": "35-38"
+    },
+    {
+     "season": 2025,
+     "week": "10",
+     "date": "2025-11-01",
+     "favorite": "Houston",
+     "underdog": "West Virginia",
+     "favoriteProb": 0.8531658326372468,
+     "projected": "35-13",
+     "final": "35-45"
+    },
+    {
+     "season": 2025,
+     "week": "14",
+     "date": "2025-11-29",
+     "favorite": "Marshall",
+     "underdog": "Georgia Southern",
+     "favoriteProb": 0.8408224084348852,
+     "projected": "45-32",
+     "final": "19-24"
+    },
+    {
+     "season": 2025,
+     "week": "11",
+     "date": "2025-11-09",
+     "favorite": "Louisville",
+     "underdog": "California",
+     "favoriteProb": 0.8359840519059898,
+     "projected": "34-16",
+     "final": "26-29"
+    },
+    {
+     "season": 2025,
+     "week": "10",
+     "date": "2025-11-01",
+     "favorite": "Boise State",
+     "underdog": "Fresno State",
+     "favoriteProb": 0.832448588116399,
+     "projected": "35-17",
+     "final": "7-30"
+    },
+    {
+     "season": 2025,
+     "week": "11",
+     "date": "2025-11-09",
+     "favorite": "Oregon State",
+     "underdog": "Sam Houston",
+     "favoriteProb": 0.8317892575877701,
+     "projected": "35-19",
+     "final": "17-21"
+    },
+    {
+     "season": 2025,
+     "week": "10",
+     "date": "2025-11-01",
+     "favorite": "Auburn",
+     "underdog": "Kentucky",
+     "favoriteProb": 0.8283966893959531,
+     "projected": "31-14",
+     "final": "3-10"
+    },
+    {
+     "season": 2025,
+     "week": "11",
+     "date": "2025-11-09",
+     "favorite": "Virginia",
+     "underdog": "Wake Forest",
+     "favoriteProb": 0.821183557297656,
+     "projected": "32-16",
+     "final": "9-16"
+    },
+    {
+     "season": 2025,
+     "week": "14",
+     "date": "2025-11-29",
+     "favorite": "Wisconsin",
+     "underdog": "Minnesota",
+     "favoriteProb": 0.8165129221530444,
+     "projected": "15-15",
+     "final": "7-17"
+    },
+    {
+     "season": 2025,
+     "week": "9",
+     "date": "2025-10-25",
+     "favorite": "Buffalo",
+     "underdog": "Akron",
+     "favoriteProb": 0.8113326923285358,
+     "projected": "29-11",
+     "final": "16-24"
+    },
+    {
+     "season": 2025,
+     "week": "Bowl",
+     "date": "2025-12-17",
+     "favorite": "South Florida",
+     "underdog": "Old Dominion",
+     "favoriteProb": 0.8104660000488351,
+     "projected": "38-27",
+     "final": "10-24"
+    },
+    {
+     "season": 2025,
+     "week": "8",
+     "date": "2025-10-18",
+     "favorite": "Memphis",
+     "underdog": "UAB",
+     "favoriteProb": 0.8099274116003216,
+     "projected": "50-20",
+     "final": "24-31"
+    },
+    {
+     "season": 2025,
+     "week": "8",
+     "date": "2025-10-18",
+     "favorite": "Texas Tech",
+     "underdog": "Arizona State",
+     "favoriteProb": 0.8064755662554711,
+     "projected": "41-14",
+     "final": "22-26"
+    },
+    {
+     "season": 2025,
+     "week": "14",
+     "date": "2025-11-29",
+     "favorite": "Florida State",
+     "underdog": "Florida",
+     "favoriteProb": 0.8004482952418895,
+     "projected": "27-16",
+     "final": "21-40"
+    },
+    {
+     "season": 2025,
+     "week": "8",
+     "date": "2025-10-19",
+     "favorite": "Florida State",
+     "underdog": "Stanford",
+     "favoriteProb": 0.8002258343637817,
+     "projected": "42-18",
+     "final": "13-20"
+    }
+   ]
+  },
+  "2026": {
+   "summary": {
+    "games": 622,
+    "pickAccuracy": 0.6639871382636656,
+    "marginMAE": 13.799291339357595,
+    "marginRMSE": 17.793362012251237,
+    "marginBias": 1.338966224393669,
+    "totalMAE": 13.643657954698567,
+    "brier": 0.2143527198514414,
+    "logLoss": 0.6185671698179286,
+    "calibrationError": 0.02542777172021338,
+    "homeWinRate": 0.5707395498392283,
+    "betterAdjRtgWinRate": 0.6650563607085346
+   },
+   "calibration": [
+    {
+     "bin": "50-60%",
+     "games": 191,
+     "predicted": 0.5634807305258219,
+     "actual": 0.5602094240837696
+    },
+    {
+     "bin": "60-70%",
+     "games": 151,
+     "predicted": 0.6563083118366265,
+     "actual": 0.6423841059602649
+    },
+    {
+     "bin": "70-80%",
+     "games": 170,
+     "predicted": 0.7447742989115298,
+     "actual": 0.7058823529411765
+    },
+    {
+     "bin": "80-90%",
+     "games": 98,
+     "predicted": 0.8405560548187379,
+     "actual": 0.7857142857142857
+    },
+    {
+     "bin": "90-100%",
+     "games": 12,
+     "predicted": 0.9081187329155209,
+     "actual": 1.0
+    }
+   ],
+   "bySample": [
+    {
+     "label": "1-2 games",
+     "games": 72,
+     "pickAccuracy": 0.5277777777777778,
+     "marginMAE": 20.868329359690847,
+     "brier": 0.2465298476327177
+    },
+    {
+     "label": "3-4 games",
+     "games": 137,
+     "pickAccuracy": 0.6715328467153284,
+     "marginMAE": 12.864466752034186,
+     "brier": 0.21657420705115724
+    },
+    {
+     "label": "5-7 games",
+     "games": 201,
+     "pickAccuracy": 0.6517412935323383,
+     "marginMAE": 13.324558044569072,
+     "brier": 0.21762747488826956
+    },
+    {
+     "label": "8+ games",
+     "games": 212,
+     "pickAccuracy": 0.7169811320754716,
+     "marginMAE": 12.452695222620822,
+     "brier": 0.19888421650702898
+    }
+   ],
+   "biggestMisses": [
+    {
+     "season": 2026,
+     "week": "12",
+     "date": "2026-11-21",
+     "favorite": "Penn State",
+     "underdog": "Rutgers",
+     "favoriteProb": 0.8960856266922803,
+     "projected": "38-15",
+     "final": "24-25"
+    },
+    {
+     "season": 2026,
+     "week": "12",
+     "date": "2026-11-22",
+     "favorite": "Boise State",
+     "underdog": "San Diego State",
+     "favoriteProb": 0.8893105249107708,
+     "projected": "44-22",
+     "final": "20-22"
+    },
+    {
+     "season": 2026,
+     "week": "13",
+     "date": "2026-11-27",
+     "favorite": "Memphis",
+     "underdog": "Temple",
+     "favoriteProb": 0.8868859054362548,
+     "projected": "41-22",
+     "final": "31-35"
+    },
+    {
+     "season": 2026,
+     "week": "13",
+     "date": "2026-11-29",
+     "favorite": "Alabama",
+     "underdog": "Auburn",
+     "favoriteProb": 0.877412315876408,
+     "projected": "37-19",
+     "final": "23-30"
+    },
+    {
+     "season": 2026,
+     "week": "13",
+     "date": "2026-11-29",
+     "favorite": "Pittsburgh",
+     "underdog": "California",
+     "favoriteProb": 0.870485594847802,
+     "projected": "34-17",
+     "final": "17-41"
+    },
+    {
+     "season": 2026,
+     "week": "11",
+     "date": "2026-11-15",
+     "favorite": "Virginia Tech",
+     "underdog": "Stanford",
+     "favoriteProb": 0.8686859214383728,
+     "projected": "42-21",
+     "final": "22-40"
+    },
+    {
+     "season": 2026,
+     "week": "12",
+     "date": "2026-11-21",
+     "favorite": "Duke",
+     "underdog": "Clemson",
+     "favoriteProb": 0.863416731978252,
+     "projected": "28-11",
+     "final": "10-20"
+    },
+    {
+     "season": 2026,
+     "week": "14",
+     "date": "2026-12-04",
+     "favorite": "Liberty",
+     "underdog": "Jacksonville State",
+     "favoriteProb": 0.8562750970504429,
+     "projected": "30-16",
+     "final": "17-20"
+    },
+    {
+     "season": 2026,
+     "week": "11",
+     "date": "2026-11-15",
+     "favorite": "New Mexico",
+     "underdog": "UNLV",
+     "favoriteProb": 0.8524392878507702,
+     "projected": "33-15",
+     "final": "17-21"
+    },
+    {
+     "season": 2026,
+     "week": "12",
+     "date": "2026-11-19",
+     "favorite": "Massachusetts",
+     "underdog": "Akron",
+     "favoriteProb": 0.8416042991884598,
+     "projected": "32-16",
+     "final": "33-34"
+    },
+    {
+     "season": 2026,
+     "week": "10",
+     "date": "2026-11-07",
+     "favorite": "Ohio State",
+     "underdog": "Oregon",
+     "favoriteProb": 0.8376506783739076,
+     "projected": "34-16",
+     "final": "28-41"
+    },
+    {
+     "season": 2026,
+     "week": "11",
+     "date": "2026-11-14",
+     "favorite": "Jacksonville State",
+     "underdog": "Western Kentucky",
+     "favoriteProb": 0.8338434137086733,
+     "projected": "35-19",
+     "final": "24-34"
+    },
+    {
+     "season": 2026,
+     "week": "9",
+     "date": "2026-11-01",
+     "favorite": "Nebraska",
+     "underdog": "Washington",
+     "favoriteProb": 0.8240848812097283,
+     "projected": "38-16",
+     "final": "10-17"
+    },
+    {
+     "season": 2026,
+     "week": "11",
+     "date": "2026-11-14",
+     "favorite": "Houston",
+     "underdog": "Colorado",
+     "favoriteProb": 0.8215662663183614,
+     "projected": "30-16",
+     "final": "32-42"
+    },
+    {
+     "season": 2026,
+     "week": "9",
+     "date": "2026-10-29",
+     "favorite": "James Madison",
+     "underdog": "Troy",
+     "favoriteProb": 0.8182452284373315,
+     "projected": "39-19",
+     "final": "21-24"
+    }
+   ]
+  }
+ },
+ "tuning": {
+  "current": {
+   "homeField": 2.5,
+   "marginScale": 6.5,
+   "confidenceK": 5
+  },
+  "suggested": {
+   "homeField": 3.341102796352797,
+   "marginScale": 10.5,
+   "confidenceK": 2.0,
+   "marginSlope": 0.6610463302503279
+  },
+  "outOfSample": {
+   "method": "Leave one season out: fit on every other season, test on the held-out one.",
+   "currentLogLoss": 0.5822563370611198,
+   "tunedLogLoss": 0.5717562129981391,
+   "folds": [
+    {
+     "season": 2009,
+     "homeField": 3.2944812157398933,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6593932500254112
+    },
+    {
+     "season": 2010,
+     "homeField": 3.3025081040118356,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6572875790330105
+    },
+    {
+     "season": 2011,
+     "homeField": 3.304017353438417,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.659018950640634
+    },
+    {
+     "season": 2012,
+     "homeField": 3.2488909012619995,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6598762213600026
+    },
+    {
+     "season": 2013,
+     "homeField": 3.3038870030443466,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.653785543387033
+    },
+    {
+     "season": 2014,
+     "homeField": 3.3975999392836727,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6614091419306379
+    },
+    {
+     "season": 2015,
+     "homeField": 3.389328936766652,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6592917744879144
+    },
+    {
+     "season": 2016,
+     "homeField": 3.312848079700642,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6621402600214522
+    },
+    {
+     "season": 2017,
+     "homeField": 3.3364258875904853,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6569767456357556
+    },
+    {
+     "season": 2018,
+     "homeField": 3.349516961673325,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6613516687297308
+    },
+    {
+     "season": 2019,
+     "homeField": 3.304059670046992,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.65711098571169
+    },
+    {
+     "season": 2020,
+     "homeField": 3.4380499535434783,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6771597897348797
+    },
+    {
+     "season": 2021,
+     "homeField": 3.417474200573198,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6611881437532053
+    },
+    {
+     "season": 2022,
+     "homeField": 3.4137287110936008,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6643148732329242
+    },
+    {
+     "season": 2023,
+     "homeField": 3.3627510815359902,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.662294014710383
+    },
+    {
+     "season": 2024,
+     "homeField": 3.3621782498424246,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.665349513854779
+    },
+    {
+     "season": 2025,
+     "homeField": 3.287180746175145,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6586605163016158
+    },
+    {
+     "season": 2026,
+     "homeField": 3.3138214068504253,
+     "marginScale": 10.5,
+     "confidenceK": 2.0,
+     "marginSlope": 0.6622598240012431
+    }
+   ]
+  }
+ }
+}
