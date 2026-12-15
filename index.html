@@ -517,7 +517,7 @@
               <div id="matchExclusionComparison" class="outlier-comparison hidden" aria-live="polite"></div>
               </div>
             </details>
-            <div class="prediction-mode"><label for="matchPredictionMode"><strong>Prediction model</strong></label><select id="matchPredictionMode"><option value="baseline">Standard · existing model</option><option value="form">Experimental · game performance</option></select><small id="matchFormNote">Keeps Net and Adjusted Efficiency unchanged. Experimental mode adjusts the projected margin using recent game results.</small></div>
+            <div class="prediction-mode"><label for="matchPredictionMode"><strong>Prediction model</strong></label><select id="matchPredictionMode"><option value="form" selected>Game performance · default</option><option value="baseline">Ratings only</option></select><small id="matchFormNote">Adjusts the AdjRtg projection using each team's recent results against its rating. It picked the most winners in the backtest.</small></div>
             <div class="matchup-actions"><button id="matchPredict" class="primary" disabled>Run Prediction</button><button id="matchCopyLink" class="print-button" type="button" disabled>Copy link</button><div class="publish-menu" id="matchPublishMenu"><button class="print-button" id="matchPublishButton" type="button" disabled aria-haspopup="true" aria-expanded="false">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list" role="menu"><button id="matchPublishPdf" type="button">Publish to PDF</button><button id="matchPublishPng" type="button">Publish to PNG</button></div></div></div>
           </div>
         </div>
@@ -580,7 +580,7 @@
           </div>
           <section id="teamSummarySection" class="card" style="margin-top:14px"><h2 class="section-title">Current Team Summary</h2><div class="summary-grid"><div class="metric"><div class="metric-label">Record</div><div class="metric-value" id="teamRecord">—</div></div><div class="metric"><div class="metric-label">Rank</div><div class="metric-value" id="teamRank">—</div></div><div class="metric"><div class="metric-label">Adj Rank</div><div class="metric-value" id="teamAdjRank">—</div></div><div class="metric"><div class="metric-label">AdjRtg</div><div class="metric-value" id="teamAdjRtg">—</div></div><div class="metric"><div class="metric-label">ORtg</div><div class="metric-value" id="teamORtg">—</div></div><div class="metric"><div class="metric-label">DRtg</div><div class="metric-value" id="teamDRtg">—</div></div><div class="metric"><div class="metric-label">SOS</div><div class="metric-value" id="teamSOS">—</div></div><div class="metric"><div class="metric-label">PyW % Wins</div><div class="metric-value" id="teamPyW">—</div></div></div></section>
           <section id="teamTrendSection" class="card" style="margin-top:14px"><h2 class="section-title">Weekly Trends</h2><div class="trend-wrap" id="teamTrendWrap"><canvas id="teamTrendChart"></canvas></div><div id="teamTrendEmpty" class="note hidden">Weekly history is not available yet.</div></section>
-          <section id="teamScheduleSection" class="card" style="margin-top:14px"><h2 class="section-title">Season Schedule & Projections</h2><div class="schedule-summary"><div><span>Current record vs FBS</span><br><strong id="teamCurrentRecord">—</strong></div><div><span>Projected remaining</span><br><strong id="teamRemaining">—</strong></div><div><span>Projected final record vs FBS</span><br><strong id="teamProjected">—</strong></div><div><span>Expected final wins vs FBS</span><br><strong id="teamExpectedWins">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>Week</th><th class="left">Opponent</th><th>Site</th><th>Status</th><th>Score / Projection</th><th>Win Prob.</th><th>Result</th><th>Opp. AdjRtg</th></tr></thead><tbody id="teamScheduleBody"></tbody></table></div><p class="note">Future FBS scores and win probabilities use the same current-rating matchup model as the Matchup Predictor. OT occurs when a tie in regulation is projected. OT is resolved probabilistically. The projected record gives each game to the favored side; expected wins add up the win probabilities.</p></section>
+          <section id="teamScheduleSection" class="card" style="margin-top:14px"><h2 class="section-title">Season Schedule & Projections</h2><div class="schedule-summary"><div><span>Current record vs FBS</span><br><strong id="teamCurrentRecord">—</strong></div><div><span>Projected remaining</span><br><strong id="teamRemaining">—</strong></div><div><span>Projected final record vs FBS</span><br><strong id="teamProjected">—</strong></div><div><span>Expected final wins vs FBS</span><br><strong id="teamExpectedWins">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>Week</th><th class="left">Opponent</th><th>Site</th><th>Status</th><th>Score / Projection</th><th>Win Prob.</th><th>Result</th><th>Opp. AdjRtg</th></tr></thead><tbody id="teamScheduleBody"></tbody></table></div><p class="note">Future FBS scores and win probabilities use the same game-performance model as the Matchup Predictor. OT occurs when a tie in regulation is projected. OT is resolved probabilistically. The projected record gives each game to the favored side; expected wins add up the win probabilities.</p></section>
         </div>
       </section>
     </main>
@@ -892,7 +892,7 @@
         if(els.matchTeam2.value)u.searchParams.set("team2",els.matchTeam2.value);
         if(els.matchLocation.value==="team1")u.searchParams.set("home","1");
         if(els.matchLocation.value==="team2")u.searchParams.set("home","2");
-        if($('matchPredictionMode').value==="form")u.searchParams.set("model","form");
+        if($('matchPredictionMode').value==="baseline")u.searchParams.set("model","ratings");
       }
       return u;
     }
@@ -905,7 +905,7 @@
       if(t2)els.matchTeam2.value=t2;
       const home=params.get('home');
       els.matchLocation.value=home==='1'?'team1':home==='2'?'team2':'neutral';
-      $('matchPredictionMode').value=params.get('model')==='form'?'form':'baseline';
+      $('matchPredictionMode').value=params.get('model')==='ratings'?'baseline':'form';
       APP.matchExclusions.clear();
       updateMatchButton();refreshMatchExclusionLists();
       return !els.matchPredict.disabled;
@@ -1534,12 +1534,14 @@
       return team1Wins?{score1:reg1+3,score2:reg2,team1Wins:true}:{score1:reg1,score2:reg2+3,team1Wins:false};
     }
     function updateMatchButton(){const ready=!!(els.matchTeam1.value&&els.matchTeam2.value&&els.matchTeam1.value!==els.matchTeam2.value);els.matchPredict.disabled=!ready;if(els.matchPublishButton)els.matchPublishButton.disabled=true;$('matchCopyLink').disabled=true;if(!ready){APP.matchComparisonChart?.destroy();APP.matchComparisonChart=null;els.matchComparison?.classList.add('hidden');els.matchComparison&&(els.matchComparison.innerHTML='')}}
-    // Experimental game-performance calibration. Current-season opponent ratings are used
-    // as a proxy, NOT true archived pregame expectations. Unvalidated; opt-in only.
-    function resultResiduals(teamName){
+    // Experimental game-performance correction. Live, it measures each past game
+    // against current-season ratings. The backtest measured it against ratings
+    // from before each game; there its win chances were calibrated (see
+    // FORM_WIN_PROB_MARGIN_SCALE). Opt-in only.
+    function resultResiduals(teamName,useExclusions=true){
       const own=rowFor(teamName),ownRating=adjustedRating(own),ownTeam=teamObject(own),l=league();
       if(!Number.isFinite(ownRating)||!ownTeam||!l)return [];
-      return completedMatchGames(teamName).filter(g=>!APP.matchExclusions.has(matchGameKey(g))).map(g=>{
+      return completedMatchGames(teamName).filter(g=>!useExclusions||!APP.matchExclusions.has(matchGameKey(g))).map(g=>{
         const opponent=rowFor(g.opp),oppRating=adjustedRating(opponent),oppTeam=teamObject(opponent);
         if(!Number.isFinite(oppRating)||!oppTeam)return null;
         const expected=expectedDrives(ownTeam,oppTeam,l)*(ownRating-oppRating)/100+homeFieldEdge(siteToLocation(g.site));
@@ -1547,23 +1549,47 @@
         return {residual:Math.max(-28,Math.min(28,actual-expected)),week:Number(g.week)||0};
       }).filter(Boolean);
     }
-    function recentGameCorrection(teamName){
-      const g=resultResiduals(teamName);if(g.length<3)return null;
+    function recentGameCorrection(teamName,useExclusions=true){
+      const g=resultResiduals(teamName,useExclusions);if(g.length<3)return null;
       const latest=Math.max(...g.map(x=>x.week));
       let total=0,weight=0;
       for(const item of g){const w=Math.pow(.92,Math.max(0,latest-item.week));weight+=w;total+=w*item.residual}
       return {offset:total/(5+weight),count:g.length};
     }
-    const DEFAULT_FORM_NOTE='Keeps Net and Adjusted Efficiency unchanged. Experimental mode adjusts the projected margin using recent game results.';
-    function applyGameFormPrediction(p){
-      if($('matchPredictionMode')?.value!=='form')return {prediction:p,note:''};
-      const a=recentGameCorrection(p.a.name),b=recentGameCorrection(p.b.name);
-      if(!a||!b)return {prediction:p,note:'Experimental mode needs at least three scored FBS games with usable opponent ratings for both teams; showing standard prediction.'};
+    const DEFAULT_FORM_NOTE='Ratings-only projection from AdjRtg, without the recent-results adjustment.';
+    // Win-probability calibration for experimental mode, fitted on all 622
+    // completed 2026 FBS-vs-FBS games (backtest.py / form_calib.py): turns the
+    // corrected margin into a win chance so projected and actual win rates
+    // match (average gap 1.5%, from 3.3% with the standard settings). The
+    // 2009-2025 backtest found nearly the same values (scale ~10.5, K ~2).
+    const FORM_WIN_PROB_MARGIN_SCALE=10.5;
+    const FORM_CONFIDENCE_K=1.5;
+    function formWinProb(s1,s2,games){
+      const conf=100*(1-Math.exp(-games/FORM_CONFIDENCE_K)),w=Math.max(0,Math.min(1,conf/100));
+      return (0.5+(1/(1+Math.exp(-((s1-s2)/FORM_WIN_PROB_MARGIN_SCALE)))-0.5)*w)*100;
+    }
+    // The game-performance correction (the site's default model). Returns null
+    // when either team has fewer than three scored FBS games with usable
+    // opponent ratings; callers then use the ratings-only projection.
+    function formCorrectedPrediction(p,useExclusions=true){
+      const a=recentGameCorrection(p.a.name,useExclusions),b=recentGameCorrection(p.b.name,useExclusions);
+      if(!a||!b)return null;
       const marginChange=.35*(a.offset-b.offset);
       const total=p.s1+p.s2;
       const adjustedMargin=p.s1-p.s2+marginChange;
       const s1=Math.max(0,(total+adjustedMargin)/2),s2=Math.max(0,(total-adjustedMargin)/2);
-      return {prediction:{...p,s1,s2,p1:winProb(s1,s2,p.conf)},note:`Experimental correction: ${marginChange>=0?'+':''}${marginChange.toFixed(2)} points to ${p.a.name}'s margin (${a.count} and ${b.count} completed games). Not historically calibrated.`};
+      return {prediction:{...p,s1,s2,p1:formWinProb(s1,s2,Math.min(p.a.games,p.b.games))},marginChange,a,b};
+    }
+    function applyGameFormPrediction(p){
+      if($('matchPredictionMode')?.value!=='form')return {prediction:p,note:''};
+      const f=formCorrectedPrediction(p);
+      if(!f)return {prediction:p,note:'The game-performance model needs at least three scored FBS games with usable opponent ratings for both teams; showing the ratings-only projection.'};
+      return {prediction:f.prediction,note:`Game-performance adjustment: ${f.marginChange>=0?'+':''}${f.marginChange.toFixed(2)} points to ${p.a.name}'s margin (${f.a.count} and ${f.b.count} completed games). Win chance calibrated on 622 completed 2026 FBS games.`};
+    }
+    // Schedule projections use the same default model as the Matchup Predictor.
+    function predictTeamsDefault(name1,name2,location){
+      const p=predictTeams(name1,name2,location);
+      return p?(formCorrectedPrediction(p,false)?.prediction||p):null;
     }
     function renderMatchup(){
       const whatIf=predictMatchExcludingGames();
@@ -2871,7 +2897,7 @@
           status=liveStatusText(liveGame);score=`${Math.trunc(liveScore.forPts)}-${Math.trunc(liveScore.againstPts)}`;result='LIVE';
         }else{
           status=status||'Scheduled';
-          if(oppRow){const loc=siteToLocation(s.site);const p=predictTeams(row.Team,oppRow.Team,loc);if(p){const a=Math.round(p.s1),b=Math.round(p.s2);winProbs.push((a===b?p.otP1:p.p1)/100);if(a>b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='W';pw++}else if(a<b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='L';pl++}else{const otFinal=projectedOvertimeFinal(a,b,p.otP1);score=`${otFinal.score1}-${otFinal.score2} (OT)`;prob=`${p.otP1.toFixed(1)}%`;if(otFinal.team1Wins){result='W';pw++}else{result='L';pl++}}}}
+          if(oppRow){const loc=siteToLocation(s.site);const p=predictTeamsDefault(row.Team,oppRow.Team,loc);if(p){const a=Math.round(p.s1),b=Math.round(p.s2);winProbs.push((a===b?p.otP1:p.p1)/100);if(a>b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='W';pw++}else if(a<b){score=`${a}-${b}`;prob=`${p.p1.toFixed(1)}%`;result='L';pl++}else{const otFinal=projectedOvertimeFinal(a,b,p.otP1);score=`${otFinal.score1}-${otFinal.score2} (OT)`;prob=`${p.otP1.toFixed(1)}%`;if(otFinal.team1Wins){result='W';pw++}else{result='L';pl++}}}}
         }
         const tr=document.createElement('tr');tr.className='schedule-game-row';
         const scheduleKey=`${s.week||''}|${s.opp||''}|${s.startDate||''}|${s.site||''}`;tr.dataset.scheduleKey=scheduleKey;
@@ -3056,7 +3082,7 @@
       const row=selectedTeamRow();if(!row)return null;const root=makeReportRoot(),header=teamReportHeader(row);
       if(selected.summary){const page=makeReportPage(root,{orientation:'portrait',format:'letter',...header});const body=page.querySelector('.report-body');const title=document.createElement('h2');title.className='report-section-title';title.textContent='Current Team Summary';body.appendChild(title);const grid=document.createElement('div');grid.className='report-kpis';els.teamSummarySection.querySelectorAll('.metric').forEach(m=>{const x=document.createElement('div');x.className='report-kpi';x.innerHTML=`<div class="report-kpi-label">${escapeHtml(m.querySelector('.metric-label')?.textContent||'')}</div><div class="report-kpi-value">${escapeHtml(m.querySelector('.metric-value')?.textContent||'—')}</div>`;grid.appendChild(x)});body.appendChild(grid);const note=document.createElement('p');note.className='report-note';note.textContent='Current efficiency profile based on FBS-vs-FBS games in the selected season.';body.appendChild(note)}
       if(selected.trend){const page=makeReportPage(root,{orientation:'landscape',format:'letter',...header});const body=page.querySelector('.report-body');const title=document.createElement('h2');title.className='report-section-title';title.textContent='Weekly Trends';body.appendChild(title);if(APP.teamTrendChart){const img=document.createElement('img');img.className='report-chart';img.src=APP.teamTrendChart.toBase64Image('image/png',1);img.style.maxHeight='650px';body.appendChild(img)}else{const n=document.createElement('p');n.className='report-note';n.textContent='Weekly history is not available yet.';body.appendChild(n)}}
-      if(selected.schedule){const sourceRows=[...els.teamScheduleBody.rows].filter(r=>!r.classList.contains('schedule-detail-row')),chunks=distributeRows(sourceRows,22);chunks.forEach((chunk,idx)=>{const page=makeReportPage(root,{orientation:'landscape',format:'letter',...header});const body=page.querySelector('.report-body');const title=document.createElement('h2');title.className='report-section-title';title.textContent=`Season Schedule & Projections${chunks.length>1?` — ${idx+1} of ${chunks.length}`:''}`;body.appendChild(title);if(idx===0){const sum=document.createElement('div');sum.className='report-schedule-summary';sum.innerHTML=`<div><span>Current FBS record</span><strong>${escapeHtml(els.teamCurrentRecord.textContent)}</strong></div><div><span>Projected remaining</span><strong>${escapeHtml(els.teamRemaining.textContent)}</strong></div><div><span>Projected final FBS record</span><strong>${escapeHtml(els.teamProjected.textContent)}</strong></div><div><span>Expected final FBS wins</span><strong>${escapeHtml($('teamExpectedWins').textContent)}</strong></div>`;body.appendChild(sum)}const table=document.createElement('table');table.className='report-table';const sourceTable=els.teamScheduleSection.querySelector('table'),head=sourceTable.tHead.cloneNode(true);table.appendChild(head);const tb=document.createElement('tbody');chunk.forEach(r=>{const clone=r.cloneNode(true);clone.querySelectorAll('.schedule-expand-button').forEach(x=>x.remove());tb.appendChild(clone)});table.appendChild(tb);body.appendChild(table);const note=document.createElement('p');note.className='report-note';note.textContent='Future FBS scores and win probabilities use the same current-rating matchup model as the Matchup Predictor.';body.appendChild(note)})}
+      if(selected.schedule){const sourceRows=[...els.teamScheduleBody.rows].filter(r=>!r.classList.contains('schedule-detail-row')),chunks=distributeRows(sourceRows,22);chunks.forEach((chunk,idx)=>{const page=makeReportPage(root,{orientation:'landscape',format:'letter',...header});const body=page.querySelector('.report-body');const title=document.createElement('h2');title.className='report-section-title';title.textContent=`Season Schedule & Projections${chunks.length>1?` — ${idx+1} of ${chunks.length}`:''}`;body.appendChild(title);if(idx===0){const sum=document.createElement('div');sum.className='report-schedule-summary';sum.innerHTML=`<div><span>Current FBS record</span><strong>${escapeHtml(els.teamCurrentRecord.textContent)}</strong></div><div><span>Projected remaining</span><strong>${escapeHtml(els.teamRemaining.textContent)}</strong></div><div><span>Projected final FBS record</span><strong>${escapeHtml(els.teamProjected.textContent)}</strong></div><div><span>Expected final FBS wins</span><strong>${escapeHtml($('teamExpectedWins').textContent)}</strong></div>`;body.appendChild(sum)}const table=document.createElement('table');table.className='report-table';const sourceTable=els.teamScheduleSection.querySelector('table'),head=sourceTable.tHead.cloneNode(true);table.appendChild(head);const tb=document.createElement('tbody');chunk.forEach(r=>{const clone=r.cloneNode(true);clone.querySelectorAll('.schedule-expand-button').forEach(x=>x.remove());tb.appendChild(clone)});table.appendChild(tb);body.appendChild(table);const note=document.createElement('p');note.className='report-note';note.textContent='Future FBS scores and win probabilities use the same game-performance model as the Matchup Predictor.';body.appendChild(note)})}
       return {root,pages:finalizeReportPages(root),row}
     }
     async function publishTeam(type){const report=buildTeamReport();if(!report)return;closeMenus();const base=`${safeSlug(report.row.Team)}-${APP.year}-team-report`;try{if(type==='pdf')await saveReportPdf(report.pages,`${base}.pdf`);else await saveReportPngs(report.pages,base)}finally{cleanupReport(report.root)}}
