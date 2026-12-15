@@ -143,20 +143,6 @@
     .matchup-location .control.column{align-items:flex-start;gap:6px}
     .matchup-location .control.column select{width:210px;min-width:0;text-align:left;font-weight:650;background-color:#fff}
     /* A shared inset puts each arrow at the same distance from its pill edge. */
-    #matchLocation,#matchTeam1,#matchTeam2{
-      appearance:none;-webkit-appearance:none;-moz-appearance:none;
-      height:40px;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat:no-repeat;
-      background-position:right 15px center;
-      background-size:12px 8px;
-      padding:9px 40px 9px 15px!important;
-      border:1px solid var(--chip-border);
-      border-radius:999px;
-      cursor:pointer;
-    }
-    #matchLocation:focus-visible,#matchTeam1:focus-visible,#matchTeam2:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-    #matchLocation:hover,#matchTeam1:hover,#matchTeam2:hover{border-color:#999}
     .matchup-grid{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:16px;align-items:center}
     .matchup-team-card{min-height:132px;padding:20px;border:1px solid var(--grid);border-radius:8px;background:#fafafa;display:flex;flex-direction:column;justify-content:center}
     .matchup-team-number{font-size:10px;font-weight:800;letter-spacing:.45px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
@@ -164,28 +150,44 @@
     .matchup-team-card .control.column label{font-size:11px;color:var(--muted)}
     .matchup-team-card .control.column select{width:100%;min-width:0;font-size:13px;font-weight:650;background-color:#fff}
     .matchup-vs{align-self:center;justify-self:center;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#555;border:1px solid var(--grid);box-shadow:none;font-size:11px;font-weight:850;letter-spacing:.7px}
-    .outlier-panel{margin-top:18px;border:1px solid var(--grid);border-radius:10px;background:#fafafa;overflow:hidden}
-    .outlier-panel>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;user-select:none}
+    /* Matchup Predictor: same toolbar, cards and tables as the other pages. */
+    .match-toolbar{align-items:center}
+    .match-toolbar .control select{min-width:150px}
+    #matchPredictionMode{min-width:210px}
+    .match-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .match-table-wrap{overflow-x:auto;margin-top:4px}
+    .match-score-table{table-layout:fixed;min-width:560px}
+    .match-score-table col.c-team{width:26%}.match-score-table col.c-conf{width:20%}.match-score-table col.c-num{width:10.8%}
+    .match-score-table td{padding:8px 10px;font-size:13px}
+    .match-score-table td.match-team{overflow:hidden;text-overflow:ellipsis}
+    .match-score-table td.match-team a{font-weight:700}
+    .match-score-table .team-swatch{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+    .match-score-table .pred-start{border-left:2px solid #bdbdbd}
+    .match-score-table thead .pred-start{border-left-color:#555}
+    .match-score-table td.match-pts{font-size:16px;font-weight:650;color:#555}
+    .match-score-table tr.winner td.match-pts,.match-score-table tr.winner td.pred-start{font-weight:800;color:var(--text)}
+    .outlier-panel{margin-top:12px;border:1px solid var(--grid);border-radius:2px;background:#fafafa;overflow:hidden}
+    .outlier-panel>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;user-select:none}
     .outlier-panel>summary::-webkit-details-marker{display:none}
-    .outlier-panel>summary:hover{background:#f0f0f0}
+    .outlier-panel>summary:hover{background:#f7f7f7}
     .outlier-panel>summary:focus-visible{outline:2px solid var(--link);outline-offset:-3px}
     .outlier-panel>summary::after{content:'';width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s ease}
     .outlier-panel[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
-    .outlier-body{padding:0 15px 15px;border-top:1px solid var(--grid)}
+    .outlier-body{padding:0 12px 12px;border-top:1px solid var(--grid)}
     @media(prefers-reduced-motion:reduce){.outlier-panel>summary::after{transition:none}}
     .outlier-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .outlier-heading h3{font-size:13px;margin:0;font-weight:800}
-    .outlier-heading button{border:1px solid var(--grid);border-radius:999px;background:white;padding:5px 12px;cursor:pointer;font-size:12px}
+    .outlier-heading button{border:1px solid #bdbdbd;border-radius:2px;background:white;padding:5px 12px;cursor:pointer;font-size:12px}
     .outlier-help{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 12px}
     .outlier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .outlier-team{min-width:0;background:white;border:1px solid var(--grid);border-radius:8px;padding:12px}
+    .outlier-team{min-width:0;background:white;border:1px solid var(--grid);border-radius:2px;padding:12px}
     .outlier-team h4{font-size:12px;margin:0 0 8px}
     .outlier-games{display:grid;gap:5px;max-height:215px;overflow:auto}
     .outlier-game{display:flex;align-items:center;gap:9px;padding:7px 5px;font-size:12px;border-radius:5px;cursor:pointer}
     .outlier-game:hover{background:var(--link-hover)}
     .outlier-game input{accent-color:#111;flex:0 0 auto}
     .outlier-empty{font-size:12px;color:var(--muted)}
-    .outlier-comparison{margin-top:12px;padding:12px;background:#fff;border:1px solid var(--grid);border-radius:8px;font-size:12px;line-height:1.6}
+    .outlier-comparison{margin-top:12px;padding:12px;background:#fafafa;border:1px solid var(--grid);border-radius:2px;font-size:12px;line-height:1.6}
     .outlier-comparison strong{font-size:13px}
     @media(max-width:720px){.outlier-grid{grid-template-columns:1fr}}
     .prediction-mode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:10px 12px;background:#fafafa;border:1px solid var(--grid);border-radius:8px;font-size:12px}
@@ -214,16 +216,18 @@
     .score{font-size:44px;line-height:1;font-weight:850;min-width:0;text-align:center;letter-spacing:-1px;margin-top:8px}
     .matchup-verdict{padding:14px 0 0;border-top:1px solid var(--grid);background:transparent}
     .headline{text-align:left;margin-top:0;font-size:16px;font-weight:800}.subheadline{text-align:left;margin-top:4px;color:var(--muted);font-size:12px}
-    .probability-track{display:flex;height:7px;max-width:none;margin:12px 0 0;border-radius:999px;overflow:hidden;background:#ddd;border:0}
+    .probability-track{display:flex;height:6px;max-width:none;margin:12px 0 0;border-radius:0;overflow:hidden;background:#ddd;border:0}
     .probability-team1{height:100%;background:#111;transition:width .35s ease}
     .probability-team2{height:100%;background:#8d8d8d;transition:width .35s ease}
     .match-details-card{margin-top:14px;padding:16px;overflow:visible;border-radius:2px}
     .match-details-title{padding:0 0 10px;border-bottom:1px solid var(--grid);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:transparent}
     .match-details-card .summary-grid{border-top:0}
+    .match-breakdown-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    @media(max-width:720px){.view-toolbar.match-toolbar .controls{grid-template-columns:1fr}.match-toolbar .control select,#matchPredictionMode{min-width:0;width:100%}.match-breakdown-grid .metric:last-child{grid-column:1/-1;border-right:0}.match-actions{width:100%}.match-actions>*{flex:1}.match-actions .print-button,.match-actions .primary{width:100%;justify-content:center}.match-score-table{min-width:0;table-layout:auto}.match-score-table colgroup{display:none}.match-score-table td.match-team{white-space:normal}.match-score-table th:nth-child(2),.match-score-table td:nth-child(2),.match-score-table th:nth-child(4),.match-score-table td:nth-child(4){display:none}.match-score-table td{padding:8px 6px}.match-breakdown-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.match-breakdown-grid .metric:nth-child(2n){border-right:0}.match-breakdown-grid .metric{border-bottom:1px solid var(--grid)}}
 
     .chart-card{padding:16px}
-    .chart-wrap{position:relative;height:720px}
-    .trend-wrap{position:relative;height:360px}
+    .chart-wrap{position:relative;height:720px;background:#fff;border:1px solid #D9D9D9;padding:12px 14px}
+    .trend-wrap{position:relative;height:380px;background:#fff;border:1px solid #D9D9D9;padding:12px 14px}
     .conference-summary{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0}
     .conference-summary span{display:block;font-size:11px;text-transform:uppercase;color:var(--muted)}
     .conference-summary strong{display:block;margin-top:2px;font-size:18px}
@@ -250,7 +254,7 @@
     .schedule-comparison-teams{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
     .schedule-team-chip{border:1px solid var(--grid);background:#fff;padding:7px 10px;font-size:11px;font-weight:700;color:#111}
     .schedule-team-chip.current{border-left:4px solid #111}.schedule-team-chip.opponent{border-left:4px solid #d71920}
-    .schedule-comparison-chart{position:relative;height:340px;background:#fff;border:1px solid var(--grid);padding:8px}
+    .schedule-comparison-chart{position:relative;height:360px;background:#fff;border:1px solid #D9D9D9;padding:10px 12px}
     .schedule-comparison-actions{display:flex;justify-content:flex-end;margin-top:8px}
     .schedule-export-btn{appearance:none;border:1px solid var(--grid);background:#fff;color:#111;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;line-height:1;cursor:pointer}
     .schedule-export-btn:hover{background:#f3f3f3}.schedule-export-btn:active{transform:translateY(1px)}
@@ -437,7 +441,7 @@
       .controls{align-items:stretch}.control{width:100%}.control input,.control select,.conference-menu-button{width:100%;min-width:0}
       .matchup-title{font-size:19px}.matchup-builder{padding-top:14px}
       .matchup-grid{grid-template-columns:1fr;gap:10px}.matchup-vs{width:36px;height:36px;font-size:10px}.matchup-team-card{min-height:120px;padding:16px}.scoreboard{grid-template-columns:1fr}.score-divider{height:1px;margin:0 12px}.score-row{min-height:135px;padding:18px 12px}.score{font-size:40px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .chart-wrap{height:540px}.trend-wrap{height:300px}.view-toolbar{align-items:stretch}.publish-menu{width:100%}.print-button{width:100%;justify-content:center}
+      .chart-wrap{height:540px;padding:8px}.trend-wrap{height:300px;padding:8px}.view-toolbar{align-items:stretch}.publish-menu{width:100%}.print-button{width:100%;justify-content:center}
     }
 
     @media print{
@@ -487,28 +491,18 @@
 
       <!-- Matchup -->
       <section id="view-matchup" class="view">
-        <div class="card matchup-shell">
-          <div class="matchup-hero">
-            <div class="matchup-kicker">Matchup Predictor</div>
-            <h2 class="matchup-title">Compare two teams</h2>
-            <p class="matchup-intro">Project a score using current efficiency ratings, expected drives, and game location. <strong>OT:</strong> rounded regulation ties are resolved with an experimental Adjusted Rating overtime probability.</p>
+        <div class="card">
+          <div class="view-toolbar match-toolbar">
+            <div class="controls">
+              <div class="control"><label for="matchTeam1">Team 1</label><select id="matchTeam1"></select></div>
+              <div class="control"><label for="matchLocation">Site</label><select id="matchLocation"><option value="neutral">Neutral site</option><option value="team1">Team 1 home</option><option value="team2">Team 2 home</option></select></div>
+              <div class="control"><label for="matchTeam2">Team 2</label><select id="matchTeam2"></select></div>
+              <div class="control"><label for="matchPredictionMode">Model</label><select id="matchPredictionMode"><option value="form" selected>Game performance (default)</option><option value="baseline">Ratings only</option></select></div>
+            </div>
+            <div class="match-actions"><button id="matchPredict" class="primary" disabled>Run Prediction</button><button id="matchCopyLink" class="print-button" type="button" disabled>Copy link</button><div class="publish-menu" id="matchPublishMenu"><button class="print-button" id="matchPublishButton" type="button" disabled aria-haspopup="true" aria-expanded="false">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list" role="menu"><button id="matchPublishPdf" type="button">Publish to PDF</button><button id="matchPublishPng" type="button">Publish to PNG</button></div></div></div>
           </div>
-          <div class="matchup-builder">
-            <div class="matchup-location">
-              <div class="control column"><label for="matchLocation">Game Location</label><select id="matchLocation"><option value="neutral">Neutral Site</option><option value="team1">Team 1 Home</option><option value="team2">Team 2 Home</option></select></div>
-            </div>
-            <div class="matchup-grid">
-              <div class="matchup-team-card">
-                <div class="matchup-team-number">Side A</div>
-                <div class="control column"><label for="matchTeam1">Choose Team 1</label><select id="matchTeam1"></select></div>
-              </div>
-              <div class="matchup-vs" aria-hidden="true">VS</div>
-              <div class="matchup-team-card">
-                <div class="matchup-team-number">Side B</div>
-                <div class="control column"><label for="matchTeam2">Choose Team 2</label><select id="matchTeam2"></select></div>
-              </div>
-            </div>
-            <details class="outlier-panel" aria-label="Game exclusion sensitivity analysis">
+          <p class="note" id="matchFormNote" style="margin-top:0">Adjusts the AdjRtg projection using each team's recent results against its rating. It picked the most winners in the backtest.</p>
+          <details class="outlier-panel" aria-label="Game exclusion sensitivity analysis">
               <summary>Exclude games · What-if analysis <span id="matchExclusionCount" aria-live="polite" style="margin-right:auto;color:var(--muted);font-size:11px;font-weight:600"></span></summary>
               <div class="outlier-body">
               <div class="outlier-heading" style="padding-top:13px"><h3>Game exclusions</h3><button id="matchExclusionReset" type="button">Reset games</button></div>
@@ -517,25 +511,28 @@
               <div id="matchExclusionComparison" class="outlier-comparison hidden" aria-live="polite"></div>
               </div>
             </details>
-            <div class="prediction-mode"><label for="matchPredictionMode"><strong>Prediction model</strong></label><select id="matchPredictionMode"><option value="form" selected>Game performance · default</option><option value="baseline">Ratings only</option></select><small id="matchFormNote">Adjusts the AdjRtg projection using each team's recent results against its rating. It picked the most winners in the backtest.</small></div>
-            <div class="matchup-actions"><button id="matchPredict" class="primary" disabled>Run Prediction</button><button id="matchCopyLink" class="print-button" type="button" disabled>Copy link</button><div class="publish-menu" id="matchPublishMenu"><button class="print-button" id="matchPublishButton" type="button" disabled aria-haspopup="true" aria-expanded="false">Publish <span class="caret" aria-hidden="true"></span></button><div class="publish-menu-list" role="menu"><button id="matchPublishPdf" type="button">Publish to PDF</button><button id="matchPublishPng" type="button">Publish to PNG</button></div></div></div>
-          </div>
         </div>
         <div id="matchError" class="error"></div>
-        <div id="matchResult" class="card result-card hidden">
-          <div class="result-banner">Projected Final</div>
-          <div class="scoreboard">
-            <div class="score-row" id="matchRow1"><div class="team-name" id="matchName1"></div><div class="team-meta" id="matchMeta1"></div><div class="score" id="matchScore1"></div></div>
-            <div class="score-divider" aria-hidden="true"></div>
-            <div class="score-row" id="matchRow2"><div class="team-name" id="matchName2"></div><div class="team-meta" id="matchMeta2"></div><div class="score" id="matchScore2"></div></div>
+        <div id="matchResult" class="card hidden" style="margin-top:14px">
+          <h2 class="section-title" id="matchHeadline"></h2>
+          <div class="schedule-summary">
+            <div><span>Projected score</span><br><strong id="matchFinal">—</strong></div>
+            <div><span>Total</span><br><strong id="matchTotal">—</strong></div>
+            <div><span id="matchFavLabel">Win probability</span><br><strong id="matchFavProb">—</strong></div>
           </div>
-          <div class="matchup-verdict">
-            <div class="headline" id="matchHeadline"></div><div class="subheadline" id="matchSubheadline"></div>
-            <div class="probability-track" aria-label="Projected win probability"><div id="matchProbBar1" class="probability-team1"></div><div id="matchProbBar2" class="probability-team2"></div></div>
-          </div>
+          <div class="match-table-wrap"><table class="match-score-table">
+            <colgroup><col class="c-team"><col class="c-conf"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num"></colgroup>
+            <thead><tr><th class="left">Team</th><th class="left">Conference</th><th>Record</th><th>AdjRtg</th><th>Site</th><th class="pred-start">Win Prob.</th><th>Proj. Pts</th></tr></thead>
+            <tbody>
+              <tr id="matchRow1"><td class="left match-team" id="matchName1"></td><td class="left" id="matchMeta1"></td><td id="matchRecord1"></td><td id="matchAdj1"></td><td id="matchSite1"></td><td class="pred-start" id="matchProb1"></td><td class="match-pts" id="matchScore1"></td></tr>
+              <tr id="matchRow2"><td class="left match-team" id="matchName2"></td><td class="left" id="matchMeta2"></td><td id="matchRecord2"></td><td id="matchAdj2"></td><td id="matchSite2"></td><td class="pred-start" id="matchProb2"></td><td class="match-pts" id="matchScore2"></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note"><span id="matchSubheadline"></span> Scores are projected from opponent-adjusted offense and defense, expected drives and game site. A projected tie in regulation is settled with an experimental overtime estimate based on Adjusted Rating.</p>
+          <div class="hidden"><div id="matchProbBar1"></div><div id="matchProbBar2"></div></div>
         </div>
         <div id="matchComparison" class="card match-comparison-card hidden"></div>
-        <div id="matchDetails" class="card match-details-card hidden"><div class="match-details-title">Model Breakdown</div><div class="summary-grid" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="metric"><div class="metric-label">Expected Drives</div><div class="metric-value" id="matchDrives"></div></div><div class="metric"><div class="metric-label">Team 1 Pts/Drive</div><div class="metric-value" id="matchEff1"></div></div><div class="metric"><div class="metric-label">Team 2 Pts/Drive</div><div class="metric-value" id="matchEff2"></div></div><div class="metric"><div class="metric-label">Team 1 Win Probability</div><div class="metric-value" id="matchWinProb"></div></div><div class="metric"><div class="metric-label">Model Confidence</div><div class="metric-value" id="matchConfidence"></div></div></div></div>
+        <div id="matchDetails" class="card hidden" style="margin-top:14px"><h2 class="section-title">Model Breakdown</h2><div class="summary-grid match-breakdown-grid"><div class="metric"><div class="metric-label">Expected Drives</div><div class="metric-value" id="matchDrives"></div></div><div class="metric"><div class="metric-label" id="matchEffLabel1">Team 1 Pts/Drive</div><div class="metric-value" id="matchEff1"></div></div><div class="metric"><div class="metric-label" id="matchEffLabel2">Team 2 Pts/Drive</div><div class="metric-value" id="matchEff2"></div></div><div class="metric"><div class="metric-label" id="matchWinLabel">Team 1 Win Probability</div><div class="metric-value" id="matchWinProb"></div></div><div class="metric"><div class="metric-label">Model Confidence</div><div class="metric-value" id="matchConfidence"></div></div></div></div>
       </section>
 
       <!-- Conferences -->
@@ -591,6 +588,31 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script>
+    // ---------- Chart styling ----------
+    // Every chart follows Excel's default chart look: Calibri-style type in
+    // gray, light gray gridlines, no tick marks, a plain title, the legend
+    // under the plot, straight lines and a plain white tooltip.
+    const CHART_FONT='Aptos, Calibri, Carlito, "Segoe UI", system-ui, -apple-system, sans-serif';
+    const EXCEL={text:'#595959',dark:'#262626',grid:'#D9D9D9',axis:'#BFBFBF',
+      palette:['#4472C4','#ED7D31','#A5A5A5','#FFC000','#5B9BD5','#70AD47','#264478','#9E480E','#636363','#997300']};
+    (function applyExcelChartStyle(){
+      const C=window.Chart;if(!C?.defaults)return;
+      const d=C.defaults;
+      d.font.family=CHART_FONT;d.font.size=12;d.color=EXCEL.text;d.borderColor=EXCEL.grid;
+      d.layout.padding={top:4,right:10,bottom:2,left:4};
+      if(d.scale){
+        d.scale.grid.color=EXCEL.grid;d.scale.grid.lineWidth=1;d.scale.grid.drawTicks=false;
+        if(d.scale.border){d.scale.border.color=EXCEL.axis;d.scale.border.width=1}
+        d.scale.ticks.padding=7;d.scale.ticks.color=EXCEL.text;
+        d.scale.title.color=EXCEL.text;d.scale.title.font={size:12};
+      }
+      d.elements.line.tension=0;d.elements.line.borderWidth=2.25;
+      d.elements.point.radius=3.5;d.elements.point.hoverRadius=5;
+      const t=d.plugins.title;t.color=EXCEL.text;t.font={size:18,weight:'normal'};t.padding={top:2,bottom:10};
+      const lg=d.plugins.legend;lg.position='bottom';lg.labels.color=EXCEL.text;lg.labels.font={size:12};lg.labels.boxWidth=10;lg.labels.boxHeight=10;lg.labels.padding=14;
+      Object.assign(d.plugins.tooltip,{backgroundColor:'#FFFFFF',titleColor:EXCEL.dark,bodyColor:'#404040',footerColor:EXCEL.text,borderColor:EXCEL.axis,borderWidth:1,cornerRadius:0,padding:8,caretSize:5,boxPadding:4,usePointStyle:true,titleFont:{weight:'600'}});
+    })();
+
     const RAW_BASE = "https://raw.githubusercontent.com/EricAGonzalz/CFBRankings/main/data/";
     const DATA_DIR = "data";
     const FIRST_SEASON = 2009;
@@ -1611,17 +1633,34 @@
 
       els.matchName1.textContent=p.a.name;
       els.matchName2.textContent=p.b.name;
-      els.matchMeta1.textContent=`${p.a.conference} • ${p.a.wins}-${p.a.losses}`;
-      els.matchMeta2.textContent=`${p.b.conference} • ${p.b.wins}-${p.b.losses}`;
+      els.matchMeta1.textContent=p.a.conference||'—';
+      els.matchMeta2.textContent=p.b.conference||'—';
+      const loc=els.matchLocation.value,siteText=side=>loc==='neutral'?'Neutral':loc===side?'Home':'Away';
+      $('matchRecord1').textContent=`${p.a.wins}-${p.a.losses}`;$('matchRecord2').textContent=`${p.b.wins}-${p.b.losses}`;
+      $('matchSite1').textContent=siteText('team1');$('matchSite2').textContent=siteText('team2');
+      $('matchAdj1').textContent=Number.isFinite(p.adj1)?p.adj1.toFixed(1):'—';$('matchAdj2').textContent=Number.isFinite(p.adj2)?p.adj2.toFixed(1):'—';
+      $('matchProb1').textContent=`${displayP1.toFixed(1)}%`;$('matchProb2').textContent=`${(100-displayP1).toFixed(1)}%`;
+      for(const [cell,name] of [[els.matchName1,p.a.name],[els.matchName2,p.b.name]]){
+        const sw=document.createElement('span');sw.className='team-swatch';sw.style.background=teamPrimaryColor(name);
+        const a=document.createElement('a');a.href=teamUrl(name);a.className='team-link';a.textContent=name;a.style.color=teamPrimaryColor(name);
+        a.addEventListener('click',e=>openTeamLink(e,name));
+        cell.replaceChildren(sw,a);cell.title=name;
+      }
       els.matchScore1.textContent=final.score1;
       els.matchScore2.textContent=final.score2;
       els.matchRow1.classList.toggle('winner',team1Wins);
       els.matchRow2.classList.toggle('winner',team2Wins);
       els.matchHeadline.textContent=`${winnerName} projected to win${isRegTie?' in OT':''}`;
+      const favP=team1Wins?displayP1:100-displayP1;
+      $('matchFinal').textContent=`${p.a.name} ${final.score1}, ${p.b.name} ${final.score2}${isRegTie?' (OT)':''}`;
+      $('matchTotal').textContent=(p.s1+p.s2).toFixed(1);
+      $('matchFavLabel').textContent=`${winnerName} win probability`;$('matchFavProb').textContent=`${favP.toFixed(1)}%`;
+      els.matchSubheadline.classList.toggle('hidden',!isRegTie);
       els.matchSubheadline.textContent=isRegTie
-        ?`Regulation projection ${d1}-${d2} • projected final ${final.score1}-${final.score2} (OT) • OT: ${p.a.name} ${p.otP1.toFixed(1)}% • ${p.b.name} ${(100-p.otP1).toFixed(1)}%`
-        :`${p.a.name} ${p.p1.toFixed(1)}% • ${p.b.name} ${(100-p.p1).toFixed(1)}%`;
+        ?`Regulation projection ${d1}-${d2}; overtime: ${p.a.name} ${p.otP1.toFixed(1)}%, ${p.b.name} ${(100-p.otP1).toFixed(1)}%.`
+        :`${p.a.name} ${p.p1.toFixed(1)}% • ${p.b.name} ${(100-p.p1).toFixed(1)}%.`;
       els.matchResult.dataset.p1=String(displayP1);
+      $('matchEffLabel1').textContent=`${p.a.name} pts/drive`;$('matchEffLabel2').textContent=`${p.b.name} pts/drive`;$('matchWinLabel').textContent=`${p.a.name} win prob.`;
       els.matchDrives.textContent=p.drives.toFixed(2);
       els.matchEff1.textContent=(p.ra/100).toFixed(3);
       els.matchEff2.textContent=(p.rb/100).toFixed(3);
@@ -1647,7 +1686,7 @@
     });
 
     // ---------- Conference chart ----------
-    const CONF_COLORS=["#0057b8","#d62728","#2ca02c","#9467bd","#ff7f0e","#17becf","#8c564b","#e377c2","#7f7f7f","#bcbd22","#1f77b4","#c51b8a","#238b45","#6a51a3"];
+    const CONF_COLORS=[...EXCEL.palette,"#255E91","#43682B","#698ED0","#F1975A"];
     const METRIC_LABELS={AdjRtg:"Adjusted Rating",NetRtg:"Net Rating",Ortg:"Offensive Rating",DRtg:"Defensive Rating",SOS:"Strength of Schedule"};
     function normalizeHexColor(value,fallback="#777777"){
       const s=String(value||"").trim();
@@ -1768,7 +1807,7 @@
         const chooseLabelPlacement=item=>{
           const {ds,di,el,pi,p,isFocus}=item;
           const text=p.team;
-          ctx.font=isFocus?'800 12px system-ui':'700 11px system-ui';
+          ctx.font=isFocus?`700 12px ${CHART_FONT}`:`600 11px ${CHART_FONT}`;
           const w=ctx.measureText(text).width;
           const h=isFocus?14:13;
           const nearbySide=nearbyVerticalSide(item);
@@ -1891,7 +1930,7 @@
 
         const drawLabel=({ds,di,el,pi,p,isFocus})=>{
           const text=p.team;
-          ctx.font=isFocus?'800 12px system-ui':'700 11px system-ui';
+          ctx.font=isFocus?`700 12px ${CHART_FONT}`:`600 11px ${CHART_FONT}`;
           const chosen=labelPlacements.get(`${di}:${pi}`);
           if(!chosen)return;
           const {x,y,align}=chosen;
@@ -1910,7 +1949,7 @@
           ctx.lineJoin='round';
           const labelColor=pointColor||ds.borderColor||'#777777';
           const outlineColor=needsPrimaryOutline(labelColor)?teamPrimaryColor(text):'rgba(255,255,255,.99)';
-          ctx.lineWidth=needsPrimaryOutline(labelColor)?3:4;
+          ctx.lineWidth=needsPrimaryOutline(labelColor)?2.5:3;
           ctx.strokeStyle=outlineColor;
           ctx.strokeText(text,x,y);
           ctx.fillStyle=labelColor;
@@ -2012,7 +2051,7 @@
           label:conf,data:arr.map(t=>({x:t.conferenceRank,y:t[metric],...t})),
           borderColor:color,backgroundColor:color,
           pointBackgroundColor:pointColors,pointBorderColor:arr.map((t,i)=>teamDotOutline(t.team,pointColors[i])),
-          pointBorderWidth:1.5,pointRadius:5,pointHoverRadius:7,borderWidth:2,tension:.15,showLine:true
+          pointBorderWidth:1,pointRadius:4.5,pointHoverRadius:6.5,borderWidth:2,showLine:true
         });
       }
 
@@ -2032,9 +2071,9 @@
             if(p?.team){APP.team=p.team;setView('team',{team:p.team})}
           },
           plugins:{
-            title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:20,weight:'700'}},
-            legend:{position:'top',labels:{
-              usePointStyle:true,boxWidth:10,font:{size:11},
+            title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`},
+            legend:{labels:{
+              usePointStyle:true,boxWidth:8,boxHeight:8,
               generateLabels(chart){
                 return chart.data.datasets.map((ds,i)=>({text:ds.label,fillStyle:ds.borderColor,strokeStyle:ds.borderColor,lineWidth:1,hidden:!chart.isDatasetVisible(i),datasetIndex:i,pointStyle:'circle'}));
               }
@@ -2045,8 +2084,8 @@
             }}
           },
           scales:{
-            x:{min:1,max:Math.max(2,maxRank),ticks:{stepSize:1},title:{display:true,text:'Rank Within Conference'}},
-            y:{reverse:metric==='DRtg',title:{display:true,text:METRIC_LABELS[metric]}}
+            x:{min:1,max:Math.max(2,maxRank),ticks:{stepSize:1},border:{display:true},title:{display:true,text:'Rank Within Conference'}},
+            y:{reverse:metric==='DRtg',border:{display:false},title:{display:true,text:METRIC_LABELS[metric]}}
           }
         }
       });
@@ -2089,7 +2128,7 @@
       });
       const o=chart.options;
       o.plugins.legend.display=false;
-      o.plugins.title.font={size:14,weight:'700'};
+      o.plugins.title.font={size:14,weight:'normal'};
       o.scales.x.ticks={...o.scales.x.ticks,font:{size:10}};
       o.scales.y.ticks={...(o.scales.y.ticks||{}),font:{size:10}};
       o.scales.x.title={...o.scales.x.title,font:{size:11}};
@@ -2255,7 +2294,7 @@
       if(!rows.length){els.teamTrendWrap.classList.add('hidden');els.teamTrendEmpty.classList.remove('hidden');APP.teamTrendChart?.destroy();APP.teamTrendChart=null;applyTrendPhoneLayout();return}
       els.teamTrendWrap.classList.remove('hidden');els.teamTrendEmpty.classList.add('hidden');
 
-      const metrics=[['AdjRtg','Adjusted Rating','#0057b8'],['NetRtg','Net Rating','#d62728'],['Ortg','Offensive Rating','#2ca02c'],['DRtg','Defensive Rating','#9467bd'],['AdjRk','Overall Rank','#ff7f0e'],['SOS','Strength of Schedule','#8c564b'],['Win %','Win %','#111'],['PyW %','Pythagorean Win %','#e377c2']];
+      const metrics=[['AdjRtg','Adjusted Rating','#4472C4'],['NetRtg','Net Rating','#ED7D31'],['Ortg','Offensive Rating','#70AD47'],['DRtg','Defensive Rating','#FFC000'],['AdjRk','Overall Rank','#264478'],['SOS','Strength of Schedule','#9E480E'],['Win %','Win %','#636363'],['PyW %','Pythagorean Win %','#5B9BD5']];
       // Historical ranking files have used both "Ortg" and "ORtg" for
       // offensive rating. Normalize that schema difference for the trend chart.
       const trendMetricValue=(row,key)=>{
@@ -2366,10 +2405,12 @@
         graphPlottedRows.push(row||postseasonCarry||null);
       });
 
-      const scales={x:{title:{display:true,text:'Week'}}};
-      available.forEach(([k],i)=>{scales[`y${i}`]={display:false,reverse:k==='AdjRk'||k==='DRtg',min:["Win %","PyW %"].includes(k)?0:undefined,max:["Win %","PyW %"].includes(k)?1:undefined,grid:{drawOnChartArea:i===0}}});
+      // Each metric has its own hidden scale. The first one stays switched on
+      // (numbers hidden) only to draw Excel-style horizontal gridlines.
+      const scales={x:{grid:{display:false},border:{display:true},title:{display:true,text:'Week'}}};
+      available.forEach(([k],i)=>{scales[`y${i}`]={display:i===0,ticks:{display:false},border:{display:false},reverse:k==='AdjRk'||k==='DRtg',min:["Win %","PyW %"].includes(k)?0:undefined,max:["Win %","PyW %"].includes(k)?1:undefined,grid:{drawOnChartArea:i===0}}});
       APP.teamTrendChart?.destroy();
-      APP.teamTrendChart=new Chart(els.teamTrendChart,{type:'line',data:{labels:graphWeekSlots.map(w=>`Week ${w}`),datasets:available.map(([k,label,color],i)=>({_metricKey:k,label,data:graphPlottedRows.map(r=>r?trendMetricValue(r,k):null),borderColor:color,backgroundColor:color,yAxisID:`y${i}`,borderWidth:2,pointRadius:graphPlottedRows.map(r=>r?(r._current?4:3):0),pointStyle:graphPlottedRows.map(r=>r?(r._current?'rectRot':'circle'):'circle'),tension:.15,spanGaps:true,hidden:APP.teamTrendHidden.has(k)}))},options:{responsive:true,maintainAspectRatio:false,...(refresh?{animation:false}:{}),interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:10},onClick(e,legendItem,legend){const chart=legend.chart,idx=legendItem.datasetIndex;if(!Number.isInteger(idx))return;const dataset=chart.data.datasets[idx],key=String(dataset?._metricKey||'');if(!key)return;if(chart.isDatasetVisible(idx)){chart.hide(idx);APP.teamTrendHidden.add(key)}else{chart.show(idx);APP.teamTrendHidden.delete(key)}saveTeamTrendVisibility()}},tooltip:{callbacks:{afterTitle(items){const idx=items?.[0]?.dataIndex;return graphPlottedRows[idx]?._current?'Current ratings (not yet archived)':''}}}},scales}});
+      APP.teamTrendChart=new Chart(els.teamTrendChart,{type:'line',data:{labels:graphWeekSlots.map(w=>`Week ${w}`),datasets:available.map(([k,label,color],i)=>({_metricKey:k,label,data:graphPlottedRows.map(r=>r?trendMetricValue(r,k):null),borderColor:color,backgroundColor:color,yAxisID:`y${i}`,pointRadius:graphPlottedRows.map(r=>r?(r._current?4.5:3):0),pointStyle:graphPlottedRows.map(r=>r?(r._current?'rectRot':'circle'):'circle'),spanGaps:true,hidden:APP.teamTrendHidden.has(k)}))},options:{responsive:true,maintainAspectRatio:false,...(refresh?{animation:false}:{}),interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,boxHeight:8},onClick(e,legendItem,legend){const chart=legend.chart,idx=legendItem.datasetIndex;if(!Number.isInteger(idx))return;const dataset=chart.data.datasets[idx],key=String(dataset?._metricKey||'');if(!key)return;if(chart.isDatasetVisible(idx)){chart.hide(idx);APP.teamTrendHidden.add(key)}else{chart.show(idx);APP.teamTrendHidden.delete(key)}saveTeamTrendVisibility()}},tooltip:{callbacks:{afterTitle(items){const idx=items?.[0]?.dataIndex;return graphPlottedRows[idx]?._current?'Current ratings (not yet archived)':''}}}},scales}});
       applyTrendPhoneLayout();
     }
     // Phones show the same lines as desktop. The buttons above the chart act as
@@ -2399,8 +2440,9 @@
       datasets.forEach(ds=>{
         const scale=chart.options.scales[ds.yAxisID];if(!scale)return;
         const only=shown.length===1&&shown[0]===ds;
-        scale.display=only;
-        scale.ticks={...(scale.ticks||{}),font:{size:10},maxTicksLimit:5};
+        scale.display=only||ds.yAxisID==='y0';
+        scale.grid={...(scale.grid||{}),drawOnChartArea:only||(shown.length!==1&&ds.yAxisID==='y0')};
+        scale.ticks={...(scale.ticks||{}),display:only,font:{size:10},maxTicksLimit:5};
       });
       chart.options.plugins.legend.display=false;
       chart.options.scales.x.ticks={...(chart.options.scales.x.ticks||{}),font:{size:10},maxRotation:0,autoSkip:true};
@@ -2647,7 +2689,7 @@
         }
         ctx.restore();
       }};
-      const chart=new Chart(canvas,{type:'scatter',data:{datasets},plugins:[qualityOverlayPlugin,readableLabels],options:{responsive:true,maintainAspectRatio:false,animation:false,onClick(e,active,ch){if(!active.length)return;const h=active[0],p=ch.data.datasets[h.datasetIndex].data[h.index];if(p?.team){APP.team=p.team;setView('team',{team:p.team})}},plugins:{title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:15,weight:'700'}},legend:{position:'top',onClick:()=>{},labels:{usePointStyle:true,boxWidth:9,font:{size:10},generateLabels:()=>[{text:teamRow.Team,fillStyle:focusColors.team1,strokeStyle:teamDotOutline(teamRow.Team,focusColors.team1),lineWidth:1,pointStyle:'circle'},{text:oppRow.Team,fillStyle:focusColors.team2,strokeStyle:teamDotOutline(oppRow.Team,focusColors.team2),lineWidth:1,pointStyle:'circle'}]}},tooltip:{filter:(item,index)=>index===0,callbacks:{title:i=>i[0]?.raw?.team||'',label:c=>{const r=c.raw;if(!r)return'';return [`Conference: ${r.conference}`,`Conference rank: ${r.conferenceRank}`,`${METRIC_LABELS[metric]}: ${Number(r[metric]).toFixed(3)}`]}}}},scales:{x:{min:.6,max:Math.max(2,maxRank)+.4,ticks:{stepSize:1,font:{size:10},callback:value=>Number.isInteger(value)&&value>=1?value:''},title:{display:true,text:'Rank Within Conference'}},y:{...qualityYBounds,reverse:metric==='DRtg',ticks:{font:{size:10}},title:{display:true,text:METRIC_LABELS[metric]}}}}});
+      const chart=new Chart(canvas,{type:'scatter',data:{datasets},plugins:[qualityOverlayPlugin,readableLabels],options:{responsive:true,maintainAspectRatio:false,animation:false,onClick(e,active,ch){if(!active.length)return;const h=active[0],p=ch.data.datasets[h.datasetIndex].data[h.index];if(p?.team){APP.team=p.team;setView('team',{team:p.team})}},plugins:{title:{display:true,text:`${APP.year} ${METRIC_LABELS[metric]} by Rank Within Conference`,font:{size:15,weight:'normal'}},legend:{onClick:()=>{},labels:{usePointStyle:true,boxWidth:8,boxHeight:8,font:{size:11},generateLabels:()=>[{text:teamRow.Team,fillStyle:focusColors.team1,strokeStyle:teamDotOutline(teamRow.Team,focusColors.team1),lineWidth:1,pointStyle:'circle'},{text:oppRow.Team,fillStyle:focusColors.team2,strokeStyle:teamDotOutline(oppRow.Team,focusColors.team2),lineWidth:1,pointStyle:'circle'}]}},tooltip:{filter:(item,index)=>index===0,callbacks:{title:i=>i[0]?.raw?.team||'',label:c=>{const r=c.raw;if(!r)return'';return [`Conference: ${r.conference}`,`Conference rank: ${r.conferenceRank}`,`${METRIC_LABELS[metric]}: ${Number(r[metric]).toFixed(3)}`]}}}},scales:{x:{min:.6,max:Math.max(2,maxRank)+.4,border:{display:true},ticks:{stepSize:1,font:{size:11},callback:value=>Number.isInteger(value)&&value>=1?value:''},title:{display:true,text:'Rank Within Conference'}},y:{...qualityYBounds,reverse:metric==='DRtg',border:{display:false},ticks:{font:{size:11}},title:{display:true,text:METRIC_LABELS[metric]}}}}});
       // After a data refresh, each team slides from where it was drawn to its new spot.
       if(previousPositions?.size)requestAnimationFrame(()=>animateComparisonToTargets(chart));
       return chart
