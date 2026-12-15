@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-14T19:30:56.758823+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-15T22:35:58.922549+00:00",
+  "liveGames": [
+    {
+      "id": 401874403,
+      "status": "in_progress",
+      "homeTeam": "Tulsa",
+      "awayTeam": "Kennesaw State",
+      "homeConference": "American Athletic",
+      "awayConference": "Conference USA",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "14:03",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Kennesaw State",
+    "Tulsa"
+  ]
 }
