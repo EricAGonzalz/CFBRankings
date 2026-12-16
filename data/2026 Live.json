@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-16T02:06:07.395595+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-16T02:11:05.757328+00:00",
+  "liveGames": [
+    {
+      "id": 401874404,
+      "status": "in_progress",
+      "homeTeam": "North Texas",
+      "awayTeam": "Buffalo",
+      "homeConference": "American Athletic",
+      "awayConference": "Mid-American",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:25",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
+    }
+  ],
+  "liveTeams": [
+    "Buffalo",
+    "North Texas"
+  ]
 }
