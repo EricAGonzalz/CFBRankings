@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-19T04:30:56.121284+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-19T17:15:48.555781+00:00",
+  "liveGames": [
+    {
+      "id": 401874296,
+      "status": "in_progress",
+      "homeTeam": "Tennessee",
+      "awayTeam": "Iowa",
+      "homeConference": "SEC",
+      "awayConference": "Big Ten",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:32",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Iowa",
+    "Tennessee"
+  ]
 }
