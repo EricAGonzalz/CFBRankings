@@ -1,25 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-19T20:40:57.448834+00:00",
+  "updatedAt": "2026-12-19T20:45:55.258136+00:00",
   "liveGames": [
     {
-      "id": 401874296,
+      "id": 401874297,
       "status": "in_progress",
-      "homeTeam": "Tennessee",
-      "awayTeam": "Iowa",
+      "homeTeam": "Texas",
+      "awayTeam": "Boise State",
       "homeConference": "SEC",
-      "awayConference": "Big Ten",
-      "homePoints": 24.0,
-      "awayPoints": 25.0,
-      "period": 4,
-      "clock": "01:02",
-      "completedDrives": 27,
-      "homeOffensiveDrives": 13,
-      "awayOffensiveDrives": 14
+      "awayConference": "Pac-12",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:41",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
     }
   ],
   "liveTeams": [
-    "Iowa",
-    "Tennessee"
+    "Boise State",
+    "Texas"
   ]
 }
