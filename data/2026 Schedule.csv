@@ -34,7 +34,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,10,401856740,Alabama,SEC,LSU,SEC,Away,2026-11-07T20:30:00.000Z,True,False,31,13,W,17,9,127.451
 2026,11,401856889,Alabama,SEC,Vanderbilt,SEC,Away,2026-11-14T17:45:00.000Z,True,False,21,6,W,119,88,-30.209
 2026,13,401856757,Alabama,SEC,Auburn,SEC,Home,2026-11-29T00:30:00.000Z,True,False,23,30,L,54,36,59.037
-2026,1,401874407,App State,Sun Belt,Middle Tennessee,Conference USA,Away,2026-12-21T16:00:00.000Z,False,False,,,,91,109,-64.969
+2026,1,401874407,App State,Sun Belt,Middle Tennessee,Conference USA,Away,2026-12-21T16:00:00.000Z,False,True,0,0,,91,109,-64.969
 2026,2,401864571,App State,Sun Belt,East Carolina,American Athletic,Away,2026-09-12T16:00:00.000Z,True,False,27,24,W,93,108,-64.350
 2026,3,401864574,App State,Sun Belt,Charlotte,American Athletic,Home,2026-09-19T22:00:00.000Z,True,False,26,21,W,133,130,-129.855
 2026,4,401864572,App State,Sun Belt,NC State,ACC,Away,2026-09-26T23:30:00.000Z,True,False,31,41,L,109,105,-59.901
@@ -495,6 +495,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,14,401869534,Indiana,Big Ten,UCLA,Big Ten,Home,2026-12-06T01:00:00.000Z,True,False,31,21,W,23,25,76.938
 2026,1,401858426,Iowa,Big Ten,Northern Illinois,Mountain West,Home,2026-09-05T20:15:00.000Z,True,False,40,0,W,132,131,-133.101
 2026,1,401874296,Iowa,Big Ten,Tennessee,SEC,Away,2026-12-19T17:00:00.000Z,True,False,25,24,W,15,10,124.861
+2026,1,401874320,Iowa,Big Ten,Notre Dame,FBS Independents,Away,2027-01-01T17:00:00.000Z,False,False,,,,1,2,210.483
 2026,2,401856788,Iowa,Big Ten,Iowa State,Big 12,Home,2026-09-12T23:30:00.000Z,True,False,16,13,W,69,53,18.528
 2026,4,401858463,Iowa,Big Ten,Michigan,Big Ten,Away,2026-09-26T19:30:00.000Z,True,False,20,19,W,83,61,7.071
 2026,5,401858473,Iowa,Big Ten,Ohio State,Big Ten,Home,2026-10-03T19:30:00.000Z,True,False,14,31,L,5,6,159.324
@@ -708,6 +709,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401862838,Memphis,American Athletic,Temple,American Athletic,Home,2026-11-27T20:30:00.000Z,True,False,31,35,L,101,111,-69.119
 2026,1,401858206,Miami,ACC,Stanford,ACC,Away,2026-09-05T01:00:00.000Z,True,False,45,6,W,123,106,-61.386
 2026,1,401874298,Miami,ACC,Texas Tech,Big 12,Home,2026-12-20T00:30:00.000Z,True,False,35,33,W,18,15,105.979
+2026,1,401874299,Miami,ACC,Utah,Big 12,Away,2026-12-31T00:30:00.000Z,False,False,,,,9,8,127.732
 2026,3,401858226,Miami,ACC,Wake Forest,ACC,Away,2026-09-18T23:30:00.000Z,True,False,33,20,W,3,4,164.790
 2026,4,401858238,Miami,ACC,Central Michigan,Mid-American,Home,2026-09-26T22:30:00.000Z,True,False,52,3,W,87,104,-54.613
 2026,5,401858249,Miami,ACC,Clemson,ACC,Away,2026-10-03T23:30:00.000Z,True,False,41,13,W,74,64,4.250
@@ -755,7 +757,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401858521,Michigan State,Big Ten,Washington,Big Ten,Home,2026-11-14T22:30:00.000Z,True,False,14,21,L,52,39,48.705
 2026,12,401858529,Michigan State,Big Ten,Oregon,Big Ten,Home,2026-11-21T01:00:00.000Z,True,False,7,45,L,40,18,98.627
 2026,13,401858542,Michigan State,Big Ten,Rutgers,Big Ten,Away,2026-11-28T21:15:00.000Z,True,False,25,21,W,126,110,-65.187
-2026,1,401874407,Middle Tennessee,Conference USA,App State,Sun Belt,Home,2026-12-21T16:00:00.000Z,False,False,,,,89,116,-76.061
+2026,1,401874407,Middle Tennessee,Conference USA,App State,Sun Belt,Home,2026-12-21T16:00:00.000Z,False,True,0,0,,89,116,-76.061
 2026,2,401871045,Middle Tennessee,Conference USA,Marshall,Sun Belt,Away,2026-09-12T23:00:00.000Z,True,False,26,28,L,106,120,-85.053
 2026,3,401864443,Middle Tennessee,Conference USA,Nevada,Mountain West,Home,2026-09-19T23:00:00.000Z,True,False,27,20,W,64,90,-31.289
 2026,4,401871048,Middle Tennessee,Conference USA,Jacksonville State,Conference USA,Away,2026-09-26T23:00:00.000Z,True,False,13,23,L,43,60,7.219
@@ -944,6 +946,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401858530,Northwestern,Big Ten,Minnesota,Big Ten,Away,2026-11-21T17:00:00.000Z,True,False,17,20,L,105,85,-28.881
 2026,13,401858537,Northwestern,Big Ten,Illinois,Big Ten,Home,2026-11-28T17:30:00.000Z,True,False,31,17,W,77,50,25.972
 2026,1,401858438,Notre Dame,FBS Independents,Wisconsin,Big Ten,Home,2026-09-06T23:30:00.000Z,True,False,41,13,W,19,17,100.151
+2026,1,401874320,Notre Dame,FBS Independents,Iowa,Big Ten,Home,2027-01-01T17:00:00.000Z,False,False,,,,13,11,115.471
 2026,2,401859184,Notre Dame,FBS Independents,Rice,American Athletic,Home,2026-09-12T19:30:00.000Z,True,False,52,0,W,127,123,-95.279
 2026,3,401858453,Notre Dame,FBS Independents,Michigan State,Big Ten,Home,2026-09-19T23:30:00.000Z,True,False,27,10,W,99,68,-0.592
 2026,4,401858467,Notre Dame,FBS Independents,Purdue,Big Ten,Away,2026-09-26T18:00:00.000Z,True,False,49,10,W,124,93,-33.628
@@ -1273,6 +1276,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401856765,Tennessee,SEC,Vanderbilt,SEC,Away,2026-11-29T00:00:00.000Z,True,False,26,12,W,119,88,-30.209
 2026,1,401856667,Texas,SEC,Texas State,Pac-12,Home,2026-09-05T19:30:00.000Z,True,False,59,7,W,59,59,9.712
 2026,1,401874297,Texas,SEC,Boise State,Pac-12,Home,2026-12-19T20:30:00.000Z,True,False,44,18,W,27,27,70.916
+2026,1,401874321,Texas,SEC,Wake Forest,ACC,Away,2027-01-02T01:00:00.000Z,False,False,,,,3,4,164.790
 2026,2,401856682,Texas,SEC,Ohio State,Big Ten,Home,2026-09-12T23:30:00.000Z,True,False,24,23,W,5,6,159.324
 2026,3,401856693,Texas,SEC,UTSA,American Athletic,Home,2026-09-20T00:00:00.000Z,True,False,30,6,W,55,62,6.583
 2026,4,401856704,Texas,SEC,Tennessee,SEC,Away,2026-09-26T16:00:00.000Z,True,False,20,17,W,15,10,124.861
@@ -1480,6 +1484,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401862836,UTSA,American Athletic,UAB,American Athletic,Away,2026-11-22T01:00:00.000Z,True,False,19,17,W,80,101,-51.103
 2026,13,401862840,UTSA,American Athletic,Tulsa,American Athletic,Home,2026-11-27T17:00:00.000Z,True,False,28,22,W,31,49,27.869
 2026,14,401869532,UTSA,American Athletic,North Texas,American Athletic,Home,2026-12-06T01:00:00.000Z,True,False,39,38,W,44,52,18.798
+2026,1,401874299,Utah,Big 12,Miami,ACC,Home,2026-12-31T00:30:00.000Z,False,False,,,,6,5,161.142
 2026,2,401856670,Utah,Big 12,Arkansas,SEC,Home,2026-09-13T02:15:00.000Z,True,False,43,10,W,115,75,-11.527
 2026,3,401856801,Utah,Big 12,Utah State,Pac-12,Home,2026-09-19T19:30:00.000Z,True,False,33,0,W,88,81,-24.457
 2026,4,401856816,Utah,Big 12,Iowa State,Big 12,Away,2026-09-26T19:30:00.000Z,True,False,31,17,W,69,53,18.528
@@ -1539,6 +1544,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401858302,Virginia Tech,ACC,Miami,ACC,Away,2026-11-22T00:00:00.000Z,True,False,20,28,L,6,5,161.142
 2026,13,401858317,Virginia Tech,ACC,Virginia,ACC,Home,2026-11-28T20:00:00.000Z,True,False,13,37,L,49,51,23.222
 2026,1,401858204,Wake Forest,ACC,Akron,Mid-American,Home,2026-09-03T23:00:00.000Z,True,False,38,16,W,135,135,-149.176
+2026,1,401874321,Wake Forest,ACC,Texas,SEC,Home,2027-01-02T01:00:00.000Z,False,False,,,,12,3,170.853
 2026,2,401858224,Wake Forest,ACC,Purdue,Big Ten,Away,2026-09-12T16:00:00.000Z,True,False,38,36,W,124,93,-33.628
 2026,3,401858226,Wake Forest,ACC,Miami,ACC,Home,2026-09-18T23:30:00.000Z,True,False,20,33,L,6,5,161.142
 2026,4,401858243,Wake Forest,ACC,Louisville,ACC,Away,2026-09-26T16:00:00.000Z,True,False,30,27,W,22,26,74.771

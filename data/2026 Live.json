@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-20T05:16:32.255853+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-21T16:06:31.103948+00:00",
+  "liveGames": [
+    {
+      "id": 401874407,
+      "status": "in_progress",
+      "homeTeam": "Middle Tennessee",
+      "awayTeam": "App State",
+      "homeConference": "Conference USA",
+      "awayConference": "Sun Belt",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:39",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "App State",
+    "Middle Tennessee"
+  ]
 }
