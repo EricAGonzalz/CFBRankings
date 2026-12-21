@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-21T19:21:23.944527+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-21T19:36:22.424951+00:00",
+  "liveGames": [
+    {
+      "id": 401874408,
+      "status": "in_progress",
+      "homeTeam": "Texas State",
+      "awayTeam": "Western Michigan",
+      "homeConference": "Pac-12",
+      "awayConference": "Mid-American",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:25",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Texas State",
+    "Western Michigan"
+  ]
 }
