@@ -409,7 +409,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401856753,Georgia,SEC,South Carolina,SEC,Away,2026-11-22T00:30:00.000Z,True,False,34,6,W,65,44,41.061
 2026,13,401856760,Georgia,SEC,Georgia Tech,ACC,Home,2026-11-28T20:30:00.000Z,True,False,63,0,W,128,112,-70.388
 2026,14,401869545,Georgia,SEC,Texas,SEC,Home,2026-12-05T21:00:00.000Z,True,False,34,17,W,12,3,172.511
-2026,1,401874410,Georgia Southern,Sun Belt,Toledo,Mid-American,Home,2026-12-22T22:00:00.000Z,False,False,,,,36,73,-8.008
+2026,1,401874410,Georgia Southern,Sun Belt,Toledo,Mid-American,Home,2026-12-22T22:00:00.000Z,False,True,0,0,,36,73,-8.008
 2026,2,401858219,Georgia Southern,Sun Belt,Clemson,ACC,Away,2026-09-12T23:30:00.000Z,True,False,7,22,L,75,62,4.458
 2026,3,401869948,Georgia Southern,Sun Belt,Jacksonville State,Conference USA,Away,2026-09-19T23:00:00.000Z,True,False,27,31,L,43,63,3.273
 2026,4,401856806,Georgia Southern,Sun Belt,Houston,Big 12,Home,2026-09-26T20:00:00.000Z,True,False,28,42,L,45,32,65.875
@@ -1326,7 +1326,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401856879,Texas Tech,Big 12,TCU,Big 12,Home,2026-11-27T01:00:00.000Z,True,False,48,27,W,68,47,32.459
 2026,14,401869533,Texas Tech,Big 12,Utah,Big 12,Away,2026-12-05T01:00:00.000Z,True,False,33,34,L,9,8,128.071
 2026,1,401858429,Toledo,Mid-American,Michigan State,Big Ten,Away,2026-09-05T00:00:00.000Z,True,False,20,30,L,98,67,-1.023
-2026,1,401874410,Toledo,Mid-American,Georgia Southern,Sun Belt,Away,2026-12-22T22:00:00.000Z,False,False,,,,10,29,70.065
+2026,1,401874410,Toledo,Mid-American,Georgia Southern,Sun Belt,Away,2026-12-22T22:00:00.000Z,False,True,0,0,,10,29,70.065
 2026,3,401862774,Toledo,Mid-American,Temple,American Athletic,Home,2026-09-19T19:00:00.000Z,True,False,49,48,W,101,111,-68.789
 2026,4,401860893,Toledo,Mid-American,San Diego State,Pac-12,Home,2026-09-26T16:00:00.000Z,True,False,41,16,W,108,96,-43.267
 2026,5,401866431,Toledo,Mid-American,Ball State,Mid-American,Away,2026-10-03T18:00:00.000Z,True,False,39,24,W,131,132,-138.182

@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-22T22:05:51.878756+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-22T22:10:59.809707+00:00",
+  "liveGames": [
+    {
+      "id": 401874410,
+      "status": "in_progress",
+      "homeTeam": "Georgia Southern",
+      "awayTeam": "Toledo",
+      "homeConference": "Sun Belt",
+      "awayConference": "Mid-American",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:08",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
+    }
+  ],
+  "liveTeams": [
+    "Georgia Southern",
+    "Toledo"
+  ]
 }
