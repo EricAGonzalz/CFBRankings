@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-24T00:41:20.506041+00:00",
+  "updatedAt": "2026-12-24T00:46:27.652760+00:00",
   "liveGames": [
     {
       "id": 401874413,
@@ -12,14 +12,31 @@
       "homePoints": 31.0,
       "awayPoints": 0.0,
       "period": 3,
-      "clock": "06:30",
-      "completedDrives": 12,
-      "homeOffensiveDrives": 6,
+      "clock": "03:30",
+      "completedDrives": 13,
+      "homeOffensiveDrives": 7,
       "awayOffensiveDrives": 6
+    },
+    {
+      "id": 401915245,
+      "status": "in_progress",
+      "homeTeam": "Oregon State",
+      "awayTeam": "Stanford",
+      "homeConference": "Pac-12",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 7.0,
+      "period": 1,
+      "clock": "14:08",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
     "Air Force",
+    "Oregon State",
+    "Stanford",
     "UTSA"
   ]
 }
