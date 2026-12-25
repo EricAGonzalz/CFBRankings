@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-24T23:06:21.030110+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-25T00:06:20.175541+00:00",
+  "liveGames": [
+    {
+      "id": 401874416,
+      "status": "in_progress",
+      "homeTeam": "UNLV",
+      "awayTeam": "San Diego State",
+      "homeConference": "Mountain West",
+      "awayConference": "Pac-12",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:48",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "San Diego State",
+    "UNLV"
+  ]
 }
