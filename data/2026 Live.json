@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-26T19:36:26.750628+00:00",
+  "updatedAt": "2026-12-26T19:41:23.943958+00:00",
   "liveGames": [
     {
       "id": 401874417,
@@ -10,16 +10,33 @@
       "homeConference": "Big Ten",
       "awayConference": "ACC",
       "homePoints": 17.0,
-      "awayPoints": 7.0,
+      "awayPoints": 14.0,
       "period": 4,
-      "clock": "12:10",
-      "completedDrives": 14,
+      "clock": "10:01",
+      "completedDrives": 15,
       "homeOffensiveDrives": 7,
-      "awayOffensiveDrives": 7
+      "awayOffensiveDrives": 8
+    },
+    {
+      "id": 401874418,
+      "status": "in_progress",
+      "homeTeam": "Pittsburgh",
+      "awayTeam": "James Madison",
+      "homeConference": "ACC",
+      "awayConference": "Sun Belt",
+      "homePoints": 0.0,
+      "awayPoints": 7.0,
+      "period": 1,
+      "clock": "01:15",
+      "completedDrives": 3,
+      "homeOffensiveDrives": 2,
+      "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
+    "James Madison",
     "Northwestern",
+    "Pittsburgh",
     "Virginia"
   ]
 }
