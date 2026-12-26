@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-25T03:36:24.197325+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-26T17:11:26.346913+00:00",
+  "liveGames": [
+    {
+      "id": 401874417,
+      "status": "in_progress",
+      "homeTeam": "Northwestern",
+      "awayTeam": "Virginia",
+      "homeConference": "Big Ten",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "14:06",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
+    }
+  ],
+  "liveTeams": [
+    "Northwestern",
+    "Virginia"
+  ]
 }
