@@ -76,7 +76,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,5,401856711,Arkansas,SEC,Texas A&M,SEC,Away,2026-10-03T23:00:00.000Z,True,False,7,34,L,74,43,42.983
 2026,6,401856713,Arkansas,SEC,Tennessee,SEC,Home,2026-10-10T20:15:00.000Z,True,False,17,24,L,15,10,124.595
 2026,7,401856726,Arkansas,SEC,Vanderbilt,SEC,Away,2026-10-17T23:00:00.000Z,True,False,31,21,W,119,91,-31.075
-2026,9,401856733,Arkansas,SEC,Missouri,SEC,Home,2026-10-31T23:45:00.000Z,True,False,10,34,L,54,32,65.633
+2026,9,401856733,Arkansas,SEC,Missouri,SEC,Home,2026-10-31T23:45:00.000Z,True,False,10,34,L,53,32,65.633
 2026,10,401856738,Arkansas,SEC,Auburn,SEC,Away,2026-11-07T17:45:00.000Z,True,False,23,26,L,55,36,58.837
 2026,11,401856882,Arkansas,SEC,South Carolina,SEC,Home,2026-11-15T00:45:00.000Z,True,False,34,6,W,65,45,40.970
 2026,12,401856755,Arkansas,SEC,Texas,SEC,Away,2026-11-21T20:30:00.000Z,True,False,3,45,L,12,3,171.124
@@ -141,7 +141,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401866464,Ball State,Mid-American,Ohio,Mid-American,Away,2026-11-18T00:00:00.000Z,True,False,28,35,L,52,93,-32.832
 2026,13,401866474,Ball State,Mid-American,Central Michigan,Mid-American,Home,2026-11-28T17:00:00.000Z,True,False,10,17,L,88,103,-54.472
 2026,1,401856636,Baylor,Big 12,Auburn,SEC,Away,2026-09-05T19:30:00.000Z,True,False,16,17,L,55,36,58.837
-2026,1,401874431,Baylor,Big 12,Missouri,SEC,Away,2027-01-01T00:30:00.000Z,False,False,,,,54,32,65.633
+2026,1,401874431,Baylor,Big 12,Missouri,SEC,Away,2027-01-01T00:30:00.000Z,False,False,,,,53,32,65.633
 2026,3,401867804,Baylor,Big 12,Louisiana Tech,Sun Belt,Home,2026-09-19T20:00:00.000Z,True,False,36,19,W,46,55,17.028
 2026,4,401856813,Baylor,Big 12,Colorado,Big 12,Home,2026-09-26T16:00:00.000Z,True,False,23,13,W,102,77,-20.519
 2026,5,401856817,Baylor,Big 12,Arizona State,Big 12,Away,2026-10-04T02:30:00.000Z,True,False,55,19,W,98,74,-13.184
@@ -207,7 +207,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,7,401858269,California,ACC,Wake Forest,ACC,Home,2026-10-18T02:30:00.000Z,True,False,7,41,L,3,4,165.266
 2026,8,401858270,California,ACC,SMU,ACC,Away,2026-10-24T16:00:00.000Z,True,False,20,59,L,60,54,17.486
 2026,9,401858277,California,ACC,NC State,ACC,Away,2026-10-31T16:00:00.000Z,True,False,10,31,L,108,105,-58.367
-2026,11,401858295,California,ACC,Virginia,ACC,Away,2026-11-14T20:30:00.000Z,True,False,7,36,L,53,59,11.492
+2026,11,401858295,California,ACC,Virginia,ACC,Away,2026-11-14T20:30:00.000Z,True,False,7,36,L,54,59,11.492
 2026,12,401858308,California,ACC,Stanford,ACC,Home,2026-11-22T00:30:00.000Z,True,False,28,44,L,120,97,-49.328
 2026,13,401858315,California,ACC,Pittsburgh,ACC,Home,2026-11-29T00:30:00.000Z,True,False,41,17,W,71,70,-6.658
 2026,1,401864498,Central Michigan,Mid-American,New Mexico,Mountain West,Away,2026-09-06T02:00:00.000Z,True,False,7,38,L,7,20,95.181
@@ -293,7 +293,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,1,401874409,Delaware,Conference USA,Miami (OH),Mid-American,Away,2026-12-22T18:30:00.000Z,True,False,9,28,L,51,78,-20.831
 2026,2,401856684,Delaware,Conference USA,Vanderbilt,SEC,Away,2026-09-12T20:15:00.000Z,True,False,26,35,L,119,91,-31.075
 2026,3,401869940,Delaware,Conference USA,Coastal Carolina,Sun Belt,Home,2026-09-19T15:30:00.000Z,True,False,22,14,W,107,114,-73.502
-2026,4,401858239,Delaware,Conference USA,Virginia,ACC,Away,2026-09-26T22:00:00.000Z,True,False,3,42,L,53,59,11.492
+2026,4,401858239,Delaware,Conference USA,Virginia,ACC,Away,2026-09-26T22:00:00.000Z,True,False,3,42,L,54,59,11.492
 2026,5,401871050,Delaware,Conference USA,Liberty,Conference USA,Home,2026-10-02T23:00:00.000Z,True,False,14,30,L,5,25,75.850
 2026,7,401871067,Delaware,Conference USA,Middle Tennessee,Conference USA,Away,2026-10-13T23:00:00.000Z,True,False,30,33,L,99,120,-89.008
 2026,8,401871069,Delaware,Conference USA,Missouri State,Conference USA,Home,2026-10-20T23:00:00.000Z,True,False,61,38,W,109,119,-87.993
@@ -308,7 +308,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,3,401858231,Duke,ACC,Stanford,ACC,Home,2026-09-19T20:00:00.000Z,True,False,35,7,W,120,97,-49.328
 2026,6,401858255,Duke,ACC,Georgia Tech,ACC,Away,2026-10-10T19:30:00.000Z,True,False,25,28,L,128,112,-69.461
 2026,7,401858266,Duke,ACC,North Carolina,ACC,Home,2026-10-17T19:30:00.000Z,True,False,20,24,L,57,41,46.072
-2026,8,401858271,Duke,ACC,Virginia,ACC,Away,2026-10-23T23:00:00.000Z,True,False,19,16,W,53,59,11.492
+2026,8,401858271,Duke,ACC,Virginia,ACC,Away,2026-10-23T23:00:00.000Z,True,False,19,16,W,54,59,11.492
 2026,9,401858279,Duke,ACC,Boston College,ACC,Home,2026-10-31T16:00:00.000Z,True,False,47,2,W,113,98,-50.790
 2026,10,401858286,Duke,ACC,NC State,ACC,Away,2026-11-07T17:30:00.000Z,True,False,41,3,W,108,105,-58.367
 2026,11,401858296,Duke,ACC,Miami,ACC,Away,2026-11-14T17:00:00.000Z,True,False,25,36,L,6,5,161.904
@@ -341,7 +341,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,1,401874429,Florida,SEC,Nebraska,Big Ten,Away,2026-12-31T17:00:00.000Z,False,False,,,,21,19,96.496
 2026,3,401856687,Florida,SEC,Auburn,SEC,Away,2026-09-19T23:00:00.000Z,True,False,44,39,W,55,36,58.837
 2026,4,401856699,Florida,SEC,Ole Miss,SEC,Home,2026-09-26T19:30:00.000Z,True,False,52,28,W,33,16,104.112
-2026,5,401856708,Florida,SEC,Missouri,SEC,Away,2026-10-03T19:30:00.000Z,True,False,17,45,L,54,32,65.633
+2026,5,401856708,Florida,SEC,Missouri,SEC,Away,2026-10-03T19:30:00.000Z,True,False,17,45,L,53,32,65.633
 2026,6,401856714,Florida,SEC,South Carolina,SEC,Home,2026-10-10T16:45:00.000Z,True,False,19,38,L,65,45,40.970
 2026,7,401856724,Florida,SEC,Texas,SEC,Away,2026-10-17T16:00:00.000Z,True,False,27,24,W,12,3,171.124
 2026,9,401856734,Florida,SEC,Georgia,SEC,Away,2026-10-31T19:30:00.000Z,True,False,8,27,L,2,1,221.218
@@ -375,7 +375,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,1,401864570,Florida State,ACC,New Mexico State,Conference USA,Home,2026-08-29T23:00:00.000Z,True,False,34,17,W,116,127,-111.448
 2026,1,401858212,Florida State,ACC,SMU,ACC,Home,2026-09-07T23:30:00.000Z,True,False,24,27,L,60,54,17.486
 2026,3,401856685,Florida State,ACC,Alabama,SEC,Away,2026-09-19T19:30:00.000Z,True,False,36,50,L,8,7,136.041
-2026,5,401858253,Florida State,ACC,Virginia,ACC,Home,2026-10-03T19:30:00.000Z,True,False,38,7,W,53,59,11.492
+2026,5,401858253,Florida State,ACC,Virginia,ACC,Home,2026-10-03T19:30:00.000Z,True,False,38,7,W,54,59,11.492
 2026,6,401858254,Florida State,ACC,Louisville,ACC,Away,2026-10-09T23:00:00.000Z,True,False,20,44,L,22,26,75.780
 2026,7,401858263,Florida State,ACC,Miami,ACC,Away,2026-10-17T23:00:00.000Z,True,False,35,43,L,6,5,161.904
 2026,9,401858280,Florida State,ACC,Clemson,ACC,Home,2026-10-31T23:00:00.000Z,True,False,24,36,L,75,62,4.405
@@ -405,7 +405,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,7,401856719,Georgia,SEC,Auburn,SEC,Home,2026-10-17T19:30:00.000Z,True,False,24,27,L,55,36,58.837
 2026,9,401856734,Georgia,SEC,Florida,SEC,Home,2026-10-31T19:30:00.000Z,True,False,27,8,W,59,30,66.810
 2026,10,401856741,Georgia,SEC,Ole Miss,SEC,Away,2026-11-08T00:30:00.000Z,True,False,42,7,W,33,16,104.112
-2026,11,401856883,Georgia,SEC,Missouri,SEC,Home,2026-11-14T20:30:00.000Z,True,False,48,21,W,54,32,65.633
+2026,11,401856883,Georgia,SEC,Missouri,SEC,Home,2026-11-14T20:30:00.000Z,True,False,48,21,W,53,32,65.633
 2026,12,401856753,Georgia,SEC,South Carolina,SEC,Away,2026-11-22T00:30:00.000Z,True,False,34,6,W,65,45,40.970
 2026,13,401856760,Georgia,SEC,Georgia Tech,ACC,Home,2026-11-28T20:30:00.000Z,True,False,63,0,W,128,112,-69.461
 2026,14,401869545,Georgia,SEC,Texas,SEC,Home,2026-12-05T21:00:00.000Z,True,False,34,17,W,12,3,171.124
@@ -543,7 +543,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,10,401869964,James Madison,Sun Belt,Southern Miss,Sun Belt,Away,2026-11-06T01:00:00.000Z,True,False,54,23,W,121,126,-107.113
 2026,11,401861967,James Madison,Sun Belt,UConn,FBS Independents,Away,2026-11-14T17:00:00.000Z,True,False,22,46,L,38,56,16.739
 2026,13,401869947,James Madison,Sun Belt,Coastal Carolina,Sun Belt,Home,2026-11-28T19:00:00.000Z,True,False,66,10,W,107,114,-73.502
-2026,2,401856678,Kansas,Big 12,Missouri,SEC,Home,2026-09-12T00:00:00.000Z,True,False,21,38,L,54,32,65.633
+2026,2,401856678,Kansas,Big 12,Missouri,SEC,Home,2026-09-12T00:00:00.000Z,True,False,21,38,L,53,32,65.633
 2026,3,401856812,Kansas,Big 12,Arizona State,Big 12,Home,2026-09-19T16:00:00.000Z,True,False,17,24,L,98,74,-13.184
 2026,5,401856807,Kansas,Big 12,Middle Tennessee,Conference USA,Home,2026-10-03T16:00:00.000Z,True,False,55,0,W,99,120,-89.008
 2026,6,401856827,Kansas,Big 12,Utah,Big 12,Away,2026-10-11T00:00:00.000Z,True,False,24,41,L,9,9,127.094
@@ -598,7 +598,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,8,401856729,Kentucky,SEC,Vanderbilt,SEC,Home,2026-10-24T23:30:00.000Z,True,False,34,17,W,119,91,-31.075
 2026,10,401856745,Kentucky,SEC,Tennessee,SEC,Away,2026-11-07T23:15:00.000Z,True,False,6,34,L,15,10,124.595
 2026,11,401856884,Kentucky,SEC,Florida,SEC,Home,2026-11-14T23:15:00.000Z,True,False,14,21,L,59,30,66.810
-2026,12,401856751,Kentucky,SEC,Missouri,SEC,Away,2026-11-22T00:30:00.000Z,True,False,14,28,L,54,32,65.633
+2026,12,401856751,Kentucky,SEC,Missouri,SEC,Away,2026-11-22T00:30:00.000Z,True,False,14,28,L,53,32,65.633
 2026,13,401856761,Kentucky,SEC,Louisville,ACC,Home,2026-11-28T17:00:00.000Z,True,False,24,21,W,22,26,75.780
 2026,1,401856660,LSU,SEC,Clemson,ACC,Home,2026-09-05T23:30:00.000Z,True,False,51,10,W,75,62,4.405
 2026,1,401874395,LSU,SEC,Iowa State,Big 12,Home,2027-01-03T00:30:00.000Z,False,False,,,,70,53,17.918
@@ -784,7 +784,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,1,401856662,Mississippi State,SEC,UL Monroe,Sun Belt,Home,2026-09-05T23:30:00.000Z,True,False,62,13,W,129,134,-145.479
 2026,2,401856677,Mississippi State,SEC,Minnesota,Big Ten,Away,2026-09-12T19:30:00.000Z,True,False,38,13,W,105,85,-26.989
 2026,3,401856691,Mississippi State,SEC,South Carolina,SEC,Away,2026-09-19T20:15:00.000Z,True,False,41,34,W,65,45,40.970
-2026,4,401856703,Mississippi State,SEC,Missouri,SEC,Home,2026-09-26T23:45:00.000Z,True,False,31,24,W,54,32,65.633
+2026,4,401856703,Mississippi State,SEC,Missouri,SEC,Home,2026-09-26T23:45:00.000Z,True,False,31,24,W,53,32,65.633
 2026,5,401856707,Mississippi State,SEC,Alabama,SEC,Home,2026-10-03T16:00:00.000Z,True,False,23,56,L,8,7,136.041
 2026,7,401856720,Mississippi State,SEC,LSU,SEC,Away,2026-10-17T16:00:00.000Z,True,False,0,31,L,17,8,127.420
 2026,8,401856730,Mississippi State,SEC,Oklahoma,SEC,Home,2026-10-24T19:30:00.000Z,True,False,15,23,L,40,22,89.018
@@ -815,7 +815,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401870796,Missouri State,Conference USA,New Mexico State,Conference USA,Home,2026-11-14T20:00:00.000Z,True,False,27,21,W,116,127,-111.448
 2026,12,401871079,Missouri State,Conference USA,Jacksonville State,Conference USA,Away,2026-11-21T19:00:00.000Z,True,False,20,25,L,45,63,1.365
 2026,13,401871063,Missouri State,Conference USA,Liberty,Conference USA,Home,2026-11-28T19:00:00.000Z,True,False,29,52,L,5,25,75.850
-2026,1,401858202,NC State,ACC,Virginia,ACC,Away,2026-08-29T19:30:00.000Z,True,False,8,34,L,53,59,11.492
+2026,1,401858202,NC State,ACC,Virginia,ACC,Away,2026-08-29T19:30:00.000Z,True,False,8,34,L,54,59,11.492
 2026,3,401856695,NC State,ACC,Vanderbilt,SEC,Away,2026-09-19T16:45:00.000Z,True,False,31,35,L,119,91,-31.075
 2026,4,401864572,NC State,ACC,App State,Sun Belt,Home,2026-09-26T23:30:00.000Z,True,False,41,31,W,72,104,-54.845
 2026,5,401858248,NC State,ACC,Louisville,ACC,Home,2026-10-03T19:30:00.000Z,True,False,31,28,W,22,26,75.780
@@ -894,7 +894,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,9,401858282,North Carolina,ACC,Miami,ACC,Home,2026-10-31T23:30:00.000Z,True,False,35,38,L,6,5,161.904
 2026,10,401858292,North Carolina,ACC,UConn,FBS Independents,Away,2026-11-07T17:00:00.000Z,True,False,38,21,W,38,56,16.739
 2026,11,401858298,North Carolina,ACC,Louisville,ACC,Home,2026-11-15T00:00:00.000Z,True,False,14,16,L,22,26,75.780
-2026,12,401858305,North Carolina,ACC,Virginia,ACC,Away,2026-11-21T17:30:00.000Z,True,False,24,41,L,53,59,11.492
+2026,12,401858305,North Carolina,ACC,Virginia,ACC,Away,2026-11-21T17:30:00.000Z,True,False,24,41,L,54,59,11.492
 2026,13,401858313,North Carolina,ACC,NC State,ACC,Home,2026-11-28T17:00:00.000Z,True,False,35,6,W,108,105,-58.367
 2026,1,401864577,North Dakota State,Mountain West,Jacksonville State,Conference USA,Home,2026-08-29T21:30:00.000Z,True,False,33,7,W,45,63,1.365
 2026,1,401923399,North Dakota State,Mountain West,Ohio,Mid-American,Home,2027-01-02T21:30:00.000Z,False,False,,,,52,93,-32.832
@@ -933,7 +933,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401864536,Northern Illinois,Mountain West,Nevada,Mountain West,Home,2026-11-14T20:30:00.000Z,True,False,7,28,L,64,88,-28.992
 2026,12,401864543,Northern Illinois,Mountain West,North Dakota State,Mountain West,Away,2026-11-21T21:00:00.000Z,True,False,25,31,L,16,38,53.434
 2026,13,401864550,Northern Illinois,Mountain West,UTEP,Mountain West,Home,2026-11-28T20:30:00.000Z,True,False,31,24,W,138,138,-188.868
-2026,1,401874417,Northwestern,Big Ten,Virginia,ACC,Home,2026-12-26T17:00:00.000Z,False,True,7,0,,53,59,11.492
+2026,1,401874417,Northwestern,Big Ten,Virginia,ACC,Home,2026-12-26T17:00:00.000Z,False,True,7,0,,54,59,11.492
 2026,3,401856796,Northwestern,Big Ten,Colorado,Big 12,Home,2026-09-19T23:30:00.000Z,True,False,41,7,W,102,77,-20.519
 2026,4,401858461,Northwestern,Big Ten,Indiana,Big Ten,Away,2026-09-26T00:00:00.000Z,True,False,23,29,L,14,12,115.260
 2026,5,401858476,Northwestern,Big Ten,Penn State,Big Ten,Home,2026-10-03T00:00:00.000Z,True,False,34,13,W,25,31,66.150
@@ -994,7 +994,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,10,401856739,Oklahoma,SEC,Florida,SEC,Away,2026-11-08T00:45:00.000Z,True,False,23,7,W,59,30,66.810
 2026,11,401856887,Oklahoma,SEC,Ole Miss,SEC,Home,2026-11-15T18:00:00.000Z,True,False,24,17,W,33,16,104.112
 2026,12,401856752,Oklahoma,SEC,Texas A&M,SEC,Home,2026-11-21T20:45:00.000Z,True,False,28,7,W,74,43,42.983
-2026,13,401856763,Oklahoma,SEC,Missouri,SEC,Away,2026-11-28T21:15:00.000Z,True,False,34,31,W,54,32,65.633
+2026,13,401856763,Oklahoma,SEC,Missouri,SEC,Away,2026-11-28T21:15:00.000Z,True,False,34,31,W,53,32,65.633
 2026,1,401856772,Oklahoma State,Big 12,Tulsa,American Athletic,Away,2026-09-05T19:45:00.000Z,True,False,10,24,L,31,51,25.393
 2026,1,401874425,Oklahoma State,Big 12,Clemson,ACC,Away,2026-12-29T22:30:00.000Z,False,False,,,,75,62,4.405
 2026,2,401856782,Oklahoma State,Big 12,Oregon,Big Ten,Home,2026-09-12T16:00:00.000Z,True,False,39,31,W,39,18,100.340
@@ -1024,7 +1024,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,3,401856688,Ole Miss,SEC,LSU,SEC,Home,2026-09-19T23:30:00.000Z,True,False,32,24,W,17,8,127.420
 2026,4,401856699,Ole Miss,SEC,Florida,SEC,Away,2026-09-26T19:30:00.000Z,True,False,28,52,L,59,30,66.810
 2026,6,401856718,Ole Miss,SEC,Vanderbilt,SEC,Away,2026-10-10T19:30:00.000Z,True,False,52,17,W,119,91,-31.075
-2026,7,401856721,Ole Miss,SEC,Missouri,SEC,Home,2026-10-17T19:30:00.000Z,True,False,31,3,W,54,32,65.633
+2026,7,401856721,Ole Miss,SEC,Missouri,SEC,Home,2026-10-17T19:30:00.000Z,True,False,31,3,W,53,32,65.633
 2026,8,401856732,Ole Miss,SEC,Texas,SEC,Away,2026-10-24T23:30:00.000Z,True,False,27,34,L,12,3,171.124
 2026,9,401856735,Ole Miss,SEC,Auburn,SEC,Home,2026-10-31T16:45:00.000Z,True,False,45,15,W,55,36,58.837
 2026,10,401856741,Ole Miss,SEC,Georgia,SEC,Home,2026-11-08T00:30:00.000Z,True,False,7,42,L,2,1,221.218
@@ -1117,7 +1117,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,3,401858230,SMU,ACC,Louisville,ACC,Away,2026-09-19T19:30:00.000Z,True,False,31,41,L,22,26,75.780
 2026,4,401858241,SMU,ACC,Missouri State,Conference USA,Home,2026-09-27T01:00:00.000Z,True,False,34,24,W,109,119,-87.993
 2026,5,401858246,SMU,ACC,Boston College,ACC,Home,2026-10-03T16:00:00.000Z,True,False,25,16,W,113,98,-50.790
-2026,7,401858268,SMU,ACC,Virginia,ACC,Home,2026-10-17T16:00:00.000Z,True,False,23,13,W,53,59,11.492
+2026,7,401858268,SMU,ACC,Virginia,ACC,Home,2026-10-17T16:00:00.000Z,True,False,23,13,W,54,59,11.492
 2026,8,401858270,SMU,ACC,California,ACC,Home,2026-10-24T16:00:00.000Z,True,False,59,20,W,123,117,-82.814
 2026,9,401858278,SMU,ACC,Syracuse,ACC,Away,2026-10-31T16:00:00.000Z,True,False,27,30,L,104,96,-42.287
 2026,10,401858288,SMU,ACC,Virginia Tech,ACC,Home,2026-11-07T00:00:00.000Z,True,False,51,28,W,79,89,-29.169
@@ -1232,7 +1232,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,2,401858216,Syracuse,ACC,California,ACC,Home,2026-09-12T19:30:00.000Z,True,False,18,21,L,123,117,-82.814
 2026,3,401858225,Syracuse,ACC,Pittsburgh,ACC,Away,2026-09-17T23:30:00.000Z,True,False,13,27,L,71,70,-6.658
 2026,5,401858252,Syracuse,ACC,UConn,FBS Independents,Away,2026-10-03T16:00:00.000Z,True,False,42,41,W,38,56,16.739
-2026,6,401858258,Syracuse,ACC,Virginia,ACC,Away,2026-10-10T23:30:00.000Z,True,False,25,28,L,53,59,11.492
+2026,6,401858258,Syracuse,ACC,Virginia,ACC,Away,2026-10-10T23:30:00.000Z,True,False,25,28,L,54,59,11.492
 2026,7,401858265,Syracuse,ACC,Louisville,ACC,Home,2026-10-17T23:30:00.000Z,True,False,26,34,L,22,26,75.780
 2026,8,401858275,Syracuse,ACC,North Carolina,ACC,Away,2026-10-24T23:30:00.000Z,True,False,31,30,W,57,41,46.072
 2026,9,401858278,Syracuse,ACC,SMU,ACC,Home,2026-10-31T16:00:00.000Z,True,False,30,27,W,60,54,17.486
@@ -1284,7 +1284,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,7,401856724,Texas,SEC,Florida,SEC,Home,2026-10-17T16:00:00.000Z,True,False,24,27,L,59,30,66.810
 2026,8,401856732,Texas,SEC,Ole Miss,SEC,Home,2026-10-24T23:30:00.000Z,True,False,34,27,W,33,16,104.112
 2026,9,401856737,Texas,SEC,Mississippi State,SEC,Home,2026-10-31T23:30:00.000Z,True,False,31,3,W,100,69,-4.904
-2026,10,401856743,Texas,SEC,Missouri,SEC,Away,2026-11-07T17:00:00.000Z,True,False,34,20,W,54,32,65.633
+2026,10,401856743,Texas,SEC,Missouri,SEC,Away,2026-11-07T17:00:00.000Z,True,False,34,20,W,53,32,65.633
 2026,11,401856885,Texas,SEC,LSU,SEC,Away,2026-11-15T00:30:00.000Z,True,False,22,21,W,17,8,127.420
 2026,12,401856755,Texas,SEC,Arkansas,SEC,Home,2026-11-21T20:30:00.000Z,True,False,45,3,W,115,73,-11.930
 2026,13,401856756,Texas,SEC,Texas A&M,SEC,Away,2026-11-28T00:30:00.000Z,True,False,16,6,W,74,43,42.983
@@ -1294,7 +1294,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,3,401856694,Texas A&M,SEC,Kentucky,SEC,Home,2026-09-19T19:30:00.000Z,True,False,21,31,L,73,44,41.093
 2026,4,401856702,Texas A&M,SEC,LSU,SEC,Away,2026-09-26T23:30:00.000Z,True,False,6,35,L,17,8,127.420
 2026,5,401856711,Texas A&M,SEC,Arkansas,SEC,Home,2026-10-03T23:00:00.000Z,True,False,34,7,W,115,73,-11.930
-2026,6,401856716,Texas A&M,SEC,Missouri,SEC,Away,2026-10-10T16:00:00.000Z,True,False,6,27,L,54,32,65.633
+2026,6,401856716,Texas A&M,SEC,Missouri,SEC,Away,2026-10-10T16:00:00.000Z,True,False,6,27,L,53,32,65.633
 2026,8,401856727,Texas A&M,SEC,Alabama,SEC,Away,2026-10-24T19:30:00.000Z,True,False,20,31,L,8,7,136.041
 2026,10,401856744,Texas A&M,SEC,South Carolina,SEC,Away,2026-11-07T20:00:00.000Z,True,False,9,17,L,65,45,40.970
 2026,11,401856888,Texas A&M,SEC,Tennessee,SEC,Home,2026-11-14T20:00:00.000Z,True,False,7,22,L,15,10,124.595
@@ -1339,7 +1339,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401866473,Toledo,Mid-American,Ohio,Mid-American,Away,2026-11-27T17:00:00.000Z,True,False,34,31,W,52,93,-32.832
 2026,14,401869536,Toledo,Mid-American,Buffalo,Mid-American,Away,2026-12-05T17:00:00.000Z,True,False,17,16,W,67,84,-25.613
 2026,1,401870763,Troy,Sun Belt,Sam Houston,Conference USA,Home,2026-09-05T23:00:00.000Z,True,False,24,21,W,130,133,-140.394
-2026,3,401856689,Troy,Sun Belt,Missouri,SEC,Away,2026-09-19T23:00:00.000Z,True,False,17,27,L,54,32,65.633
+2026,3,401856689,Troy,Sun Belt,Missouri,SEC,Away,2026-09-19T23:00:00.000Z,True,False,17,27,L,53,32,65.633
 2026,4,401860894,Troy,Sun Belt,Utah State,Pac-12,Away,2026-09-26T23:30:00.000Z,True,False,10,21,L,89,80,-22.607
 2026,6,401871090,Troy,Sun Belt,Southern Miss,Sun Belt,Home,2026-10-07T00:00:00.000Z,True,False,55,34,W,121,126,-107.113
 2026,7,401869966,Troy,Sun Belt,Louisiana,Sun Belt,Away,2026-10-17T21:00:00.000Z,True,False,6,33,L,34,58,12.474
@@ -1542,7 +1542,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,10,401858288,Virginia Tech,ACC,SMU,ACC,Away,2026-11-07T00:00:00.000Z,True,False,28,51,L,60,54,17.486
 2026,11,401858299,Virginia Tech,ACC,Stanford,ACC,Home,2026-11-15T00:30:00.000Z,True,False,22,40,L,120,97,-49.328
 2026,12,401858302,Virginia Tech,ACC,Miami,ACC,Away,2026-11-22T00:00:00.000Z,True,False,20,28,L,6,5,161.904
-2026,13,401858317,Virginia Tech,ACC,Virginia,ACC,Home,2026-11-28T20:00:00.000Z,True,False,13,37,L,53,59,11.492
+2026,13,401858317,Virginia Tech,ACC,Virginia,ACC,Home,2026-11-28T20:00:00.000Z,True,False,13,37,L,54,59,11.492
 2026,1,401858204,Wake Forest,ACC,Akron,Mid-American,Home,2026-09-03T23:00:00.000Z,True,False,38,16,W,135,135,-149.683
 2026,1,401874321,Wake Forest,ACC,Texas,SEC,Home,2027-01-02T01:00:00.000Z,False,False,,,,12,3,171.124
 2026,2,401858224,Wake Forest,ACC,Purdue,Big Ten,Away,2026-09-12T16:00:00.000Z,True,False,38,36,W,124,92,-32.231
@@ -1551,7 +1551,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,5,401858251,Wake Forest,ACC,Stanford,ACC,Home,2026-10-03T16:00:00.000Z,True,False,57,3,W,120,97,-49.328
 2026,6,401858260,Wake Forest,ACC,NC State,ACC,Away,2026-10-10T16:00:00.000Z,True,False,38,14,W,108,105,-58.367
 2026,7,401858269,Wake Forest,ACC,California,ACC,Away,2026-10-18T02:30:00.000Z,True,False,41,7,W,123,117,-82.814
-2026,9,401858284,Wake Forest,ACC,Virginia,ACC,Home,2026-10-31T19:45:00.000Z,True,False,51,7,W,53,59,11.492
+2026,9,401858284,Wake Forest,ACC,Virginia,ACC,Home,2026-10-31T19:45:00.000Z,True,False,51,7,W,54,59,11.492
 2026,11,401858301,Wake Forest,ACC,SMU,ACC,Away,2026-11-14T17:00:00.000Z,True,False,49,7,W,60,54,17.486
 2026,12,401858310,Wake Forest,ACC,Georgia Tech,ACC,Away,2026-11-21T17:00:00.000Z,True,False,50,29,W,128,112,-69.461
 2026,13,401858312,Wake Forest,ACC,Duke,ACC,Home,2026-11-28T20:30:00.000Z,True,False,31,7,W,32,34,63.242
@@ -1580,7 +1580,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401860920,Washington State,Pac-12,Texas State,Pac-12,Away,2026-11-21T23:00:00.000Z,True,False,14,42,L,41,49,28.826
 2026,13,401860929,Washington State,Pac-12,San Diego State,Pac-12,Home,2026-11-28T23:30:00.000Z,True,False,20,14,W,111,101,-53.300
 2026,1,401856780,West Virginia,Big 12,Coastal Carolina,Sun Belt,Home,2026-09-05T16:00:00.000Z,True,False,31,24,W,107,114,-73.502
-2026,3,401856802,West Virginia,Big 12,Virginia,ACC,Away,2026-09-19T23:30:00.000Z,True,False,38,27,W,53,59,11.492
+2026,3,401856802,West Virginia,Big 12,Virginia,ACC,Away,2026-09-19T23:30:00.000Z,True,False,38,27,W,54,59,11.492
 2026,4,401856881,West Virginia,Big 12,Oklahoma State,Big 12,Home,2026-09-26T23:00:00.000Z,True,False,24,41,L,36,28,69.058
 2026,5,401856822,West Virginia,Big 12,Iowa State,Big 12,Away,2026-10-03T16:00:00.000Z,True,False,42,45,L,70,53,17.918
 2026,6,401856823,West Virginia,Big 12,Arizona,Big 12,Home,2026-10-10T16:00:00.000Z,True,False,31,52,L,27,23,83.325
