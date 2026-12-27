@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-27T01:51:41.480183+00:00",
+  "updatedAt": "2026-12-27T01:56:18.618689+00:00",
   "liveGames": [
-    {
-      "id": 401874420,
-      "status": "in_progress",
-      "homeTeam": "Central Michigan",
-      "awayTeam": "Marshall",
-      "homeConference": "Mid-American",
-      "awayConference": "Sun Belt",
-      "homePoints": 24.0,
-      "awayPoints": 41.0,
-      "period": 4,
-      "clock": "02:00",
-      "completedDrives": 19,
-      "homeOffensiveDrives": 10,
-      "awayOffensiveDrives": 9
-    },
     {
       "id": 401874422,
       "status": "in_progress",
@@ -27,15 +12,13 @@
       "homePoints": 10.0,
       "awayPoints": 3.0,
       "period": 2,
-      "clock": "02:37",
+      "clock": "01:57",
       "completedDrives": 12,
       "homeOffensiveDrives": 6,
       "awayOffensiveDrives": 6
     }
   ],
   "liveTeams": [
-    "Central Michigan",
-    "Marshall",
     "Minnesota",
     "UCF"
   ]
