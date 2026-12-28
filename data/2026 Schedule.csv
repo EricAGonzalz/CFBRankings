@@ -46,7 +46,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401869928,App State,Sun Belt,Marshall,Sun Belt,Away,2026-11-14T23:00:00.000Z,True,False,20,16,W,98,115,-73.599
 2026,12,401869929,App State,Sun Belt,UL Monroe,Sun Belt,Home,2026-11-21T19:30:00.000Z,True,False,17,16,W,129,134,-144.044
 2026,13,401869930,App State,Sun Belt,South Alabama,Sun Belt,Away,2026-11-27T20:00:00.000Z,True,False,13,20,L,79,97,-49.866
-2026,1,401915453,Arizona,Big 12,Duke,ACC,Home,2026-12-28T22:00:00.000Z,False,False,,,,32,35,63.177
+2026,1,401915453,Arizona,Big 12,Duke,ACC,Home,2026-12-28T22:00:00.000Z,False,True,0,0,,32,35,63.177
 2026,2,401856810,Arizona,Big 12,BYU,Big 12,Away,2026-09-12T19:30:00.000Z,True,False,17,28,L,24,14,108.957
 2026,3,401856793,Arizona,Big 12,Northern Illinois,Mountain West,Home,2026-09-20T02:30:00.000Z,True,False,42,17,W,132,131,-128.542
 2026,4,401856804,Arizona,Big 12,Washington State,Pac-12,Away,2026-09-26T23:30:00.000Z,True,False,34,24,W,96,94,-40.233
@@ -303,7 +303,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401871077,Delaware,Conference USA,New Mexico State,Conference USA,Away,2026-11-21T20:00:00.000Z,True,False,42,30,W,116,127,-111.182
 2026,13,401871062,Delaware,Conference USA,Jacksonville State,Conference USA,Home,2026-11-28T20:30:00.000Z,True,False,14,28,L,45,65,1.751
 2026,1,401858209,Duke,ACC,Tulane,American Athletic,Home,2026-09-05T19:30:00.000Z,True,False,17,3,W,95,105,-60.820
-2026,1,401915453,Duke,ACC,Arizona,Big 12,Away,2026-12-28T22:00:00.000Z,False,False,,,,27,22,83.681
+2026,1,401915453,Duke,ACC,Arizona,Big 12,Away,2026-12-28T22:00:00.000Z,False,True,0,0,,27,22,83.681
 2026,2,401858217,Duke,ACC,Illinois,Big Ten,Away,2026-09-12T19:30:00.000Z,True,False,31,27,W,69,43,42.882
 2026,3,401858231,Duke,ACC,Stanford,ACC,Home,2026-09-19T20:00:00.000Z,True,False,35,7,W,120,99,-50.258
 2026,6,401858255,Duke,ACC,Georgia Tech,ACC,Away,2026-10-10T19:30:00.000Z,True,False,25,28,L,128,112,-70.469
