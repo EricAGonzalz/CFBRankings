@@ -92,7 +92,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401869937,Arkansas State,Sun Belt,Coastal Carolina,Sun Belt,Away,2026-11-14T18:00:00.000Z,True,False,21,28,L,106,113,-71.710
 2026,12,401869938,Arkansas State,Sun Belt,Louisiana Tech,Sun Belt,Away,2026-11-22T00:00:00.000Z,True,False,3,48,L,46,56,17.750
 2026,13,401869939,Arkansas State,Sun Belt,Troy,Sun Belt,Home,2026-11-28T20:00:00.000Z,True,False,21,7,W,112,121,-89.381
-2026,1,401874423,Army,American Athletic,Virginia Tech,ACC,Away,2026-12-28T19:00:00.000Z,False,False,,,,80,87,-28.825
+2026,1,401874423,Army,American Athletic,Virginia Tech,ACC,Away,2026-12-28T19:00:00.000Z,False,True,0,0,,80,87,-28.825
 2026,2,401862702,Army,American Athletic,South Florida,American Athletic,Home,2026-09-12T16:00:00.000Z,True,False,24,28,L,49,75,-16.150
 2026,4,401862779,Army,American Athletic,Temple,American Athletic,Away,2026-09-25T20:00:00.000Z,True,False,21,17,W,102,111,-69.195
 2026,5,401869842,Army,American Athletic,Louisiana Tech,Sun Belt,Away,2026-10-03T23:30:00.000Z,True,False,29,31,L,46,56,17.750
@@ -1531,7 +1531,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401858295,Virginia,ACC,California,ACC,Home,2026-11-14T20:30:00.000Z,True,False,36,7,W,123,118,-82.559
 2026,12,401858305,Virginia,ACC,North Carolina,ACC,Home,2026-11-21T17:30:00.000Z,True,False,41,24,W,64,48,30.143
 2026,13,401858317,Virginia,ACC,Virginia Tech,ACC,Away,2026-11-28T20:00:00.000Z,True,False,37,13,W,80,87,-28.825
-2026,1,401874423,Virginia Tech,ACC,Army,American Athletic,Home,2026-12-28T19:00:00.000Z,False,False,,,,57,66,0.543
+2026,1,401874423,Virginia Tech,ACC,Army,American Athletic,Home,2026-12-28T19:00:00.000Z,False,True,0,0,,57,66,0.543
 2026,2,401858221,Virginia Tech,ACC,Old Dominion,Sun Belt,Home,2026-09-12T16:00:00.000Z,True,False,44,21,W,122,124,-99.503
 2026,3,401858232,Virginia Tech,ACC,Maryland,Big Ten,Away,2026-09-19T23:30:00.000Z,True,False,35,26,W,118,82,-23.213
 2026,4,401858242,Virginia Tech,ACC,Boston College,ACC,Away,2026-09-26T16:00:00.000Z,True,False,21,14,W,113,100,-51.282
