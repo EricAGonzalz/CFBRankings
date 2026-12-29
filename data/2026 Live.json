@@ -1,22 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-29T22:45:49.241324+00:00",
+  "updatedAt": "2026-12-29T22:50:39.646882+00:00",
   "liveGames": [
-    {
-      "id": 401874424,
-      "status": "in_progress",
-      "homeTeam": "South Carolina",
-      "awayTeam": "East Carolina",
-      "homeConference": "SEC",
-      "awayConference": "American Athletic",
-      "homePoints": 35.0,
-      "awayPoints": 27.0,
-      "period": 4,
-      "clock": "00:39",
-      "completedDrives": 28,
-      "homeOffensiveDrives": 14,
-      "awayOffensiveDrives": 14
-    },
     {
       "id": 401874425,
       "status": "in_progress",
@@ -27,7 +12,7 @@
       "homePoints": 0.0,
       "awayPoints": 0.0,
       "period": 1,
-      "clock": "12:07",
+      "clock": "10:01",
       "completedDrives": 2,
       "homeOffensiveDrives": 1,
       "awayOffensiveDrives": 1
@@ -35,8 +20,6 @@
   ],
   "liveTeams": [
     "Clemson",
-    "East Carolina",
-    "Oklahoma State",
-    "South Carolina"
+    "Oklahoma State"
   ]
 }
