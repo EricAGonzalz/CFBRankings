@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-29T01:46:41.947286+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-29T19:06:35.582002+00:00",
+  "liveGames": [
+    {
+      "id": 401874424,
+      "status": "in_progress",
+      "homeTeam": "South Carolina",
+      "awayTeam": "East Carolina",
+      "homeConference": "SEC",
+      "awayConference": "American Athletic",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "14:29",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 1,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "East Carolina",
+    "South Carolina"
+  ]
 }
