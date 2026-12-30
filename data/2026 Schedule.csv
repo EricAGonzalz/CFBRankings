@@ -105,7 +105,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401862841,Army,American Athletic,Rice,American Athletic,Away,2026-11-28T19:00:00.000Z,True,False,35,17,W,127,122,-97.570
 2026,15,401862844,Army,American Athletic,Navy,American Athletic,Home,2026-12-12T20:00:00.000Z,True,False,27,24,W,90,89,-30.030
 2026,1,401856636,Auburn,SEC,Baylor,Big 12,Home,2026-09-05T19:30:00.000Z,True,False,17,16,W,47,36,54.852
-2026,1,401874427,Auburn,SEC,Louisville,ACC,Home,2026-12-30T16:30:00.000Z,False,True,61,17,,44,40,48.174
+2026,1,401874427,Auburn,SEC,Louisville,ACC,Home,2026-12-30T16:30:00.000Z,True,False,61,17,W,44,40,48.174
 2026,2,401856671,Auburn,SEC,Southern Miss,Sun Belt,Home,2026-09-12T23:45:00.000Z,True,False,43,8,W,121,126,-104.476
 2026,3,401856687,Auburn,SEC,Florida,SEC,Home,2026-09-19T23:00:00.000Z,True,False,39,44,L,58,30,68.528
 2026,4,401856698,Auburn,SEC,Vanderbilt,SEC,Home,2026-09-26T20:15:00.000Z,True,False,21,15,W,119,87,-28.812
@@ -588,7 +588,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,11,401866459,Kent State,Mid-American,Bowling Green,Mid-American,Away,2026-11-11T00:00:00.000Z,True,False,28,33,L,114,125,-100.810
 2026,12,401866466,Kent State,Mid-American,Miami (OH),Mid-American,Home,2026-11-18T00:00:00.000Z,True,False,3,20,L,51,81,-22.611
 2026,13,401866470,Kent State,Mid-American,Eastern Michigan,Mid-American,Away,2026-11-25T00:00:00.000Z,True,False,12,17,L,117,129,-127.440
-2026,1,401874428,Kentucky,SEC,Penn State,Big Ten,Home,2026-12-30T20:00:00.000Z,False,False,,,,24,32,65.890
+2026,1,401874428,Kentucky,SEC,Penn State,Big Ten,Home,2026-12-30T20:00:00.000Z,False,True,0,0,,24,32,65.890
 2026,2,401856674,Kentucky,SEC,Alabama,SEC,Home,2026-09-12T19:30:00.000Z,True,False,17,45,L,8,7,138.107
 2026,3,401856694,Kentucky,SEC,Texas A&M,SEC,Away,2026-09-19T19:30:00.000Z,True,False,31,21,W,76,41,43.510
 2026,4,401864576,Kentucky,SEC,South Alabama,Sun Belt,Home,2026-09-26T16:45:00.000Z,True,False,45,21,W,78,98,-49.681
@@ -651,7 +651,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401869954,Louisiana Tech,Sun Belt,Georgia Southern,Sun Belt,Away,2026-11-28T17:00:00.000Z,True,False,3,41,L,10,29,69.139
 2026,14,401869546,Louisiana Tech,Sun Belt,Georgia Southern,Sun Belt,Away,2026-12-05T00:00:00.000Z,True,False,17,41,L,10,29,69.139
 2026,1,401856661,Louisville,ACC,Ole Miss,SEC,Away,2026-09-06T23:30:00.000Z,True,False,38,41,L,31,16,104.812
-2026,1,401874427,Louisville,ACC,Auburn,SEC,Away,2026-12-30T16:30:00.000Z,False,True,17,61,,39,24,83.729
+2026,1,401874427,Louisville,ACC,Auburn,SEC,Away,2026-12-30T16:30:00.000Z,True,False,17,61,L,39,24,83.729
 2026,3,401858230,Louisville,ACC,SMU,ACC,Home,2026-09-19T19:30:00.000Z,True,False,41,31,W,59,59,13.530
 2026,4,401858243,Louisville,ACC,Wake Forest,ACC,Home,2026-09-26T16:00:00.000Z,True,False,27,30,L,3,5,161.046
 2026,5,401858248,Louisville,ACC,NC State,ACC,Away,2026-10-03T19:30:00.000Z,True,False,28,31,L,108,107,-63.111
@@ -1055,7 +1055,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401860919,Oregon State,Pac-12,Utah State,Pac-12,Home,2026-11-22T03:30:00.000Z,True,False,31,24,W,88,80,-22.279
 2026,13,401860927,Oregon State,Pac-12,Fresno State,Pac-12,Away,2026-11-29T03:00:00.000Z,True,False,38,10,W,42,56,16.662
 2026,1,401858434,Penn State,Big Ten,Marshall,Sun Belt,Home,2026-09-05T19:30:00.000Z,True,False,45,0,W,98,114,-73.603
-2026,1,401874428,Penn State,Big Ten,Kentucky,SEC,Away,2026-12-30T20:00:00.000Z,False,False,,,,73,44,39.733
+2026,1,401874428,Penn State,Big Ten,Kentucky,SEC,Away,2026-12-30T20:00:00.000Z,False,True,0,0,,73,44,39.733
 2026,2,401858442,Penn State,Big Ten,Temple,American Athletic,Away,2026-09-12T16:00:00.000Z,True,False,27,9,W,102,111,-67.914
 2026,3,401858456,Penn State,Big Ten,Buffalo,Mid-American,Home,2026-09-19T16:00:00.000Z,True,False,55,13,W,67,85,-26.938
 2026,4,401858466,Penn State,Big Ten,Wisconsin,Big Ten,Home,2026-09-26T21:00:00.000Z,True,False,20,24,L,19,18,100.483
