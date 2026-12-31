@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-31T19:11:25.552381+00:00",
+  "updatedAt": "2026-12-31T19:16:24.082145+00:00",
   "liveGames": [
     {
       "id": 401874429,
@@ -12,14 +12,31 @@
       "homePoints": 8.0,
       "awayPoints": 15.0,
       "period": 3,
-      "clock": "07:43",
-      "completedDrives": 10,
-      "homeOffensiveDrives": 5,
-      "awayOffensiveDrives": 5
+      "clock": "06:56",
+      "completedDrives": 12,
+      "homeOffensiveDrives": 6,
+      "awayOffensiveDrives": 6
+    },
+    {
+      "id": 401874396,
+      "status": "in_progress",
+      "homeTeam": "UCLA",
+      "awayTeam": "SMU",
+      "homeConference": "Big Ten",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:02",
+      "completedDrives": 1,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 1
     }
   ],
   "liveTeams": [
     "Florida",
-    "Nebraska"
+    "Nebraska",
+    "SMU",
+    "UCLA"
   ]
 }
