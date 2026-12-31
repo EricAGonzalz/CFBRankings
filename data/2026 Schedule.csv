@@ -709,7 +709,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,13,401862838,Memphis,American Athletic,Temple,American Athletic,Home,2026-11-27T20:30:00.000Z,True,False,31,35,L,102,111,-67.798
 2026,1,401858206,Miami,ACC,Stanford,ACC,Away,2026-09-05T01:00:00.000Z,True,False,45,6,W,120,102,-54.121
 2026,1,401874298,Miami,ACC,Texas Tech,Big 12,Home,2026-12-20T00:30:00.000Z,True,False,35,33,W,18,17,104.378
-2026,1,401874299,Miami,ACC,Utah,Big 12,Away,2026-12-31T00:30:00.000Z,False,False,,,,9,9,127.412
+2026,1,401874299,Miami,ACC,Utah,Big 12,Away,2026-12-31T00:30:00.000Z,False,True,0,0,,9,9,127.412
 2026,3,401858226,Miami,ACC,Wake Forest,ACC,Away,2026-09-18T23:30:00.000Z,True,False,33,20,W,3,5,161.045
 2026,4,401858238,Miami,ACC,Central Michigan,Mid-American,Home,2026-09-26T22:30:00.000Z,True,False,52,3,W,91,109,-65.854
 2026,5,401858249,Miami,ACC,Clemson,ACC,Away,2026-10-03T23:30:00.000Z,True,False,41,13,W,87,69,-5.685
@@ -1484,7 +1484,7 @@ Season,Week,GameId,Team,Conference,Opponent,OpponentConference,Location,StartDat
 2026,12,401862836,UTSA,American Athletic,UAB,American Athletic,Away,2026-11-22T01:00:00.000Z,True,False,19,17,W,79,97,-49.416
 2026,13,401862840,UTSA,American Athletic,Tulsa,American Athletic,Home,2026-11-27T17:00:00.000Z,True,False,28,22,W,30,50,26.964
 2026,14,401869532,UTSA,American Athletic,North Texas,American Athletic,Home,2026-12-06T01:00:00.000Z,True,False,39,38,W,43,53,18.630
-2026,1,401874299,Utah,Big 12,Miami,ACC,Home,2026-12-31T00:30:00.000Z,False,False,,,,6,6,156.571
+2026,1,401874299,Utah,Big 12,Miami,ACC,Home,2026-12-31T00:30:00.000Z,False,True,0,0,,6,6,156.571
 2026,2,401856670,Utah,Big 12,Arkansas,SEC,Home,2026-09-13T02:15:00.000Z,True,False,43,10,W,115,72,-9.691
 2026,3,401856801,Utah,Big 12,Utah State,Pac-12,Home,2026-09-19T19:30:00.000Z,True,False,33,0,W,88,80,-22.264
 2026,4,401856816,Utah,Big 12,Iowa State,Big 12,Away,2026-09-26T19:30:00.000Z,True,False,31,17,W,71,52,19.859

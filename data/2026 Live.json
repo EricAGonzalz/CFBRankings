@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-31T00:01:54.790753+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2026-12-31T00:45:42.788914+00:00",
+  "liveGames": [
+    {
+      "id": 401874299,
+      "status": "in_progress",
+      "homeTeam": "Utah",
+      "awayTeam": "Miami",
+      "homeConference": "Big 12",
+      "awayConference": "ACC",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "13:48",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Miami",
+    "Utah"
+  ]
 }
