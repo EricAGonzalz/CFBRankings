@@ -1,6 +1,25 @@
 {
   "season": 2026,
-  "updatedAt": "2027-01-01T00:36:25.052303+00:00",
-  "liveGames": [],
-  "liveTeams": []
+  "updatedAt": "2027-01-01T00:41:45.164911+00:00",
+  "liveGames": [
+    {
+      "id": 401874431,
+      "status": "in_progress",
+      "homeTeam": "Missouri",
+      "awayTeam": "Baylor",
+      "homeConference": "SEC",
+      "awayConference": "Big 12",
+      "homePoints": 0.0,
+      "awayPoints": 0.0,
+      "period": 1,
+      "clock": "12:52",
+      "completedDrives": 0,
+      "homeOffensiveDrives": 0,
+      "awayOffensiveDrives": 0
+    }
+  ],
+  "liveTeams": [
+    "Baylor",
+    "Missouri"
+  ]
 }
